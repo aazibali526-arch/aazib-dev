@@ -1,17 +1,17 @@
 # Graph Report - aazib-dev  (2026-11-29)
 
 ## Corpus Check
-- 61 files · ~25,182 words
+- 61 files · ~25,537 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 5 file(s) not represented in the graph (top: (none) 2, .example 1, .ico 1)
 
 ## Summary
-- 289 nodes · 629 edges · 17 communities (12 shown, 5 thin omitted)
+- 293 nodes · 635 edges · 17 communities (12 shown, 5 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 3 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `247f329a`
+- Built from commit: `fd80a137`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -23,7 +23,7 @@
 - Button.tsx
 - services.ts
 - allowBuilds
-- TechCarousel.tsx
+- next.config.ts
 - lucide-react
 - TestimonialCarousel.tsx
 - app/page.tsx
@@ -39,19 +39,19 @@
 7. `lucide-react` - 13 edges
 8. `Section()` - 12 edges
 9. `NavLink` - 11 edges
-10. `Home()` - 10 edges
+10. `NavDropdown()` - 10 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Home()` --calls--> `CodeWindow()`  [EXTRACTED]
-  src/app/page.tsx → src/components/sections/CodeWindow.tsx
-- `Process()` --calls--> `Reveal()`  [EXTRACTED]
-  src/components/sections/Process.tsx → src/components/shared/Reveal.tsx
-- `TestimonialCarousel()` --calls--> `cn()`  [EXTRACTED]
-  src/components/sections/TestimonialCarousel.tsx → src/lib/utils.ts
-- `Testimonials()` --calls--> `TestimonialCarousel()`  [EXTRACTED]
-  src/components/sections/Testimonials.tsx → src/components/sections/TestimonialCarousel.tsx
-- `SectionIntro()` --calls--> `cn()`  [EXTRACTED]
-  src/components/shared/SectionIntro.tsx → src/lib/utils.ts
+- `FooterGroupProps` --references--> `NavLink`  [EXTRACTED]
+  src/components/layout/Footer.tsx → src/data/nav.ts
+- `Header()` --calls--> `Button()`  [EXTRACTED]
+  src/components/layout/Header.tsx → src/components/ui/Button.tsx
+- `MobileNav()` --calls--> `Button()`  [EXTRACTED]
+  src/components/layout/MobileNav.tsx → src/components/ui/Button.tsx
+- `Button()` --calls--> `cn()`  [EXTRACTED]
+  src/components/ui/Button.tsx → src/lib/utils.ts
+- `Card()` --calls--> `cn()`  [EXTRACTED]
+  src/components/ui/Card.tsx → src/lib/utils.ts
 
 ## Import Cycles
 - None detected.
@@ -67,28 +67,28 @@ Cohesion: 0.11
 Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+10 more)
 
 ### Community 2 - "utils.ts"
-Cohesion: 0.21
-Nodes (16): react, Reveal(), RevealProps, EyebrowProps, tones, Field(), fieldControlClasses, FieldProps (+8 more)
+Cohesion: 0.16
+Nodes (18): react, getLogoSource(), TechMark(), Field(), fieldControlClasses, FieldProps, FieldStatus, fieldStatusClasses (+10 more)
 
 ### Community 3 - "MobileNav.tsx"
-Cohesion: 0.11
-Nodes (20): contentSecurityPolicy, nextConfig, securityHeaders, next, DesktopNav(), getScrolled(), getServerScrolled(), Header() (+12 more)
+Cohesion: 0.09
+Nodes (31): next, RootLayout(), DesktopNav(), Footer(), FooterGroup(), getScrolled(), getServerScrolled(), Header() (+23 more)
 
 ### Community 4 - "Button.tsx"
 Cohesion: 0.28
 Nodes (8): accent, ButtonAsButtonProps, ButtonAsLinkProps, ButtonOwnProps, ButtonProps, ButtonVariant, isInternal(), variants
 
 ### Community 5 - "services.ts"
-Cohesion: 0.13
-Nodes (16): CardImage, industries, industriesSection, Industry, processSection, ProcessStep, processSteps, Project (+8 more)
+Cohesion: 0.11
+Nodes (20): FooterGroupProps, CardImage, closingCta, ClosingCtaContent, industries, industriesSection, Industry, NavLink (+12 more)
 
 ### Community 6 - "allowBuilds"
 Cohesion: 0.50
 Nodes (3): allowBuilds, sharp, unrs-resolver
 
-### Community 10 - "TechCarousel.tsx"
-Cohesion: 0.33
-Nodes (7): getLogoSource(), TechMark(), TechCategory, TechHoverMode, TechItem, TechSection, techSection
+### Community 10 - "next.config.ts"
+Cohesion: 0.50
+Nodes (3): contentSecurityPolicy, nextConfig, securityHeaders
 
 ### Community 16 - "lucide-react"
 Cohesion: 0.16
@@ -99,12 +99,12 @@ Cohesion: 0.29
 Nodes (9): Control(), ControlProps, TestimonialCarousel(), TestimonialCarouselProps, cardSurface, Testimonial, testimonials, TestimonialsSection (+1 more)
 
 ### Community 26 - "app/page.tsx"
-Cohesion: 0.15
-Nodes (26): Home(), ClosingCTA(), Hero(), Industries(), Process(), ProcessList(), ProcessListProps, Services() (+18 more)
+Cohesion: 0.12
+Nodes (31): Home(), ClosingCTA(), Hero(), HeroProps, Industries(), Process(), ProcessList(), ProcessListProps (+23 more)
 
 ### Community 40 - "layout.tsx"
-Cohesion: 0.09
-Nodes (25): metadata, RootLayout(), Footer(), FooterGroup(), FooterGroupProps, HeroProps, closingCta, ClosingCtaContent (+17 more)
+Cohesion: 0.15
+Nodes (11): metadata, Site, site, SocialLink, aldrich, fontVariables, jetBrainsMono, poppins (+3 more)
 
 ## Knowledge Gaps
 - **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
@@ -112,17 +112,17 @@ Nodes (25): metadata, RootLayout(), Footer(), FooterGroup(), FooterGroupProps, H
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `utils.ts` to `package.json`, `MobileNav.tsx`, `Button.tsx`, `layout.tsx`, `TechCarousel.tsx`, `lucide-react`, `TestimonialCarousel.tsx`, `app/page.tsx`?**
+- **Why does `react` connect `utils.ts` to `package.json`, `MobileNav.tsx`, `Button.tsx`, `lucide-react`, `TestimonialCarousel.tsx`, `app/page.tsx`?**
   _High betweenness centrality (0.168) - this node is a cross-community bridge._
 - **Should `package.json` be split into smaller, more focused modules?**
   _Cohesion score 0.05333333333333334 - nodes in this community are weakly interconnected._
-- **Why does `next` connect `MobileNav.tsx` to `package.json`, `Button.tsx`, `layout.tsx`, `TechCarousel.tsx`, `app/page.tsx`?**
+- **Why does `next` connect `MobileNav.tsx` to `package.json`, `utils.ts`, `Button.tsx`, `layout.tsx`, `next.config.ts`, `app/page.tsx`?**
   _High betweenness centrality (0.155) - this node is a cross-community bridge._
 - **Should `compilerOptions` be split into smaller, more focused modules?**
   _Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected._
-- **Why does `cn()` connect `utils.ts` to `MobileNav.tsx`, `Button.tsx`, `layout.tsx`, `lucide-react`, `TestimonialCarousel.tsx`, `app/page.tsx`?**
-  _High betweenness centrality (0.123) - this node is a cross-community bridge._
+- **Why does `cn()` connect `MobileNav.tsx` to `utils.ts`, `Button.tsx`, `lucide-react`, `TestimonialCarousel.tsx`, `app/page.tsx`?**
+  _High betweenness centrality (0.124) - this node is a cross-community bridge._
 - **Should `MobileNav.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.10634920634920635 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09061224489795919 - nodes in this community are weakly interconnected._
 - **Should `services.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.12857142857142856 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.10826210826210826 - nodes in this community are weakly interconnected._
