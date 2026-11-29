@@ -148,7 +148,7 @@ Load via Google Fonts, `display=swap`: Space Grotesk 600/700, Poppins 400, JetBr
 - **Hero**: left on desktop, centered on tablet and mobile (H1, lead, buttons).
 - **Card paragraphs**: justified. Card titles and taglines: left.
 - **CTA glass panel** and **Contact "Let’s Connect" intro**: left-aligned (`start`).
-- Tagline sits under card title with `margin-top: -12px`.
+- Card title and tagline are grouped together with a 4px gap.
 
 ---
 
@@ -245,7 +245,7 @@ All: JetBrains Mono 500, **2px border, radius 4px**. Size `[P]`: padding `14px 2
 | Primary (dark bg) | "Contact Me" (header), CTA, "Download My Resume ↓" | `--white` | `--ink-950` | `--white` | bg `--ink-950`, text `--white`, border `--ink-950` |
 | Ghost (dark bg) | "Explore My Work" | transparent | `--white` | `--white` | bg `--white`, text `--ink-950`, sheen sweep |
 | Accent (light bg CTA) | "Explore All Services" | `--blue-600` | `--white` | `--blue-600` | bg/border `--blue-700` |
-| Outline (light bg) | "Explore All Projects" | transparent | `--blue-600` | `--blue-600` `[I]` | text `--blue-700`, sheen sweep |
+| Outline (light bg) | "Explore All Projects" | transparent | `--blue-600` | `--blue-600` `[I]` | bg `--blue-600`, text `--white`, sheen sweep |
 | Link-button | inside cards | transparent | `--blue-600` | none, padding 0, margin 0 | `float` animation, transition 1.3s |
 
 Link-button: right-aligned, label ends with ` →`, min-height 44px (touch target). Float `[P]`: `translateY(-4px)`, 1.3s `--ease-smooth`.
@@ -261,6 +261,7 @@ On light sections the eyebrow is a pill: bg `--white`, 1px `--border-strong`, te
 Bg `--white`, 1px `--border`, radius 5px, padding 16px, gap 12px, `--shadow-card`.
 Hover: border `--border-strong`, `--shadow-card-hover`. Transition `[P]`: 500ms `--ease-smooth`.
 Content order: icon image (24% width desktop, 18% mobile, auto tablet) → H2 title → Aldrich tagline → paragraph → divider (gap 0, `--border-strong` `[I]`) → link-button.
+Title and tagline share a flex-column group with a 4px gap.
 Divider `[P]`: sits flush above the link-button row (zero gap between them).
 Project cards: same, tagline is the category in 12px Aldrich.
 
@@ -329,22 +330,22 @@ Full-width embedded map, height 560px. Section intro above: eyebrow "My Location
 - **Scroll states:** at the top of the page the Header is transparent with a transparent bottom border, so it blends into the hero banner. After scrolling more than 8px: bg `--blue-900` at 85% opacity, `backdrop-filter: blur(8px)`, 1px bottom border `--glass-eyebrow-border`. Transition 300ms `--ease-smooth`. While the mobile menu is open the Header is solid `--blue-900` with the border.
 - **Desktop layout (≥1025px):** 3-column grid `1fr auto 1fr`. Logo left, nav centered, Primary button right.
 - **Logo:** image `public/images/logo-header.png` (white wordmark, no tagline, for dark backgrounds). Height 36px mobile, 40px tablet and up. Links to `/`. The original logo with tagline is for light backgrounds only.
-- **Links:** Poppins 400, 16px, `--surface-50`, gap 32px, min-height 44px, never wrap. Hover/active: `--white`, 2px underline `--blue-600`, offset 6px.
+- **Desktop links:** Poppins 400, 16px, `--surface-50`, 12px horizontal padding, 8px gap between items, min-height 44px, never wrap (32px text-to-text). Hover reveals a 2px `--code-accent` line sliding in from the left; the active link keeps the line visible.
 - **Items:** Home · Services · About · Portfolio · Resources, then the CTA. Data lives in `nav.ts`.
-- **Services:** the label is a link to `/services`. A separate chevron button (32px wide, 44px tall) toggles the dropdown. Dropdown has exactly three items: Web Development, Mobile App Development, AI & LLM Solutions. "All Services" is not in the dropdown.
+- **Services:** the label is a link to `/services`. A separate chevron button (28px wide, 44px tall) toggles the dropdown. Dropdown has exactly three items: Web Development, Mobile App Development, AI & LLM Solutions. "All Services" is not in the dropdown.
 - **Resources:** a disclosure button with chevron. Dropdown items: FAQs, Schedule Consultation.
-- **Dropdown panel:** bg `--blue-900`, 1px `--glass-eyebrow-border`, radius 5px, `--shadow-card-hover`, min-width 256px and grows to fit the longest item. Items: Poppins 400 16px, `--surface-50`, min-height 44px, padding `0 16px`, no line breaks. Item hover/active: bg `--glass-eyebrow-from`, text `--white`. Opens on mouse hover and on click / Enter / Space. Closes on Escape, outside click or focus leaving. Fade and 4px slide, 300ms `--ease-smooth`.
+- **Dropdown panel:** bg `--blue-900`, 1px `--glass-eyebrow-border`, radius 5px, `--shadow-card-hover`, min-width 256px and grows to fit the longest item. Items: Poppins 400 16px, `--surface-50`, min-height 44px, padding `0 20px`, no line breaks. Item hover/active: bg `--glass-eyebrow-from`, text `--white`, and a left-side `--code-accent` bar. Opens on mouse hover and on click / Enter / Space. Closes on Escape, outside click or focus leaving. Fade and 4px slide, 300ms `--ease-smooth`.
 - **CTA:** one Primary button, label from `nav.ts` ("Contact Me").
 - **Mobile (below 1025px, tablet included):** 24px stroke hamburger (44px target). Full-width panel under the Header, bg `--blue-900`, top border `--glass-eyebrow-border`, padding `32px 20px` (tablet `32px 32px`), scrolls if taller than the screen. Links stacked, gap 24px. Groups are accordions. The Services row is a link plus a separate chevron button. Primary button at the bottom, full width. Focus is trapped inside the panel, Escape closes it, page scroll is locked while open, and it closes on navigation.
 
 ### 6.12 Footer `[P]`
-- **Surface:** bg `--ink-950`, text `--code-text`. Padding `64px 40px 32px` (tablet `64 32 32`, mobile `48 20 24`). Inner content max 1200px. Sits at the bottom of the page even on short pages.
+- **Surface:** bg `--ink-950`, text `--code-text`. Padding `64px 40px 32px` (tablet `64 32 32`, mobile `48 20 24`). Inner content max 1200px. The footer has `min-height: 100svh` and a flex-column layout; the main content is vertically centered in the available space and the bottom bar stays at the bottom.
 - **Desktop layout (≥1025px):** 12-column grid. Left, 5 columns: brand block. Right, 7 columns: three equal columns Pages, Services, Contact. Gap 32px between the two sides.
 - **Tablet:** brand block full width on top, then Pages, Services, Contact as 3 columns. **Mobile:** everything in 1 column. Gap between blocks 48px, between columns 32px.
 - **Brand block:** logo image `logo-header.png`, height 64px mobile / 80px tablet / 96px desktop, then the positioning statement under it (Poppins 400, 14px, line-height 1.5, `--code-text`, max-width 28rem). Statement copy lives in `site.ts` (`positioning`), max 20 words (`docs/CONTENT.md`).
 - **Link columns:** headings (`h2`) Space Grotesk 600 18px `--surface-50`. Links Poppins 400 14px `--code-text`, min-height 32px, hover `--code-accent`. Pages: Home, About, Portfolio, FAQs, Schedule Consultation, Contact. Services: Web Development, Mobile App Development, AI & LLM Solutions. Data lives in `nav.ts`.
 - **Contact column:** email (`mailto:`), phone (`tel:`), location. Each with a 16px stroke icon, same link style. Data lives in `site.ts`.
-- **Bottom bar:** margin-top 48px, padding-top 24px, 1px top border `--code-border`. Left: copyright "© 2026 Aazib Ali. All rights reserved." and the Privacy Policy link. Right: 16px coffee icon and "Built with Next.js, Tailwind CSS and a lot of coffee." All in JetBrains Mono 400 13px `--code-title`, link hover `--code-accent`. Stacks vertically below 768px.
+- **Bottom bar:** margin-top 48px, padding-top 24px, 1px top border `--code-border`. At ≥1025px, the left side has "Built with Next.js, Tailwind CSS and a lot of coffee." followed by a 16px coffee icon; the right side has copyright and Privacy Policy separated by a 1px divider. Below 1025px, the left and right groups stack vertically. All text is JetBrains Mono 400 13px `--code-title`; the Privacy Policy hover color is `--code-accent`.
 - **Socials:** icons 20px stroke, `--code-text`, hover `--code-accent`. Hidden until real links exist in `site.ts`. lucide-react has no brand icons, so inline SVGs are used.
 
 ### 6.13 Forms `[P]`
@@ -397,7 +398,7 @@ No parallax, bounce, or auto-playing video.
 - Header button label: "Contact Me". `[P]`
 - Services names: Web Development · Mobile App Development · AI & LLM Solutions. Use `&`, not "and". `[S]`
 - Apostrophes: always typographic `’` (the source mixes `’` and `'`). `[P]`
-- Eyebrows: short, 2–4 words (current examples: "Open to Remote Work", "How I Work", "CLIENT FEEDBACK", "INDUSTRIES I SERVE", "Let’s Connect"). `[S]`
+- Eyebrows: short, 2–4 words ("Open For Freelance", "A Bit About Me", "My Journey", "My Location", "Let’s Connect"). `[S]`
 - Location: Islamabad, Pakistan. Contact line uses Aldrich. `[S]`
 - Footer "built with" line is a deliberate light-tone exception (owner request). `[P]`
 

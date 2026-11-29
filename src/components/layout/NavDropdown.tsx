@@ -4,7 +4,12 @@ import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import type { FocusEvent, KeyboardEvent, MouseEvent, PointerEvent } from "react";
-import { navLinkActive, navLinkBase } from "@/components/layout/navStyles";
+import {
+  desktopNavLink,
+  desktopNavLinkActive,
+  dropdownItem,
+  dropdownItemActive,
+} from "@/components/layout/navStyles";
 import type { NavGroup } from "@/data/nav";
 import { isActivePath } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
@@ -23,6 +28,7 @@ export function NavDropdown({ group, pathname }: NavDropdownProps) {
   const active = group.href
     ? isActivePath(pathname, group.href)
     : group.children.some((child) => isActivePath(pathname, child.href, true));
+  const highlighted = active || open;
 
   useEffect(() => {
     if (!open) return;
@@ -93,7 +99,11 @@ export function NavDropdown({ group, pathname }: NavDropdownProps) {
             href={group.href}
             aria-current={pathname === group.href ? "page" : undefined}
             onClick={() => setOpen(false)}
-            className={cn(navLinkBase, active && navLinkActive)}
+            className={cn(
+              desktopNavLink,
+              "pr-0.5 after:right-0.5",
+              highlighted && desktopNavLinkActive,
+            )}
           >
             {group.label}
           </Link>
@@ -104,7 +114,10 @@ export function NavDropdown({ group, pathname }: NavDropdownProps) {
             aria-controls={menuId}
             aria-label={`${group.label} menu`}
             onClick={handleClick}
-            className="flex min-h-11 w-8 items-center justify-center text-surface-50 transition-colors duration-300 ease-smooth hover:text-white focus-visible:outline-white"
+            className={cn(
+              "flex min-h-11 w-7 items-center justify-center text-surface-50 transition-colors duration-300 ease-smooth hover:text-white focus-visible:outline-white",
+              highlighted && "text-white",
+            )}
           >
             {chevron}
           </button>
@@ -116,7 +129,11 @@ export function NavDropdown({ group, pathname }: NavDropdownProps) {
           aria-expanded={open}
           aria-controls={menuId}
           onClick={handleClick}
-          className={cn(navLinkBase, "gap-1.5", active && navLinkActive)}
+          className={cn(
+            desktopNavLink,
+            "gap-1.5",
+            highlighted && desktopNavLinkActive,
+          )}
         >
           {group.label}
           {chevron}
@@ -143,10 +160,7 @@ export function NavDropdown({ group, pathname }: NavDropdownProps) {
                   href={child.href}
                   aria-current={childActive ? "page" : undefined}
                   onClick={() => setOpen(false)}
-                  className={cn(
-                    "flex min-h-11 items-center whitespace-nowrap rounded-btn px-4 font-body text-base font-normal leading-[1.4] text-surface-50 transition-colors duration-300 ease-smooth hover:bg-glass-eyebrow-from hover:text-white focus-visible:outline-white",
-                    childActive && "bg-glass-eyebrow-from text-white",
-                  )}
+                  className={cn(dropdownItem, childActive && dropdownItemActive)}
                 >
                   {child.label}
                 </Link>

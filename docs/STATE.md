@@ -11,8 +11,9 @@
 
 ## CURRENT STATUS
 
-- **Phase:** Phase 0 setup remains pending `.env.local` and Vercel import. Phase 1 is complete. Phase 2 and Phase 3 implementations are in place, with visual signoff still pending for the listed primitives and layout. Phase 4 home sections are assembled; real project content and final preview remain pending.
+- **Phase:** Phase 0 setup remains pending `.env.local` and Vercel import. Phase 1 is complete. Phase 2 and Phase 3 implementations are in place; Button, Card, Header, and Footer previews are checked, while the remaining previews listed below are pending. Phase 4 home sections are assembled; real project content and final preview remain pending.
 - **Home page:** `src/app/page.tsx` composes `Hero` + `CodeWindow`, `Services`, `TechCarousel`, `Work`, `Process`, `Testimonials`, `Industries`, and `ClosingCTA`, in that order. There is no temporary primitive preview.
+- **Header / Footer / Card / Button preview (2026-11-29):** Local `pnpm build` passed. Production preview at 375 / 768 / 1025 / 1280px confirmed no horizontal overflow, responsive desktop/mobile navigation, mobile menu open/close, 28px desktop Services chevron, 4px Card title/tagline gap, and Footer `min-height: 100svh` with vertically centered main content. The Footer bottom bar stacks below 1025px and switches to left/right alignment at 1025px. Desktop nav hover/active lines and dropdown accent bar use `--code-accent`; dropdown item padding is 20px each side. Outline Button hover resolves to `--blue-600` background and `--white` text.
 - **Implemented files:**
   - Config & styles: `next.config.ts` (Cache Components, Partial Prefetching, security headers), `src/styles/tokens.css`, `src/app/globals.css`
   - Lib & data: `src/lib/fonts.ts`, `src/lib/navigation.ts`, `src/lib/seo.ts`, `src/lib/utils.ts`; `src/data/site.ts`, `nav.ts`, `hero.ts`, `services.ts`, `projects.ts`, `process.ts`, `tech.ts`, `testimonials.ts`, `industries.ts`, `codeWindow.ts`, `cta.ts`, and `types.ts`
@@ -27,11 +28,11 @@
 - **Industries verification:** Production browser checks at 375 / 768 / 1280px confirmed 6 requested cards in 1 / 2 / 3 columns, placement directly after Testimonials, contrasting `--surface-50` background, and no horizontal overflow. Reused Card hover transitions; copy and Lucide icons are in `src/data/industries.ts`.
 - **Closing CTA verification:** Production browser checks at 375 / 768 / 1280px confirmed `/images/Hero-cta-bg.png` loads on the final CTA section above the footer with centered `cover` sizing and no-repeat. `ClosingCTA.tsx`, `src/data/cta.ts`, and `src/app/globals.css` provide the glass panel and Contact button; Hero buttons have no image background.
 - **CodeWindow files:** `CodeWindow.tsx`, `CodeWindowEditor.tsx`, `codeWindowSyntax.tsx`, `useCodeWindowAnimation.ts`, `src/data/codeWindow.ts`, `src/app/globals.css`, `src/styles/tokens.css`, `docs/DESIGN.md`, and the Hero width integration in `Hero.tsx`. No dependencies were added for the carousel, timeline, Industries section, or CTA.
-- **Owner approved in preview:** `Button`, `Card`, `Eyebrow`, `IconNode`, `SectionIntro`. Pending preview: `Input`, `Textarea`, `Reveal`, `Header`, `Footer`, `Hero`.
+- **Owner approved in preview:** `Button`, `Card`, `Eyebrow`, `IconNode`, `SectionIntro`. Header, Footer, Card, and Button responsive previews have now been checked at 375 / 768 / 1025 / 1280px. Pending preview: `MobileNav` keyboard/focus behavior, `Input`, `Textarea`, `Reveal`, and `Hero`.
 
 ## NEXT (IN ORDER)
 
-1. Preview at 375 / 768 / 1025 / 1280px: `Header`, `MobileNav`, `Footer` (customized 64/80/96px logo + 14px `--code-text` statement), `Hero`, `Input`, `Textarea`, and `Reveal`. Mark Phase 2, Phase 3, and `Hero` `[x]` once verified.
+1. Preview remaining items at 375 / 768 / 1025 / 1280px: `MobileNav` keyboard/focus behavior, `Hero`, `Input`, `Textarea`, and `Reveal`. Complete Phase 2 after the remaining primitive previews pass; Phase 3 Header/Footer previews are done, with MobileNav behavior still to verify.
 2. Replace the six `projects.ts` placeholders with owner-supplied project details; do not invent client names, outcomes, or metrics.
 3. Owner decisions: approve final `site.ts` positioning statement and page primary keywords, and supply social links, booking link (Calendly/Cal.com), resume PDF, light-bg logo, and remaining page/project content.
 4. Build the planned About/Contact functionality and remaining routes; integrate analytics only when those features are in scope.
@@ -74,8 +75,8 @@
 
 ## PHASE 2: UI PRIMITIVES (`src/components/ui/` & `src/components/shared/`)
 
-- [x] `Button` (`primary`, `ghost`, `outline`, `link`, `submit`)
-- [x] `Card` (hover state, shadow, border)
+- [x] `Button` (`primary`, `ghost`, `outline`, `link`, `submit`; outline hover uses `--blue-600` background and `--white` text)
+- [x] `Card` (hover state, shadow, border; title/tagline group uses a 4px gap)
 - [x] `Eyebrow` (glass pill on dark, white pill on light)
 - [x] `IconNode` (`process` and `strength` sizing, hover ring)
 - [~] `Field` (shared label and message shell). Written, preview pending.
@@ -85,9 +86,9 @@
 
 ## PHASE 3: LAYOUT
 
-- [~] `Header` (`DesktopNav`, `NavDropdown`, `navStyles.ts`, `lib/navigation.ts`). Written, preview pending.
-- [~] `MobileNav` (hamburger, full-width panel, accordions, focus trap, Escape, scroll lock). Written, preview pending.
-- [~] `Footer` (customized 64/80/96px logo, 14px `--code-text` positioning statement, Pages / Services / Contact columns, bottom bar). Written, preview pending.
+- [x] `Header` (`DesktopNav`, `NavDropdown`, `navStyles.ts`, `lib/navigation.ts`); responsive preview passed at 375 / 768 / 1025 / 1280px, including desktop nav hover/active line, dropdown accent bar and 28px Services chevron.
+- [~] `MobileNav` (hamburger, full-width panel, accordions, focus trap, Escape, scroll lock); responsive open/close preview passed at 375 / 768px, keyboard/focus behavior still pending.
+- [x] `Footer` (customized 64/80/96px logo, 14px `--code-text` positioning statement, Pages / Services / Contact columns); full-height centering and responsive bottom bar preview passed at 375 / 768 / 1025 / 1280px.
 
 ## PHASE 4: HOME SECTIONS
 

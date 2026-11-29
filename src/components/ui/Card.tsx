@@ -60,20 +60,22 @@ export function Card({
         />
       ) : null}
 
-      <Heading className="font-display text-lg font-semibold leading-[1.3] text-ink-900 md:text-xl lg:text-2xl">
-        {title}
-      </Heading>
+      <div className="flex flex-col gap-1">
+        <Heading className="font-display text-lg font-semibold leading-[1.3] text-ink-900 md:text-xl lg:text-2xl">
+          {title}
+        </Heading>
 
-      {tagline ? (
-        <p
-          className={cn(
-            "-mt-3 font-tag font-normal leading-[1.6] text-ink-900",
-            taglineSize === "small" ? "text-xs" : "text-base",
-          )}
-        >
-          {tagline}
-        </p>
-      ) : null}
+        {tagline ? (
+          <p
+            className={cn(
+              "font-tag font-normal leading-[1.6] text-ink-900",
+              taglineSize === "small" ? "text-xs" : "text-base",
+            )}
+          >
+            {tagline}
+          </p>
+        ) : null}
+      </div>
 
       <p className="text-justify font-body text-[13px] leading-[1.6] text-slate-600 md:text-sm lg:text-base">
         {description}

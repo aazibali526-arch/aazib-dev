@@ -51,7 +51,7 @@ const variants: Record<ButtonVariant, string> = {
   ),
   outline: cn(
     solid,
-    "btn-shine btn-shine-blue border-blue-600 bg-transparent text-blue-600 hover:text-blue-700",
+    "btn-shine btn-shine-blue border-blue-600 bg-transparent text-blue-600 hover:bg-blue-600 hover:text-white",
   ),
   accent,
   submit: accent,
