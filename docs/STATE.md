@@ -11,29 +11,30 @@
 
 ## CURRENT STATUS
 
-- **Phase:** Phase 0 setup remains pending `.env.local` and Vercel import. Phase 1 is complete. Phase 2 and Phase 3 implementations are in place; Button, Card, Header, and Footer previews are checked, while the remaining previews listed below are pending. Phase 4 home sections are assembled; real project content and final preview remain pending.
+- **Phase:** Phase 0 setup remains pending `.env.local` and Vercel import. Phase 1 is complete. Phase 2 and Phase 3 implementations are in place; Button, Card, Header, and Footer previews are checked, while the remaining previews listed below are pending. Phase 4 home sections are assembled; Work now has five project entries and screenshots, but its responsive visual preview and some owner confirmations remain pending.
 - **Home page:** `src/app/page.tsx` composes `Hero` + `CodeWindow`, `Services`, `TechCarousel`, `Work`, `Process`, `Testimonials`, `Industries`, and `ClosingCTA`, in that order. There is no temporary primitive preview.
 - **Header / Footer / Card / Button preview (2026-11-29):** Local `pnpm build` passed. Production preview at 375 / 768 / 1025 / 1280px confirmed no horizontal overflow, responsive desktop/mobile navigation, mobile menu open/close, 28px desktop Services chevron, 4px Card title/tagline gap, and Footer `min-height: 100svh` with vertically centered main content. The Footer bottom bar stacks below 1025px and switches to left/right alignment at 1025px. Desktop nav hover/active lines and dropdown accent bar use `--code-accent`; dropdown item padding is 20px each side. Outline Button hover resolves to `--blue-600` background and `--white` text.
 - **Implemented files:**
   - Config & styles: `next.config.ts` (Cache Components, Partial Prefetching, security headers), `src/styles/tokens.css`, `src/app/globals.css`
   - Lib & data: `src/lib/fonts.ts`, `src/lib/navigation.ts`, `src/lib/seo.ts`, `src/lib/utils.ts`; `src/data/site.ts`, `nav.ts`, `hero.ts`, `services.ts`, `projects.ts`, `process.ts`, `tech.ts`, `testimonials.ts`, `industries.ts`, `codeWindow.ts`, `cta.ts`, and `types.ts`
-  - UI & shared primitives: `Button`, `Card`, `Eyebrow`, `IconNode`, `Field`, `Input`, `Textarea`, `SectionIntro`, `Reveal`
-  - Layout & sections: `Header`, `DesktopNav`, `NavDropdown`, `MobileNav`, `navStyles.ts`, `Footer`; `Hero`, `CodeWindow` and its editor/syntax/animation helpers, `Services`, `TechCarousel`, `Work`, `Process`, `ProcessList`, `Testimonials`, `TestimonialCarousel`, `Industries`, and `ClosingCTA`
-  - App routes & assets: `layout.tsx`, assembled home `page.tsx`, About and Contact route stubs, basic `robots.ts` and `sitemap.ts`, `public/images/logo-header.png`, `public/images/Hero-cta-bg.png`, and local tech SVGs in `public/images/tech/`
-- **Incomplete or placeholder work:** `src/data/projects.ts` contains six generic placeholder cards, not real project details. About and Contact pages remain stubs. `ContactForm.tsx`, `MapEmbed.tsx`, and `src/actions/contact.ts` are empty placeholders. Services detail, portfolio, FAQ, schedule, and privacy routes are not implemented. No resume PDF, social links, per-page SEO metadata, OG images, JSON-LD, Vercel Analytics, or Speed Insights integration is present.
+  - UI & shared primitives: `Button`, `Card`, `Chip`, `Eyebrow`, `IconNode`, `Field`, `Input`, `Textarea`, `SectionIntro`, `Reveal`
+  - Layout & sections: `Header`, `DesktopNav`, `NavDropdown`, `MobileNav`, `navStyles.ts`, `Footer`; `Hero`, `CodeWindow` and its editor/syntax/animation helpers, `Services`, `TechCarousel`, `Work`, `ProjectCard`, `Process`, `ProcessList`, `Testimonials`, `TestimonialCarousel`, `Industries`, and `ClosingCTA`
+  - App routes & assets: `layout.tsx`, assembled home `page.tsx`, About and Contact route stubs, basic `robots.ts` and `sitemap.ts`, `public/images/logo-header.png`, `public/images/Hero-cta-bg.png`, project images in `public/images/projects/`, and local tech SVGs in `public/images/tech/`
+- **Incomplete or placeholder work:** `src/data/projects.ts` now contains five named project entries with descriptions, highlights, technology/category chips, and local screenshots. PakTrails, CrashSense, and Synthesia still use `"#"` placeholder links; Suraket and Mayfair Living need owner-confirmed technology stacks, and Mayfair Living still needs a link. The Work section has not had its responsive visual preview. About and Contact pages remain stubs. `ContactForm.tsx`, `MapEmbed.tsx`, and `src/actions/contact.ts` are empty placeholders. Services detail, portfolio, FAQ, schedule, and privacy routes are not implemented. No resume PDF, social links, per-page SEO metadata, OG images, JSON-LD, Vercel Analytics, or Speed Insights integration is present.
 - **Checks:** `pnpm lint`, `pnpm exec tsc --noEmit`, and `pnpm build` pass. CodeWindow browser checks pass at 375 / 768 / 1280px, including viewport entry/exit/resume, autocomplete, selection, and reduced motion. Services verified at 375 / 768 / 1280px with 1 / 2 / 3 columns, the shared IconNode hover, reduced motion, and no overlap or layout shift. The initial TechCarousel verification was a 12-logo baseline; its historical measurements were 3744 / 4680 / 5760px groups and 113.5 / 104 / 94.4-second loops. The expanded carousel is verified separately below. Testimonials retains the approved "CLIENT FEEDBACK" eyebrow, "What Clients Say About My Work" heading, supporting copy, all 8 reviews, 5-star gold ratings, two slides on tablet/desktop and one on mobile, bottom-aligned names, and looping Previous / Next navigation. Production browser checks used a separate production server because the shared dev server on :3000 served stale carousel CSS. Strict Mode and unmount runtime checks were not independently verified because another Next dev server held the workspace lock.
 - **Tech Stack update:** The owner-attested carousel contains 45 distinct entries across 8 categories, including the existing GitHub logo, with Python listed once. `public/images/tech/` contains 51 SVG assets; 42 technologies use SVG marks and three use text wordmarks. Production checks at 375 / 768 / 1280px verified all 42 referenced SVG logos load, no horizontal overflow, preserved 33 / 45 / 61px/s speeds, hover scale/color and pause behavior, white variants for dark logos, and static reduced-motion behavior. React Native, OpenAI, and AWS use text wordmarks because the chosen local Simple Icons set has no matching icons. The earlier pending owner-confirmation note is resolved by this attestation; the list does not claim use on specific shipped projects.
 - **Testimonials content:** Reviewer names, in order: Muhammad Tayyab, Shahid Gillani, Saad Saleem, Saira Iftekhar, Saba Zafar, Daniel Brooks, Oliver Bennett, Ethan Wilson. Review text is retained in `src/data/testimonials.ts`.
 - **How I Work verification:** Production browser checks at 375 / 768 / 1280px confirmed exactly 3 steps, stacked intro/timeline at mobile and tablet, and left-intro/right-timeline columns on desktop with no overflow. Progress advanced through active/completed states 0→1→2 and reversed 2→1→0; reduced motion kept all steps static and hid the filled track. Copy is in `src/data/process.ts`.
 - **Industries verification:** Production browser checks at 375 / 768 / 1280px confirmed 6 requested cards in 1 / 2 / 3 columns, placement directly after Testimonials, contrasting `--surface-50` background, and no horizontal overflow. Reused Card hover transitions; copy and Lucide icons are in `src/data/industries.ts`.
 - **Closing CTA verification:** Production browser checks at 375 / 768 / 1280px confirmed `/images/Hero-cta-bg.png` loads on the final CTA section above the footer with centered `cover` sizing and no-repeat. `ClosingCTA.tsx`, `src/data/cta.ts`, and `src/app/globals.css` provide the glass panel and Contact button; Hero buttons have no image background.
+- **Work update (2026-11-29):** `Work.tsx` now sorts five project entries by priority and renders custom `ProjectCard` components with responsive project layouts, badges, content, links, and metadata chips. `Chip.tsx` provides default, accent, and soft tones. Local screenshots are wired for PakTrails, CrashSense, Synthesia, Suraket, and Mayfair Living in `public/images/projects/`. `pnpm lint`, `pnpm exec tsc --noEmit`, and `pnpm build` pass; project image paths exist. Responsive visual verification remains pending.
 - **CodeWindow files:** `CodeWindow.tsx`, `CodeWindowEditor.tsx`, `codeWindowSyntax.tsx`, `useCodeWindowAnimation.ts`, `src/data/codeWindow.ts`, `src/app/globals.css`, `src/styles/tokens.css`, `docs/DESIGN.md`, and the Hero width integration in `Hero.tsx`. No dependencies were added for the carousel, timeline, Industries section, or CTA.
-- **Owner approved in preview:** `Button`, `Card`, `Eyebrow`, `IconNode`, `SectionIntro`. Header, Footer, Card, and Button responsive previews have now been checked at 375 / 768 / 1025 / 1280px. Pending preview: `MobileNav` keyboard/focus behavior, `Input`, `Textarea`, `Reveal`, and `Hero`.
+- **Owner approved in preview:** `Button`, `Card`, `Eyebrow`, `IconNode`, `SectionIntro`. Header, Footer, Card, and Button responsive previews have now been checked at 375 / 768 / 1025 / 1280px. Pending preview: `MobileNav` keyboard/focus behavior, `Input`, `Textarea`, `Reveal`, `Hero`, and the updated Work project-card layout.
 
 ## NEXT (IN ORDER)
 
-1. Preview remaining items at 375 / 768 / 1025 / 1280px: `MobileNav` keyboard/focus behavior, `Hero`, `Input`, `Textarea`, and `Reveal`. Complete Phase 2 after the remaining primitive previews pass; Phase 3 Header/Footer previews are done, with MobileNav behavior still to verify.
-2. Replace the six `projects.ts` placeholders with owner-supplied project details; do not invent client names, outcomes, or metrics.
+1. Preview remaining items at 375 / 768 / 1025 / 1280px: `MobileNav` keyboard/focus behavior, `Hero`, `Input`, `Textarea`, `Reveal`, and the Work project-card layout. Complete Phase 2 after the remaining primitive previews pass; Phase 3 Header/Footer previews are done, with MobileNav behavior still to verify.
+2. Confirm project details that remain unresolved: Suraket and Mayfair Living technology stacks, Mayfair Living link, and destinations for the three `"#"` project links; do not invent client names, outcomes, or metrics.
 3. Owner decisions: approve final `site.ts` positioning statement and page primary keywords, and supply social links, booking link (Calendly/Cal.com), resume PDF, light-bg logo, and remaining page/project content.
 4. Build the planned About/Contact functionality and remaining routes; integrate analytics only when those features are in scope.
 
@@ -96,7 +97,7 @@
 - [~] `CodeWindow` (visual upgrade completed; title updated and trailing blank row removed; animation implemented; Strict Mode and unmount verification pending)
 - [x] `Services` (3 cards; desktop 3-column grid, service icons, shared IconNode hover effect, and filled accent CTA)
 - [x] `TechCarousel` (45 distinct owner-attested technologies across 8 categories, 42 local Simple Icons SVGs, three wordmark fallbacks, unique Python entry, brand/white hover states, preserved speed and responsive behavior)
-- [x] `Work` section and six-card layout (project data remains placeholder; replace with real owner-supplied details)
+- [~] `Work` section and five custom project cards (project descriptions, highlights, metadata, and screenshot assets are wired; responsive visual preview and remaining owner confirmations pending)
 - [x] `Process` (three-step responsive timeline stacked on mobile/tablet and split intro-left/timeline-right on desktop, with scroll-driven line fill and reduced-motion support)
 - [x] `Testimonials` (restored original Embla carousel; reviewer names below reviews, looping navigation, gold stars, 2 cards desktop/tablet, one card mobile)
 - [x] `Industries` (six responsive cards in a 3 / 2 / 1 grid after Testimonials)
@@ -109,7 +110,7 @@
 - [ ] Extract and review existing copy from Elementor exports
 - [ ] Generate and approve SEO-focused copy per section
 - [ ] Finalize footer positioning text in `src/data/site.ts`
-- [ ] Replace the six placeholder entries in `projects.ts` with real project content
+- [~] Confirm remaining project data in `projects.ts` (Suraket and Mayfair Living technology stacks, Mayfair Living link, and project detail destinations)
 - [x] Remove the Strengths section and its dedicated component and data per owner request
 - [x] Fill `testimonials.ts` with the supplied 8 testimonials
 - [ ] Write unique meta title and description for every page
@@ -152,7 +153,7 @@
 - [x] Header logo (`public/images/logo-header.png`)
 - [ ] Light-background logo with tagline
 - [ ] Social profile links & resume PDF
-- [ ] Project details, screenshots, and service icons
+- [~] Confirm remaining project details (Suraket and Mayfair Living technology stacks; Mayfair Living link) and supply service icons
 - [ ] Primary keywords per page & copy approvals
 - [ ] Booking link for Schedule Consultation (Calendly / Cal.com)
 - [ ] Default meta description approval

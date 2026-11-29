@@ -185,7 +185,7 @@ Hero direction: row on desktop, column on tablet and below. The hero extends und
 Between blocks 16px · inside cards 12px · card padding 16px · grid gap 16px.
 
 ### Card grids `[S]`/`[P]`
-Desktop 3 columns · tablet 2 `[S]` · mobile 1 `[P]`. Services: 3 cards. Projects: 6 cards (3×2). Industries: 6 shared Card items (3/2/1 columns), Lucide icons, no links.
+Services: 3 cards in a desktop 3-column grid. Industries: 6 shared Card items (3/2/1 columns), Lucide icons, no links. Work uses five custom `ProjectCard` items in a 12-column desktop grid, 2 columns on tablet, and 1 column on mobile. On desktop the cards span 12 / 8 / 4 / 6 / 6 columns in priority order; on tablet the two large cards and final card each span a full row.
 
 Industries content is in `src/data/industries.ts`.
 
@@ -199,6 +199,18 @@ Industries content is in `src/data/industries.ts`.
 | Startups & SaaS | Custom MVPs and scalable products that turn ideas into market-ready solutions. |
 
 Section intro: eyebrow "INDUSTRIES I SERVE"; heading "Shaping Digital Solutions for Every Industry"; description "Every industry has unique challenges. I build tailored web, mobile, and AI-powered solutions that help businesses streamline operations, improve customer experiences, and grow with technology."
+
+Work content is in `src/data/projects.ts`. Its intro is "Selected Work" / "Featured Projects" with the lead "AI, machine learning and full-stack products built with practical engineering." The CTA reads "Have an idea?" and "Let’s Build Something" (`/contact`).
+
+| Project | Desktop span (of 12) | Image |
+|---|---:|---|
+| PakTrails | 12 | `/images/projects/paktrails.png` |
+| CrashSense | 8 | `/images/projects/crashsense.png` |
+| Synthesia | 4 | `/images/projects/synthesia.png` |
+| Suraket | 6 | `/images/projects/suraket.png` |
+| Mayfair Living | 6 | `/images/projects/mayfair-living.png` |
+
+`ProjectCard` uses a 16:9 cover image, category/badge row, linked title where a link is available, tagline, project copy, optional highlights/details, and technology or category chips. Large cards place the visual beside the content from tablet up; small cards do so on desktop. The featured large card has the stronger blue border and card shadow. `[P]`
 
 ### Section background order `[S]`
 Hero (navy) → Services `--surface-50` → Tech carousel `--ink-950` → Work `--surface-100` → Process `--surface-50` → Testimonials `--surface-100` → Industries `--surface-50` → Closing CTA (cover image + glass panel).
@@ -261,9 +273,9 @@ On light sections the eyebrow is a pill: bg `--white`, 1px `--border-strong`, te
 Bg `--white`, 1px `--border`, radius 5px, padding 16px, gap 12px, `--shadow-card`.
 Hover: border `--border-strong`, `--shadow-card-hover`. Transition `[P]`: 500ms `--ease-smooth`.
 Content order: icon image (24% width desktop, 18% mobile, auto tablet) → H2 title → Aldrich tagline → paragraph → divider (gap 0, `--border-strong` `[I]`) → link-button.
-Title and tagline share a flex-column group with a 4px gap.
+Standard Card title and tagline share a flex-column group with a 4px gap.
 Divider `[P]`: sits flush above the link-button row (zero gap between them).
-Project cards: same, tagline is the category in 12px Aldrich.
+Project cards use a custom `ProjectCard`: category and optional badge share a metadata row; the project title is followed by a separate 16px Aldrich tagline with a 12px negative top margin. The category uses 12px Aldrich. Project card descriptions, highlights, notes, details, and chips render only when their data is present.
 
 ### 6.4 Icon node `[S]`
 Circle, bg `--surface-100`, 1px `--border-strong`, icon `--blue-600`. Stroke icons: 24 viewBox, stroke 2, round caps/joins (Lucide style).
