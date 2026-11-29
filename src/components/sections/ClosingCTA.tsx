@@ -5,7 +5,7 @@ export function ClosingCTA() {
   return (
     <section
       aria-label="Get in touch"
-      className="hero px-5 py-12 md:px-8 md:py-16 lg:px-10 lg:py-20"
+      className="closing-cta px-5 py-12 md:px-8 md:py-16 lg:px-10 lg:py-20"
     >
       <div className="mx-auto max-w-300">
         <div className="flex max-w-3xl flex-col items-start gap-4 rounded-card border border-glass-cta-border bg-linear-110 from-glass-cta-from to-glass-cta-to px-[18px] py-5 md:px-[26px] md:py-7 lg:px-8 lg:py-9">

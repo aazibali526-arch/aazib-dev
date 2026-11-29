@@ -11,32 +11,39 @@
 
 ## CURRENT STATUS
 
-- **Phase:** 0 nearly done (`.env.local` and Vercel import pending). Phase 1 done. Phase 2 written (preview pending for `Input`, `Textarea`, `Field`, `Reveal`). Phase 3 written (`Header`, `DesktopNav`, `NavDropdown`, `MobileNav`, `Footer`). Phase 4 in progress (`Hero`, `CodeWindow`, and `Services` implemented).
+- **Phase:** Phase 0 setup remains pending `.env.local` and Vercel import. Phase 1 is complete. Phase 2 and Phase 3 implementations are in place, with visual signoff still pending for the listed primitives and layout. Phase 4 home sections are assembled; real project content and final preview remain pending.
+- **Home page:** `src/app/page.tsx` composes `Hero` + `CodeWindow`, `Services`, `TechCarousel`, `Work`, `Process`, `Testimonials`, `Industries`, and `ClosingCTA`, in that order. There is no temporary primitive preview.
 - **Implemented files:**
   - Config & styles: `next.config.ts` (Cache Components, Partial Prefetching, security headers), `src/styles/tokens.css`, `src/app/globals.css`
-  - Lib & data: `src/lib/fonts.ts`, `src/lib/navigation.ts`, `src/lib/seo.ts`, `src/lib/utils.ts`, `src/data/site.ts`, `src/data/nav.ts`, `src/data/hero.ts`, `src/data/services.ts`
+  - Lib & data: `src/lib/fonts.ts`, `src/lib/navigation.ts`, `src/lib/seo.ts`, `src/lib/utils.ts`; `src/data/site.ts`, `nav.ts`, `hero.ts`, `services.ts`, `projects.ts`, `process.ts`, `tech.ts`, `testimonials.ts`, `industries.ts`, `codeWindow.ts`, `cta.ts`, and `types.ts`
   - UI & shared primitives: `Button`, `Card`, `Eyebrow`, `IconNode`, `Field`, `Input`, `Textarea`, `SectionIntro`, `Reveal`
-  - Layout & sections: `Header`, `DesktopNav`, `NavDropdown`, `MobileNav`, `navStyles.ts`, `Footer`, `Hero`, `CodeWindow`, `Services`
-  - App routes & assets: `layout.tsx`, `page.tsx` (`Hero` + TEMP primitive preview), stubs for `about/page.tsx`, `contact/page.tsx`, `robots.ts`, `sitemap.ts`, and `public/images/logo-header.png`
-- **Still empty (0 bytes):** `src/actions/contact.ts`, `src/data/{projects,process,strengths,testimonials}.ts`, and section components `TechCarousel`, `Work`, `Process`, `Strengths`, `Testimonials`, `ClosingCTA`, `ContactForm`, `MapEmbed`.
-- **Checks:** `pnpm lint`, `pnpm exec tsc --noEmit`, and `pnpm build` pass. CodeWindow browser checks pass at 375 / 768 / 1280px, including viewport entry/exit/resume, autocomplete, selection, and reduced motion. Services verified at 375 / 768 / 1280px with 1 / 2 / 3 columns, the shared IconNode hover, reduced motion, and no overlap or layout shift. Strict Mode and unmount runtime checks were not independently verified because another Next dev server holds the workspace lock.
-- **CodeWindow files:** `CodeWindow.tsx`, `CodeWindowEditor.tsx`, `codeWindowSyntax.tsx`, `useCodeWindowAnimation.ts`, `src/data/codeWindow.ts`, `src/app/globals.css`, `src/styles/tokens.css`, `docs/DESIGN.md`, and the Hero width integration in `Hero.tsx`. No dependencies added.
+  - Layout & sections: `Header`, `DesktopNav`, `NavDropdown`, `MobileNav`, `navStyles.ts`, `Footer`; `Hero`, `CodeWindow` and its editor/syntax/animation helpers, `Services`, `TechCarousel`, `Work`, `Process`, `ProcessList`, `Testimonials`, `TestimonialCarousel`, `Industries`, and `ClosingCTA`
+  - App routes & assets: `layout.tsx`, assembled home `page.tsx`, About and Contact route stubs, basic `robots.ts` and `sitemap.ts`, `public/images/logo-header.png`, `public/images/Hero-cta-bg.png`, and local tech SVGs in `public/images/tech/`
+- **Incomplete or placeholder work:** `src/data/projects.ts` contains six generic placeholder cards, not real project details. About and Contact pages remain stubs. `ContactForm.tsx`, `MapEmbed.tsx`, and `src/actions/contact.ts` are empty placeholders. Services detail, portfolio, FAQ, schedule, and privacy routes are not implemented. No resume PDF, social links, per-page SEO metadata, OG images, JSON-LD, Vercel Analytics, or Speed Insights integration is present.
+- **Checks:** `pnpm lint`, `pnpm exec tsc --noEmit`, and `pnpm build` pass. CodeWindow browser checks pass at 375 / 768 / 1280px, including viewport entry/exit/resume, autocomplete, selection, and reduced motion. Services verified at 375 / 768 / 1280px with 1 / 2 / 3 columns, the shared IconNode hover, reduced motion, and no overlap or layout shift. The initial TechCarousel verification was a 12-logo baseline; its historical measurements were 3744 / 4680 / 5760px groups and 113.5 / 104 / 94.4-second loops. The expanded carousel is verified separately below. Testimonials retains the approved "CLIENT FEEDBACK" eyebrow, "What Clients Say About My Work" heading, supporting copy, all 8 reviews, 5-star gold ratings, two slides on tablet/desktop and one on mobile, bottom-aligned names, and looping Previous / Next navigation. Production browser checks used a separate production server because the shared dev server on :3000 served stale carousel CSS. Strict Mode and unmount runtime checks were not independently verified because another Next dev server held the workspace lock.
+- **Tech Stack update:** The owner-attested carousel contains 45 distinct entries across 8 categories, including the existing GitHub logo, with Python listed once. `public/images/tech/` contains 51 SVG assets; 42 technologies use SVG marks and three use text wordmarks. Production checks at 375 / 768 / 1280px verified all 42 referenced SVG logos load, no horizontal overflow, preserved 33 / 45 / 61px/s speeds, hover scale/color and pause behavior, white variants for dark logos, and static reduced-motion behavior. React Native, OpenAI, and AWS use text wordmarks because the chosen local Simple Icons set has no matching icons. The earlier pending owner-confirmation note is resolved by this attestation; the list does not claim use on specific shipped projects.
+- **Testimonials content:** Reviewer names, in order: Muhammad Tayyab, Shahid Gillani, Saad Saleem, Saira Iftekhar, Saba Zafar, Daniel Brooks, Oliver Bennett, Ethan Wilson. Review text is retained in `src/data/testimonials.ts`.
+- **How I Work verification:** Production browser checks at 375 / 768 / 1280px confirmed exactly 3 steps, stacked intro/timeline at mobile and tablet, and left-intro/right-timeline columns on desktop with no overflow. Progress advanced through active/completed states 0→1→2 and reversed 2→1→0; reduced motion kept all steps static and hid the filled track. Copy is in `src/data/process.ts`.
+- **Industries verification:** Production browser checks at 375 / 768 / 1280px confirmed 6 requested cards in 1 / 2 / 3 columns, placement directly after Testimonials, contrasting `--surface-50` background, and no horizontal overflow. Reused Card hover transitions; copy and Lucide icons are in `src/data/industries.ts`.
+- **Closing CTA verification:** Production browser checks at 375 / 768 / 1280px confirmed `/images/Hero-cta-bg.png` loads on the final CTA section above the footer with centered `cover` sizing and no-repeat. `ClosingCTA.tsx`, `src/data/cta.ts`, and `src/app/globals.css` provide the glass panel and Contact button; Hero buttons have no image background.
+- **CodeWindow files:** `CodeWindow.tsx`, `CodeWindowEditor.tsx`, `codeWindowSyntax.tsx`, `useCodeWindowAnimation.ts`, `src/data/codeWindow.ts`, `src/app/globals.css`, `src/styles/tokens.css`, `docs/DESIGN.md`, and the Hero width integration in `Hero.tsx`. No dependencies were added for the carousel, timeline, Industries section, or CTA.
 - **Owner approved in preview:** `Button`, `Card`, `Eyebrow`, `IconNode`, `SectionIntro`. Pending preview: `Input`, `Textarea`, `Reveal`, `Header`, `Footer`, `Hero`.
 
 ## NEXT (IN ORDER)
 
 1. Preview at 375 / 768 / 1025 / 1280px: `Header`, `MobileNav`, `Footer` (customized 64/80/96px logo + 14px `--code-text` statement), `Hero`, `Input`, `Textarea`, and `Reveal`. Mark Phase 2, Phase 3, and `Hero` `[x]` once verified.
-2. Owner decisions: approve final `site.ts` positioning statement and page primary keywords, and supply social links, booking link (Calendly/Cal.com), resume PDF, light-bg logo, and project content.
-3. Complete the remaining Phase 4 home sections (`TechCarousel` through `ClosingCTA`), remove the TEMP preview from `src/app/page.tsx`, and remove unused `public/*.svg` starter files once no longer referenced.
+2. Replace the six `projects.ts` placeholders with owner-supplied project details; do not invent client names, outcomes, or metrics.
+3. Owner decisions: approve final `site.ts` positioning statement and page primary keywords, and supply social links, booking link (Calendly/Cal.com), resume PDF, light-bg logo, and remaining page/project content.
+4. Build the planned About/Contact functionality and remaining routes; integrate analytics only when those features are in scope.
 
 ## OPEN QUESTIONS
 
-- **Routes not built yet (404):** `/services`, `/services/*`, `/portfolio`, `/faqs`, `/schedule`, `/privacy`. `about/page.tsx`, `contact/page.tsx`, `robots.ts`, and `sitemap.ts` are stubs.
+- **Routes not built yet (404):** `/services`, `/services/*`, `/portfolio`, `/faqs`, `/schedule`, `/privacy`. The `/about` and `/contact` pages return `null`; `sitemap.ts` currently returns no URLs, while `robots.ts` allows all crawlers.
 - **Dark hero requirement:** Every page needs a dark `.hero` banner at the top because `Header` is transparent at scroll `0` with light text.
 - **Schedule Consultation:** Internal `/schedule` page vs external booking link (Calendly/Cal.com) pending owner input.
 - **Footer socials & copyright:** Social links hidden until `site.socials` is populated (inline brand SVGs needed since `lucide-react` omits brand icons). `copyrightYear: 2026` is fixed in `site.ts` for Cache Components determinism; update before launch if year rolls over.
 - **Assets & copy pending:** Light-bg logo, service/project copy (`docs/CONTENT.md`), and default meta description.
-- **Dark-section `SectionIntro`:** Add dark variant to `docs/DESIGN.md` 6.15 when `TechCarousel` or `ClosingCTA` needs it.
+- **SectionIntro dark variant:** Not currently used; revisit only if a future section needs one.
 - **Unused dependency:** `motion` (`^14.14.0`) is installed in `package.json` while `Reveal` currently uses `IntersectionObserver` + CSS. Remove or adopt in Phase 4/7.
 
 ---
@@ -70,7 +77,7 @@
 - [x] `Button` (`primary`, `ghost`, `outline`, `link`, `submit`)
 - [x] `Card` (hover state, shadow, border)
 - [x] `Eyebrow` (glass pill on dark, white pill on light)
-- [x] `IconNode` (`process` and `strength` sizes, hover ring)
+- [x] `IconNode` (`process` and `strength` sizing, hover ring)
 - [~] `Field` (shared label and message shell). Written, preview pending.
 - [~] `Input` and `Textarea` (focus, error, success, disabled). Written, preview pending.
 - [x] `shared/SectionIntro`
@@ -84,16 +91,16 @@
 
 ## PHASE 4: HOME SECTIONS
 
-- [~] `Hero` (mounted on `/` from `src/data/hero.ts`; supporting text restored to prior copy, visual preview pending; `CodeWindow` right column upgraded; TEMP preview still below it)
+- [~] `Hero` (mounted on `/` from `src/data/hero.ts`; supporting text restored to prior copy; `CodeWindow` right column integrated; final visual preview pending)
 - [~] `CodeWindow` (visual upgrade completed; title updated and trailing blank row removed; animation implemented; Strict Mode and unmount verification pending)
 - [x] `Services` (3 cards; desktop 3-column grid, service icons, shared IconNode hover effect, and filled accent CTA)
-- [ ] `TechCarousel` (pure CSS, mask fade, hover color)
-- [ ] `Work` (6 project cards)
-- [ ] `Process` (timeline with scroll fill)
-- [ ] `Strengths` (2-column grid)
-- [ ] `Testimonials` (Embla)
-- [ ] `ClosingCTA` (image background + glass panel)
-- [ ] Assemble `src/app/page.tsx` (composition only, remove TEMP preview)
+- [x] `TechCarousel` (45 distinct owner-attested technologies across 8 categories, 42 local Simple Icons SVGs, three wordmark fallbacks, unique Python entry, brand/white hover states, preserved speed and responsive behavior)
+- [x] `Work` section and six-card layout (project data remains placeholder; replace with real owner-supplied details)
+- [x] `Process` (three-step responsive timeline stacked on mobile/tablet and split intro-left/timeline-right on desktop, with scroll-driven line fill and reduced-motion support)
+- [x] `Testimonials` (restored original Embla carousel; reviewer names below reviews, looping navigation, gold stars, 2 cards desktop/tablet, one card mobile)
+- [x] `Industries` (six responsive cards in a 3 / 2 / 1 grid after Testimonials)
+- [x] `ClosingCTA` (final CTA image background + glass panel)
+- [x] Assemble `src/app/page.tsx` (section composition, no temporary preview)
 
 ## PHASE 5: CONTENT (FOLLOW `docs/CONTENT.md`)
 
@@ -101,7 +108,9 @@
 - [ ] Extract and review existing copy from Elementor exports
 - [ ] Generate and approve SEO-focused copy per section
 - [ ] Finalize footer positioning text in `src/data/site.ts`
-- [ ] Fill `projects.ts`, `process.ts`, `strengths.ts`, `testimonials.ts`
+- [ ] Replace the six placeholder entries in `projects.ts` with real project content
+- [x] Remove the Strengths section and its dedicated component and data per owner request
+- [x] Fill `testimonials.ts` with the supplied 8 testimonials
 - [ ] Write unique meta title and description for every page
 
 ## PHASE 6: PAGES & CONTACT

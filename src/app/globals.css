@@ -99,6 +99,14 @@
     background-repeat: no-repeat, repeat, repeat, repeat, no-repeat;
   }
 
+  .closing-cta {
+    background-color: var(--blue-900);
+    background-image: url("/images/Hero-cta-bg.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
   @media (max-width: 767px) {
     .hero {
       --cell: 32px;
@@ -195,9 +203,74 @@
   }
 
   .marquee-track {
+    --marquee-speed: 33;
+    --marquee-duration: 115s;
     display: flex;
     width: max-content;
-    animation: marquee 40s linear infinite;
+    animation: marquee var(--marquee-duration) linear infinite;
+  }
+
+  @media (min-width: 640px) {
+    .marquee-track {
+      --marquee-speed: 45;
+    }
+  }
+
+  @media (min-width: 1025px) {
+    .marquee-track {
+      --marquee-speed: 61;
+    }
+  }
+
+  .tech-logo {
+    opacity: 0.75;
+    transition:
+      opacity 300ms ease,
+      transform 300ms ease;
+  }
+
+  .tech-wordmark {
+    display: inline-block;
+    opacity: 0.75;
+    transition:
+      opacity 300ms ease,
+      transform 300ms ease;
+  }
+
+  .tech-logo[data-hover-mode="brand"] {
+    filter: brightness(0) invert(1);
+    transition:
+      filter 300ms ease,
+      opacity 300ms ease,
+      transform 300ms ease;
+  }
+
+  .tech-logo[data-hover-mode="white"] {
+    filter: none;
+  }
+
+  @media (hover: hover) {
+    .marquee-viewport:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .tech-logo:hover {
+      opacity: 1;
+      transform: scale(1.09);
+    }
+
+    .tech-wordmark:hover {
+      opacity: 1;
+      transform: scale(1.09);
+    }
+
+    .tech-logo[data-hover-mode="brand"]:hover {
+      filter: none;
+    }
+
+    .tech-logo[data-hover-mode="white"]:hover {
+      filter: none;
+    }
   }
 
   @keyframes marquee {
@@ -222,8 +295,10 @@
       justify-content: center;
     }
 
-    .marquee-copy {
-      display: none;
+    .marquee-track > ul:not(.marquee-copy) {
+      width: 100%;
+      flex-wrap: wrap;
+      justify-content: center;
     }
   }
 
@@ -265,7 +340,56 @@
   }
 }
 
+.process-step .process-icon {
+  width: var(--node);
+  height: var(--node);
+  transition:
+    background-color 600ms var(--ease-smooth),
+    border-color 600ms var(--ease-smooth),
+    color 600ms var(--ease-smooth),
+    box-shadow 600ms var(--ease-smooth),
+    opacity 600ms var(--ease-smooth);
+}
+
+.process-step[data-state="upcoming"] .process-icon {
+  color: var(--slate-600);
+  opacity: 0.6;
+}
+
+.process-step[data-state="active"] .process-icon {
+  background-color: var(--white);
+  border-color: var(--blue-600);
+  box-shadow: var(--ring-node-hover);
+  color: var(--blue-600);
+}
+
+.process-step[data-state="completed"] .process-icon {
+  background-color: var(--blue-600);
+  border-color: var(--blue-600);
+  color: var(--white);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .tech-logo:hover {
+    transform: none;
+  }
+
+  .tech-wordmark:hover {
+    transform: none;
+  }
+
+  .process-step[data-state] .process-icon {
+    background-color: var(--surface-100);
+    border-color: var(--border-strong);
+    box-shadow: none;
+    color: var(--blue-600);
+    opacity: 1;
+  }
+
+  .process-step:not(:last-child)::after {
+    display: none;
+  }
+
   *,
   *::before,
   *::after {

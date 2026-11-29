@@ -1,7 +1,7 @@
 "use client";
 
 import useEmblaCarousel from "embla-carousel-react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { useCallback, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
 import { cardSurface } from "@/components/ui/cardStyles";
@@ -34,8 +34,14 @@ function Control({ label, disabled, onClick, children }: ControlProps) {
   );
 }
 
-export function TestimonialCarousel({ items, labels }: TestimonialCarouselProps) {
-  const [emblaRef, emblaApi] = useEmblaCarousel({ align: "start" });
+export function TestimonialCarousel({
+  items,
+  labels,
+}: TestimonialCarouselProps) {
+  const [emblaRef, emblaApi] = useEmblaCarousel({
+    align: "start",
+    loop: true,
+  });
 
   const subscribe = useCallback(
     (notify: () => void) => {
@@ -73,20 +79,34 @@ export function TestimonialCarousel({ items, labels }: TestimonialCarouselProps)
               role="group"
               aria-roledescription="slide"
               aria-label={`${index + 1} / ${items.length}`}
-              className="min-w-0 shrink-0 grow-0 basis-full pl-4 md:basis-1/2 lg:basis-1/3"
+              className="min-w-0 shrink-0 grow-0 basis-full pl-4 md:basis-1/2 lg:basis-1/2"
             >
               <figure className={cn(cardSurface, "h-full")}>
-                <figcaption className="flex flex-col">
-                  <span className="font-display text-lg font-semibold leading-[1.3] text-ink-900 md:text-xl lg:text-2xl">
-                    {item.name}
-                  </span>
-                  <span className="font-tag text-base font-normal leading-[1.6] text-ink-900">
-                    {item.company}
-                  </span>
-                </figcaption>
+                <div
+                  role="img"
+                  aria-label={`${item.rating} out of 5 stars`}
+                  className="flex gap-1 text-dot-yellow"
+                >
+                  {Array.from({ length: item.rating }, (_, starIndex) => (
+                    <Star
+                      key={starIndex}
+                      aria-hidden="true"
+                      fill="currentColor"
+                      strokeWidth={1.5}
+                      className="size-5"
+                    />
+                  ))}
+                </div>
+
                 <blockquote className="text-justify font-body text-[13px] leading-[1.6] text-slate-600 md:text-sm lg:text-base">
                   {item.review}
                 </blockquote>
+
+                <figcaption className="mt-auto flex flex-col">
+                  <span className="font-display text-lg font-semibold leading-[1.3] text-ink-900 md:text-xl lg:text-2xl">
+                    {item.name}
+                  </span>
+                </figcaption>
               </figure>
             </div>
           ))}

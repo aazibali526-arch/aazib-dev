@@ -49,6 +49,7 @@ pnpm build
 Then:
 - Check 375px, 768px, and 1280px widths, plus hover and focus states.
 - Update `docs/STATE.md`.
+- Keep implementation status distinct from placeholder content and planned routes in `docs/PROJECT.md` and `docs/STATE.md`.
 - If a design value changed, update `docs/DESIGN.md` in the same change.
 - Summarize what you changed and which files you touched. Do not modify files outside the task's scope.
 

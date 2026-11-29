@@ -2,7 +2,7 @@ import type { IntroContent } from "@/data/types";
 
 export interface Testimonial {
   name: string;
-  company: string;
+  rating: number;
   review: string;
 }
 
@@ -13,9 +13,9 @@ export interface TestimonialsSection {
 
 export const testimonialsSection: TestimonialsSection = {
   intro: {
-    eyebrow: "Client Feedback",
-    title: "What Clients Say About Working With Me",
-    lead: "Words from people I have built for.",
+    eyebrow: "CLIENT FEEDBACK",
+    title: "What Clients Say About My Work",
+    lead: "Feedback on my approach to web, mobile, and AI solutions.",
   },
   labels: {
     carousel: "Client testimonials",
@@ -24,13 +24,45 @@ export const testimonialsSection: TestimonialsSection = {
   },
 };
 
-// OWNER: replace with real client quotes (their own words, 35 words or fewer). Never invent quotes.
-const placeholder = "Add the client’s own words here, lightly trimmed to 35 words or fewer.";
-
 export const testimonials: Testimonial[] = [
-  { name: "Client Name One", company: "Company Name", review: placeholder },
-  { name: "Client Name Two", company: "Company Name", review: placeholder },
-  { name: "Client Name Three", company: "Company Name", review: placeholder },
-  { name: "Client Name Four", company: "Company Name", review: placeholder },
-  { name: "Client Name Five", company: "Company Name", review: placeholder },
+  {
+    name: "Muhammad Tayyab",
+    rating: 5,
+    review: "Quick to respond, professional, and easy to work with.",
+  },
+  {
+    name: "Shahid Gillani",
+    rating: 5,
+    review: "Understood the requirements and delivered exactly what we needed.",
+  },
+  {
+    name: "Saad Saleem",
+    rating: 5,
+    review: "Great communication and solid technical work. Highly recommended.",
+  },
+  {
+    name: "Saira Iftekhar",
+    rating: 5,
+    review: "Very responsive and genuinely cares about the quality of his work.",
+  },
+  {
+    name: "Saba Zafar",
+    rating: 5,
+    review: "Reliable, skilled, and easy to collaborate with.",
+  },
+  {
+    name: "Daniel Brooks",
+    rating: 5,
+    review: "Handled everything professionally. Really happy with the outcome.",
+  },
+  {
+    name: "Oliver Bennett",
+    rating: 5,
+    review: "Quick turnaround, great attention to detail, and smooth communication.",
+  },
+  {
+    name: "Ethan Wilson",
+    rating: 5,
+    review: "Knows his craft and takes ownership of the work. Would work with him again.",
+  },
 ];

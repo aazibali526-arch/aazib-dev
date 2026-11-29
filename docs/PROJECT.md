@@ -17,7 +17,7 @@
 ## 2. Goals
 
 1. Convert visitors into qualified project inquiries (primary goal).
-2. Build trust through real projects, clear engineering process, and verified client feedback.
+2. Build trust through authentic project evidence, a clear engineering process, and owner-supplied client feedback.
 3. Rank for high-intent freelance web, mobile, and AI developer queries.
 4. Load fast, stay accessible, and work cleanly across mobile, tablet, and desktop.
 
@@ -45,7 +45,7 @@
 
 | Page | Route | Status |
 |---|---|---|
-| Home | `/` | In progress (`Hero` mounted) |
+| Home | `/` | Implemented (full section composition; project cards still contain placeholders) |
 | About | `/about` | Stub |
 | Contact | `/contact` | Stub |
 | Services | `/services` | Planned (reuses Services + Process) |
@@ -76,30 +76,28 @@
 
 ## 6. Page Specs
 
-Every page renders inside `Header` and `Footer`, starts with a dark `.hero` banner (so the transparent header stays readable at scroll `0`), and is composed from sections in `src/components/sections/`.
+The shared root layout renders `Header` and `Footer`. The home page is assembled from the sections below; `/about` and `/contact` currently contain stubs, and the other listed routes are planned. Pages should start with a dark `.hero` banner so the transparent header stays readable at scroll `0`.
 
 ### Home `/`
 1. Hero (eyebrow pill, H1, lead, primary + ghost CTA, `CodeWindow` visual)
 2. Services intro + 3 service cards
 3. Tech logo carousel
-4. Portfolio intro + 6 project cards
+4. Portfolio intro + 6 project cards (currently placeholder titles and descriptions; replace with owner-supplied project details)
 5. Process timeline
-6. Strengths grid
-7. Testimonials carousel
+6. Testimonials carousel
+7. Industries grid (six)
 8. Closing CTA
-- **Primary CTA:** Contact Me (`/contact`). **Secondary:** Explore My Work (`/portfolio`).
+- **Hero CTAs:** Let’s Work Together (`/contact`) and Explore My Work (`/portfolio`). The header and final CTA use Contact Me (`/contact`).
 
 ### About `/about`
 1. Hero (eyebrow, H1, bio, resume download button)
 2. Journey intro + timeline
-3. Strengths / values block
-4. Closing CTA
+3. Closing CTA
 
 ### Contact `/contact`
 1. Hero (eyebrow, H1, lead)
 2. Location intro + lazy-loaded map embed
 3. Contact intro + direct details + inquiry form (`name`, `email`, `project type`, `budget` optional, `message`)
-4. Strengths block
 
 ### Services `/services`
 1. Hero
@@ -148,14 +146,18 @@ Every page renders inside `Header` and `Footer`, starts with a dark `.hero` bann
 
 | Feature | Implementation |
 |---|---|
-| Contact form | `react-hook-form` + `zod` v4, Server Action (`src/actions/contact.ts`), Resend email, honeypot (+ optional Cloudflare Turnstile) |
-| Tech carousel | Pure CSS infinite scroll, pauses on `prefers-reduced-motion` |
-| Testimonials | `embla-carousel-react`, keyboard accessible |
-| Scroll reveals | `IntersectionObserver` + CSS transitions (`Reveal.tsx`), process and strengths only |
-| Map | Lazy-loaded Google Maps embed (no API key required) |
-| Resume | Static PDF in `public/`, download button |
-| Analytics & Security | Vercel Analytics + Speed Insights; security headers & CSP in `next.config.ts` |
-| SEO | Next.js Metadata API (`src/lib/seo.ts`), `sitemap.ts`, `robots.ts`, OG images, JSON-LD (`Person`, `Service`, `BreadcrumbList`, `FAQPage`) |
+| Contact form | Planned. `ContactForm.tsx`, `MapEmbed.tsx`, and `src/actions/contact.ts` are empty placeholders; form submission, validation, and email delivery are not implemented. |
+| Tech carousel | Implemented. 45 owner-attested technologies across 8 categories, with 42 local SVG logos and three text wordmarks. CSS marquee speed is 33 / 45 / 61 px/s by viewport; a `ResizeObserver` measures the loop width. Hover pauses the animation; reduced motion shows a static list. |
+| Testimonials | Implemented with `embla-carousel-react`: 8 reviews, 5-star ratings, two cards at tablet/desktop and one on mobile, with looping Previous / Next controls. |
+| Process timeline | Implemented as a left-aligned, three-step timeline with scroll-driven progress, active/completed states, and reduced-motion behavior. |
+| Industries | Implemented after Testimonials: six cards in a responsive 1 / 2 / 3-column layout. |
+| Work | Section and six-card layout implemented; project titles and descriptions remain placeholders in `src/data/projects.ts`. |
+| Closing CTA | Implemented above the footer with a glass panel and `/images/Hero-cta-bg.png` background. |
+| Scroll reveals | `Reveal.tsx` uses `IntersectionObserver` and CSS transitions; currently used by the Process section. |
+| Map | Planned; `MapEmbed.tsx` is an empty placeholder and no map is rendered yet. |
+| Resume | Planned; no resume PDF or download button is currently present. |
+| Analytics & Security | Security headers and CSP are configured in `next.config.ts`. Vercel Analytics and Speed Insights are not integrated. |
+| SEO | Shared title defaults are defined in `src/lib/seo.ts`; `robots.ts` allows all crawlers and `sitemap.ts` currently returns no URLs. Per-page metadata, OG images, and JSON-LD are pending. |
 
 ---
 
@@ -167,11 +169,15 @@ Every page renders inside `Header` and `Footer`, starts with a dark `.hero` bann
 | `nav.ts` | Header links/groups, CTA, footer link groups, privacy link |
 | `hero.ts` | Per-page hero content (`HeroContent`) |
 | `services.ts` | Service cards and detail page data |
-| `projects.ts` | Portfolio cards and case study data |
+| `projects.ts` | Work section content and six project cards (currently placeholders; case-study data is not present) |
 | `process.ts` | Process steps |
-| `strengths.ts` | Strengths grid items |
 | `testimonials.ts` | Client quotes |
-| `src/lib/seo.ts` | Default metadata and per-page SEO helpers |
+| `industries.ts` | Industries section intro and industry cards |
+| `tech.ts` | Owner-attested technology carousel categories and logo references |
+| `codeWindow.ts` | CodeWindow content |
+| `cta.ts` | Closing CTA content |
+| `types.ts` | Shared content types |
+| `src/lib/seo.ts` | Shared default metadata (per-page SEO helpers are not implemented) |
 
 ---
 

@@ -12,8 +12,9 @@ Portfolio site for **Aazib Ali**, a freelance developer in Islamabad, Pakistan (
 - Tailwind CSS v4 (theme defined in CSS via `@theme` in `src/app/globals.css`)
 - `next/font/google`: Space Grotesk, Poppins, JetBrains Mono, Aldrich
 - `lucide-react` icons, `embla-carousel-react` for testimonials
-- `react-hook-form` + `zod` (v4) + `@hookform/resolvers` for forms
-- `resend` for email (via Server Action)
+- `react-hook-form` + `zod` (v4) + `@hookform/resolvers` are installed for the planned contact form; the form is not implemented yet
+- `resend` is installed for the planned email Server Action; the action is not implemented yet
+- `motion` is installed but currently unused
 - `clsx` + `tailwind-merge` via `cn()` in `src/lib/utils.ts`
 - Package manager: **pnpm** only. Never use npm or yarn.
 
@@ -32,17 +33,19 @@ pnpm exec tsc --noEmit   # type check (must pass)
 
 ```
 docs/            DESIGN.md, STATE.md, PROJECT.md, CONTENT.md, CLAUDE.md, AGENTS.md
-public/          images/{projects,services,tech}, icons
-src/app/         layout.tsx, page.tsx, about/, contact/, services/, portfolio/, faqs/, schedule/, privacy/, sitemap.ts, robots.ts
+public/images/   projects/, services/, tech/, logo-header.png, Hero-cta-bg.png
+src/app/         layout.tsx, page.tsx, globals.css, about/ and contact/ stubs, sitemap.ts, robots.ts
 src/components/
   ui/            primitives: Button, Card, Eyebrow, Field, IconNode, Input, Textarea
   layout/        Header, DesktopNav, NavDropdown, MobileNav, navStyles.ts, Footer
-  sections/      page blocks: Hero, Services, TechCarousel, Work, Process,
-                 Strengths, Testimonials, ClosingCTA, ContactForm, MapEmbed, CodeWindow
+  sections/      Hero, Services, TechCarousel, Work, Process, Testimonials,
+                 Industries, ClosingCTA, CodeWindow (editor, syntax, animation);
+                 ContactForm and MapEmbed are empty placeholders
   shared/        SectionIntro, Reveal
-src/data/        typed content: site, nav, hero, services, projects, process, strengths, testimonials
+src/data/        typed content: site, nav, hero, services, projects, process,
+                 testimonials, industries, tech, codeWindow, cta, types
 src/lib/         fonts.ts, navigation.ts, seo.ts, utils.ts
-src/actions/     contact.ts (Server Action)
+src/actions/     contact.ts placeholder (Server Action not implemented)
 src/styles/      tokens.css (the ONLY place hex values live)
 ```
 
@@ -81,10 +84,10 @@ src/styles/      tokens.css (the ONLY place hex values live)
 
 ## Forms and email
 
-- Contact form: `react-hook-form` + `zod` schema shared between client and server.
+- Planned contact form: `react-hook-form` + `zod` schema shared between client and server. The current `ContactForm`, `MapEmbed`, and `src/actions/contact.ts` files are empty placeholders.
 - Submit through the Server Action in `src/actions/contact.ts`. Always re-validate on the server.
 - Send with Resend. Add a honeypot field (and Cloudflare Turnstile if configured).
-- Return typed results (`{ success: true }` or `{ success: false, error }`). Show inline errors and a success state per DESIGN.md Section 6.14.
+- Return typed results (`{ success: true }` or `{ success: false, error }`). Show inline errors and a success state per DESIGN.md Section 6.13.
 - Environment variables (never commit, never log):
   - `RESEND_API_KEY`
   - `CONTACT_TO_EMAIL`
@@ -137,7 +140,7 @@ src/styles/      tokens.css (the ONLY place hex values live)
 2. `ui/` primitives: Button, Card, Eyebrow, IconNode
 3. Header and Footer
 4. Hero (with dot-grid background)
-5. Remaining Home sections (Services, TechCarousel, Work, Process, Strengths, Testimonials, ClosingCTA)
+5. Remaining Home sections (Services, TechCarousel, Work, Process, Testimonials, ClosingCTA)
 6. About page, then Contact page (form, map)
 7. SEO, analytics, accessibility pass, performance pass
 8. Deploy to Vercel

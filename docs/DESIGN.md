@@ -121,7 +121,7 @@ Only these colors exist. No `#000`, no extra blues, no gradients except the hero
 Load via Google Fonts, `display=swap`: Space Grotesk 600/700, Poppins 400, JetBrains Mono 400/500, Aldrich 400.
 
 **Font roles. Never swap:**
-- Space Grotesk → all headings and strength labels
+- Space Grotesk → all headings
 - Poppins 400 → all paragraphs, nav links, footer links and footer text `[P]`
 - JetBrains Mono 500 → eyebrows, buttons, link-buttons, code UI. JetBrains Mono 400 → footer bottom bar `[P]`
 - Aldrich 400 → card taglines (`<p>`), contact detail line
@@ -144,7 +144,7 @@ Load via Google Fonts, `display=swap`: Space Grotesk 600/700, Poppins 400, JetBr
 | Footer meta `[P]` | JetBrains Mono | 400 | 13 / 13 / 13 | 1.5 | 0 | `--code-title` (hover `--code-accent`) |
 
 ### Alignment rules `[S]`
-- **Section intro** (eyebrow + H2 + lead): centered.
+- **Section intro** (eyebrow + H2 + lead): centered by default; the Process intro is left-aligned.
 - **Hero**: left on desktop, centered on tablet and mobile (H1, lead, buttons).
 - **Card paragraphs**: justified. Card titles and taglines: left.
 - **CTA glass panel** and **Contact "Let’s Connect" intro**: left-aligned (`start`).
@@ -185,12 +185,25 @@ Hero direction: row on desktop, column on tablet and below. The hero extends und
 Between blocks 16px · inside cards 12px · card padding 16px · grid gap 16px.
 
 ### Card grids `[S]`/`[P]`
-Desktop 3 columns · tablet 2 `[S]` · mobile 1 `[P]`. Services: 3 cards. Projects: 6 cards (3×2).
+Desktop 3 columns · tablet 2 `[S]` · mobile 1 `[P]`. Services: 3 cards. Projects: 6 cards (3×2). Industries: 6 shared Card items (3/2/1 columns), Lucide icons, no links.
+
+Industries content is in `src/data/industries.ts`.
+
+| Industry | Description |
+|---|---|
+| Healthcare | Digital platforms that simplify patient experiences and healthcare operations. |
+| Education | Interactive learning platforms that make education more accessible. |
+| E-Commerce & Retail | Scalable online stores and smarter shopping experiences. |
+| Finance & FinTech | Secure digital products that simplify financial services and workflows. |
+| Real Estate | Property platforms connecting buyers, sellers, and agents. |
+| Startups & SaaS | Custom MVPs and scalable products that turn ideas into market-ready solutions. |
+
+Section intro: eyebrow "INDUSTRIES I SERVE"; heading "Shaping Digital Solutions for Every Industry"; description "Every industry has unique challenges. I build tailored web, mobile, and AI-powered solutions that help businesses streamline operations, improve customer experiences, and grow with technology."
 
 ### Section background order `[S]`
-Hero (navy) → Services `--surface-50` → Tech carousel `--ink-950` → Work `--surface-100` → Process `--surface-50` → Strengths `--surface-100` → Testimonials `--surface-100` → Closing CTA (cover image + glass panel).
+Hero (navy) → Services `--surface-50` → Tech carousel `--ink-950` → Work `--surface-100` → Process `--surface-50` → Testimonials `--surface-100` → Industries `--surface-50` → Closing CTA (cover image + glass panel).
 
-About: Hero → `--surface-50` content (+ timeline). Contact: Hero → intro/map → `--surface-50` form + strengths.
+About: Hero → `--surface-50` content (+ timeline). Contact: Hero → intro/map → `--surface-50` form.
 
 Every page starts with a dark `.hero` banner so the transparent Header stays readable.
 
@@ -242,7 +255,7 @@ Disabled `[P]`: opacity 60%, `not-allowed` cursor.
 
 ### 6.2 Eyebrow pill `[S]`
 JetBrains Mono 500, 16px (mobile 14), padding `7px 20px`, radius `--r-pill`, 1px border `--glass-eyebrow-border`, gradient 110° `--glass-eyebrow-from` → `--glass-eyebrow-to`, text `--white`, `align-self: flex-start`.
-On light sections the eyebrow is a pill: bg `--white`, 1px `--border-strong`, text `--blue-700`, same padding and radius. Centered when inside a Section Intro.
+On light sections the eyebrow is a pill: bg `--white`, 1px `--border-strong`, text `--blue-700`, same padding and radius. Aligned with its Section Intro.
 
 ### 6.3 Card `[S]`
 Bg `--white`, 1px `--border`, radius 5px, padding 16px, gap 12px, `--shadow-card`.
@@ -253,13 +266,23 @@ Project cards: same, tagline is the category in 12px Aldrich.
 
 ### 6.4 Icon node `[S]`
 Circle, bg `--surface-100`, 1px `--border-strong`, icon `--blue-600`. Stroke icons: 24 viewBox, stroke 2, round caps/joins (Lucide style).
-Hover (pointer devices only): bg and border `--blue-600`, icon `--white`, `--ring-node-hover`. Transition 0.6s (process) / 0.5s (strengths) ease.
-Sizes: process node 36/40/44, icon 16/18/20 (6.5). Strengths node 32/34/36, icon 14/16/18 (6.6).
+Hover (pointer devices only): bg and border `--blue-600`, icon `--white`, `--ring-node-hover`. Transition 0.6s ease.
+Sizes: process node 36/40/44, icon 16/18/20 (6.5).
 
 ### 6.5 Process timeline `[S]`
-Vertical list, node left, track 2px `rgba(74,85,101,0.20)` with `--blue-600` fill animating on scroll. Section bg `--surface-50`, text `--slate-600`, titles Space Grotesk 600 `--ink-900`.
+Three-step vertical list, node left, track 2px `rgba(74,85,101,0.20)` with `--blue-600` fill animating on scroll. Desktop uses two columns: the left-aligned intro on the left and the left-aligned timeline on the right. Tablet and mobile stack the intro above the timeline, keeping both left-aligned. Section bg `--surface-50`, text `--slate-600`, titles Space Grotesk 600 `--ink-900`.
 
-Track uses `--track`. Each step draws its own segment (node centre to next node centre); fill follows scroll progress (list top reaches 60% of viewport = 0, list bottom there = 1). Reduced motion: fully filled. List max width 768px, centered. `[P]`
+Track uses `--track`. Each step draws its own segment (node centre to next node centre); fill follows scroll progress at 40% of viewport height. Completed steps have filled blue icon circles, the active step has a blue border and ring, and upcoming steps have muted icons. The active state uses an 8px hysteresis to avoid flicker at step boundaries and is exposed with `aria-current="step"`. In reduced-motion mode, all steps remain fully visible with static icons and an unfilled track. The timeline is constrained by its column width and left-aligned in every layout. `[P]`
+
+Content: eyebrow "How I Work"; heading "A Clear Path From Idea to Launch"; supporting text "Every project follows three clear stages, so you know what’s done and what comes next."
+
+| Step | Description |
+|---|---|
+| Plan & Discover | Understand goals, users, requirements, budget, scope, and milestones. |
+| Design & Build | Design and develop the solution in short cycles, sharing progress regularly. |
+| Test, Launch & Support | Test across devices and browsers, launch the project, and provide ongoing support. |
+
+The content and Lucide icons are maintained in `src/data/process.ts`.
 
 | Var | Mobile | Tablet | Desktop |
 |---|---|---|---|
@@ -270,24 +293,10 @@ Track uses `--track`. Each step draws its own segment (node centre to next node 
 | Title size | 18 | 20 | 24 |
 | Text size | 14 | 16 | 18 |
 
-### 6.6 Strengths grid `[S]`
-2 columns at all sizes. Icon node + Space Grotesk 600 label `--ink-900`, line-height 1.3. Transparent bg.
+### 6.6 Tech carousel `[S]`
+Bg `--ink-950`. Logos monochrome white, opacity .75; hover: original brand color or white variant, opacity 1, scale 1.09 (300ms ease). Infinite linear scroll with duration calculated from the measured group width at configurable 33 / 45 / 61 px/s (mobile / tablet / desktop); the 45-item group, repeated 3 times per half, yields approximately 425 / 390 / 354-second loops. Linear timing, edge fade mask 8% / 92%. Viewport padding 12px 0 (8px ≤640).
 
-Grid max width 768px, centered. `[P]`
-
-| Var | Mobile | Tablet | Desktop |
-|---|---|---|---|
-| Node | 32 | 34 | 36 |
-| Icon | 14 | 16 | 18 |
-| Gap | 10 | 12 | 14 |
-| Row gap | 14 | 16 | 18 |
-| Column gap | 12 | 16 | 24 |
-| Label size | 15 | 16 | 18 |
-
-### 6.7 Tech carousel `[S]`
-Bg `--ink-950`. Logos monochrome white, opacity .75; hover: color, opacity 1, scale 1.12 (300ms ease). Infinite linear scroll 40s, edge fade mask 8% / 92%. Viewport padding 12px 0 (8px ≤640).
-
-Until logo files exist, items are text names (JetBrains Mono 500, 14px, 16px from 640px). The list is repeated 3 times per half so it fills wide screens. Repeats and the copy are `aria-hidden`. Reduced motion: static, centered, wrapping. `[P]`
+Use local Simple Icons SVG assets for technologies confirmed by the owner; when no matching icon is available, show the technology name as a wordmark rather than substituting an unrelated logo. Keep each technology listed once. The data groups technologies by category without visible headings and requires a per-logo hover mode: `brand` reveals the original SVG fill, while `white` uses a local white-fill variant for dark marks. Brand logos are white-filtered only in their default state. The list is repeated 3 times per half so it fills wide screens; hover pauses the track. Repeats and the copy are `aria-hidden`. Reduced motion: static, centered, wrapping. `[P]`
 
 | Var | Desktop | ≤1024 | ≤640 |
 |---|---|---|---|
@@ -295,27 +304,27 @@ Until logo files exist, items are text names (JetBrains Mono 500, 14px, 16px fro
 | Logo height | 44 | 38 | 30 |
 | Logo max-width | 100 | 84 | 66 |
 
-### 6.8 Code window `[S]`
+### 6.7 Code window `[S]`
 Radius 0, 2px `--code-border`, bg `--code-bg`, JetBrains Mono 13.5px/1.7, text `--code-text`. Title bar height 2.7em with red/yellow/green dots (.82em). Tab bar height 2.6em, active tab text `--code-tab-text` with 2px `--code-accent` top inset.
 
 Bars use `--code-bg` with 1px `--code-border` dividers, padding 16px, dot gap 8px, line numbers `--code-muted`. The editor title is `about-me.ts — aazib-portfolio`; the tab includes a TypeScript marker and close icon. Syntax colours: keywords `--code-keyword`, functions `--code-accent`, strings `--code-string`, variables `--code-variable`, properties `--code-property`, comments `--code-muted`, and other text `--code-text`. Highlight the current line with `--code-current-line`, the caret with `--code-caret`, and text selection with `--code-selection`. Keep the status bar inside the existing window dimensions. Content is real facts only (`codeWindow.ts`). `[P]`
 
-### 6.9 Closing CTA `[S]`
-Section bg: cover image, centered, no-repeat. Glass panel: gradient 110° `--glass-cta-from` → `--glass-cta-to`, 1px `--glass-cta-border`, radius 5px.
+### 6.8 Closing CTA `[S]`
+Section bg: `/images/Hero-cta-bg.png`, centered, cover, no-repeat. Glass panel: gradient 110° `--glass-cta-from` → `--glass-cta-to`, 1px `--glass-cta-border`, radius 5px.
 Panel padding: desktop `36px 32px` · tablet `28px 26px` · mobile `20px 18px`.
 H2 `--white` left-aligned; paragraph `--on-glass` 18px Poppins; one Primary button.
 
-Panel max width 768px, left inside the 1200px container. Until a cover image exists the section uses the `.hero` background. `[P]`
+Panel max width 768px, left inside the 1200px container. `[P]`
 
-### 6.10 Testimonials `[S]`
-Carousel, 5 items: name, company, review. Short, plain, human quotes. Colors from tokens only.
+Content in `src/data/cta.ts`: "Let’s Build Something That Works"; "Tell me what you need and I will get back to you with clear next steps."; Contact Me (`/contact`). The image belongs to this final CTA section, not the Hero.
 
-Card surface, 1 / 2 / 3 slides per view (mobile / tablet / desktop), gap 16px, 44px round prev/next buttons centered below (blue fill on hover), no autoplay. `[P]`
+### 6.9 Testimonials `[S]`
+Eyebrow "CLIENT FEEDBACK", H2 "What Clients Say About My Work", lead "Feedback on my approach to web, mobile, and AI solutions." Embla carousel with 8 testimonials and no autoplay. One card on mobile and two cards side by side from tablet through desktop. Preserve the existing card surface, typography, 16px gap, and centered 44px round Previous / Next controls (blue fill on hover). Each card shows five gold stars and the full review, with the reviewer name aligned at the bottom. Previous / Next navigation loops from either end. `[P]`
 
-### 6.11 Map (Contact) `[S]`
+### 6.10 Map (Contact) `[S]`
 Full-width embedded map, height 560px. Section intro above: eyebrow "My Location", H2, lead (centered).
 
-### 6.12 Header / Nav `[P]`
+### 6.11 Header / Nav `[P]`
 - **Position and size:** fixed top, full width, z above content. Height 72px (tablet and up), 64px mobile. Inner content max 1200px, padding `20 / 32 / 40px` (mobile / tablet / desktop).
 - **Scroll states:** at the top of the page the Header is transparent with a transparent bottom border, so it blends into the hero banner. After scrolling more than 8px: bg `--blue-900` at 85% opacity, `backdrop-filter: blur(8px)`, 1px bottom border `--glass-eyebrow-border`. Transition 300ms `--ease-smooth`. While the mobile menu is open the Header is solid `--blue-900` with the border.
 - **Desktop layout (≥1025px):** 3-column grid `1fr auto 1fr`. Logo left, nav centered, Primary button right.
@@ -328,7 +337,7 @@ Full-width embedded map, height 560px. Section intro above: eyebrow "My Location
 - **CTA:** one Primary button, label from `nav.ts` ("Contact Me").
 - **Mobile (below 1025px, tablet included):** 24px stroke hamburger (44px target). Full-width panel under the Header, bg `--blue-900`, top border `--glass-eyebrow-border`, padding `32px 20px` (tablet `32px 32px`), scrolls if taller than the screen. Links stacked, gap 24px. Groups are accordions. The Services row is a link plus a separate chevron button. Primary button at the bottom, full width. Focus is trapped inside the panel, Escape closes it, page scroll is locked while open, and it closes on navigation.
 
-### 6.13 Footer `[P]`
+### 6.12 Footer `[P]`
 - **Surface:** bg `--ink-950`, text `--code-text`. Padding `64px 40px 32px` (tablet `64 32 32`, mobile `48 20 24`). Inner content max 1200px. Sits at the bottom of the page even on short pages.
 - **Desktop layout (≥1025px):** 12-column grid. Left, 5 columns: brand block. Right, 7 columns: three equal columns Pages, Services, Contact. Gap 32px between the two sides.
 - **Tablet:** brand block full width on top, then Pages, Services, Contact as 3 columns. **Mobile:** everything in 1 column. Gap between blocks 48px, between columns 32px.
@@ -338,7 +347,7 @@ Full-width embedded map, height 560px. Section intro above: eyebrow "My Location
 - **Bottom bar:** margin-top 48px, padding-top 24px, 1px top border `--code-border`. Left: copyright "© 2026 Aazib Ali. All rights reserved." and the Privacy Policy link. Right: 16px coffee icon and "Built with Next.js, Tailwind CSS and a lot of coffee." All in JetBrains Mono 400 13px `--code-title`, link hover `--code-accent`. Stacks vertically below 768px.
 - **Socials:** icons 20px stroke, `--code-text`, hover `--code-accent`. Hidden until real links exist in `site.ts`. lucide-react has no brand icons, so inline SVGs are used.
 
-### 6.14 Forms `[P]`
+### 6.13 Forms `[P]`
 - Container: card style, padding 32px (mobile 20px).
 - Label: JetBrains Mono 500, 14px, `--ink-900`, 6px above field.
 - Input/textarea: bg `--white`, 1px `--border-strong`, radius 4px, padding `12px 16px`, Poppins 400 16px, text `--ink-900`, placeholder `--slate-600` at 60%. Textarea min-height 140px, vertical resize only.
@@ -347,11 +356,13 @@ Full-width embedded map, height 560px. Section intro above: eyebrow "My Location
 - Disabled: opacity 60%, `not-allowed` cursor.
 - Field gap 16px.
 
-### 6.15 Section intro `[P]`
-Eyebrow (light pill) + H2 section + lead paragraph, all centered (see alignment rules). Gap between the three 16px. Max width 768px, centered. Space below the intro before the section content: 24px mobile · 32px tablet · 40px desktop. Dark-section variant (white H2, white eyebrow pill) is not defined yet: add it here when the carousel or CTA needs it.
+### 6.14 Section intro `[P]`
+Eyebrow (light pill) + H2 section + lead paragraph, centered by default (see alignment rules). Gap between the three 16px. Max width 768px, centered. Space below the intro before the section content: 24px mobile · 32px tablet · 40px desktop. Process uses the left-aligned variant. No dark-section variant is currently used.
 
-### 6.16 Hero `[P]`
+### 6.15 Hero `[P]`
 Text column left (H1 max 768px, lead max 672px), `visual` slot right at 50/50 on desktop with 32px gap. On tablet and mobile the visual sits below the buttons. Only Home uses `CodeWindow`.
+
+Home copy in `src/data/hero.ts`: eyebrow "Open to Remote Work"; heading "Hi, I’m Aazib. I Build Web, Mobile & AI Solutions."; lead "I design and build fast websites, custom mobile applications, and AI solutions that streamline workflows and help your business grow."; primary CTA "Let's Work Together" (`/contact`); secondary CTA "Explore My Work" (`/portfolio`). The final CTA background image is not used in the Hero.
 
 ---
 
@@ -360,7 +371,7 @@ Text column left (H1 max 768px, lead max 672px), `visual` slot right at 50/50 on
 | Item | Value | Tag |
 |---|---|---|
 | Carousel logos | 300ms ease | `[S]` |
-| Strength node | 500ms ease | `[S]` |
+| Icon node hover | 600ms ease | `[S]` |
 | Process node | 600ms ease | `[S]` |
 | Link-button | float animation, 1.3s | `[S]` |
 | Link-button float distance | `translateY(-4px)`, `--ease-smooth` | `[P]` |
@@ -369,7 +380,7 @@ Text column left (H1 max 768px, lead max 672px), `visual` slot right at 50/50 on
 | Card hover | 500ms `--ease-smooth` | `[P]` |
 | Form field focus | 300ms `--ease-smooth` | `[P]` |
 | Header scroll state, nav dropdown, nav and footer link colour | 300ms `--ease-smooth` | `[P]` |
-| Scroll reveal | process + strengths only, JS-enabled | `[S]` |
+| Scroll reveal | process only, JS-enabled | `[S]` |
 | Scroll reveal values | 600ms `--ease-smooth`, fade + `translateY(16px)`, 0.15 threshold, plays once. Content is visible by default and hidden only when below the fold. | `[P]` |
 | `prefers-reduced-motion: reduce` | disable carousel, reveals, float, sheen | `[P]` |
 
@@ -386,7 +397,7 @@ No parallax, bounce, or auto-playing video.
 - Header button label: "Contact Me". `[P]`
 - Services names: Web Development · Mobile App Development · AI & LLM Solutions. Use `&`, not "and". `[S]`
 - Apostrophes: always typographic `’` (the source mixes `’` and `'`). `[P]`
-- Eyebrows: short, 2–4 words ("Open For Freelance", "A Bit About Me", "My Journey", "My Location", "Let’s Connect"). `[S]`
+- Eyebrows: short, 2–4 words (current examples: "Open to Remote Work", "How I Work", "CLIENT FEEDBACK", "INDUSTRIES I SERVE", "Let’s Connect"). `[S]`
 - Location: Islamabad, Pakistan. Contact line uses Aldrich. `[S]`
 - Footer "built with" line is a deliberate light-tone exception (owner request). `[P]`
 
@@ -408,7 +419,7 @@ No parallax, bounce, or auto-playing video.
 2. Never use Space Grotesk for body text or Poppins for headings.
 3. Never use radius other than 0 (code window only), 4, 5, 9999, 50%.
 4. Never use `#000`, default framework blues, or emoji icons.
-5. Never left-align section intros or center card paragraphs (see alignment rules).
+5. Keep section intros centered except for the Process intro; never center card paragraphs (see alignment rules).
 6. Never use shadows heavier than `--shadow-card-hover`.
 7. Never style per page. Change tokens, not components.
 8. Never skip the tablet and mobile variants.
@@ -433,4 +444,3 @@ Before finishing any task, confirm:
 - Original logo with tagline (for light backgrounds). The white header variant is in `public/images/logo-header.png`.
 - Final approval for footer positioning text (`site.ts`) and social profile links.
 - Booking link for "Schedule Consultation" (Calendly or Cal.com).
-- Whether mobile card grid is 1 column (assumed).
