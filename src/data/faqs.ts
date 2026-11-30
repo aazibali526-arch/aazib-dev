@@ -46,6 +46,7 @@ export const faqsPage: FaqsPage = {
     lead: "Find answers to common questions about my full-stack development, mobile app development, and AI services. Whether you’re planning a new digital product, improving an existing application, or integrating AI into your business, here’s what you need to know before getting started.",
   },
   cta: {
+    variant: "faq",
     label: "Get in touch",
     eyebrow: "Still Have Questions?",
     title: "Let’s Turn Your Idea Into Something Real.",

@@ -181,6 +181,8 @@ Max **1200px** (`max-w-300` in Tailwind v4), centered. Section backgrounds full-
 
 Hero direction: row on desktop, column on tablet and below. The hero extends under the fixed Header (the Header is transparent at the top of the page).
 
+The shared `PageHero` used on `/faqs` and `/contact` has `min-height: 100svh` and vertically centers its content. It retains the responsive hero padding above, typography, dark `.hero` background, and centered alignment.
+
 ### Gaps `[S]`
 Between blocks 16px · inside cards 12px · card padding 16px · grid gap 16px.
 
@@ -215,7 +217,7 @@ Work content is in `src/data/projects.ts`. Its intro is "Selected Work" / "Featu
 ### Section background order `[S]`
 Hero (navy) → Services `--surface-50` → Tech carousel `--ink-950` → Work `--surface-100` → Process `--surface-50` → Testimonials `--surface-100` → Industries `--surface-50` → Closing CTA (cover image + glass panel).
 
-About: Hero → `--surface-50` content (+ timeline). Contact: Hero → intro/map → `--surface-50` form.
+About: Hero → `--surface-50` content (+ timeline). Contact: Hero → Get in Touch with Email Address and Phone Number cards → form → map → process → final CTA. The separate map section retains the location details; the Get in Touch cards do not include Location or Availability.
 
 Every page starts with a dark `.hero` banner so the transparent Header stays readable.
 
@@ -330,6 +332,8 @@ H2 `--white` left-aligned; paragraph `--on-glass` 18px Poppins; one Primary butt
 Panel max width 768px, left inside the 1200px container. `[P]`
 
 Content in `src/data/cta.ts`: "Let’s Build Something That Works"; "Tell me what you need and I will get back to you with clear next steps."; Contact Me (`/contact`). The image belongs to this final CTA section, not the Hero.
+
+Page-specific final CTAs use `PageCta` variants, so their visuals do not change the home CTA. The FAQ CTA uses `/images/faq-cta-bg.png` centered with cover sizing and no-repeat; its glass panel fills the available inner container width and is centered. The Contact CTA uses the same layered `.hero` background as the Contact hero; its glass panel also fills and centers in the available inner container. Both retain the shared section and panel padding, typography, border, and glass fill. `[P]`
 
 ### 6.9 Testimonials `[S]`
 Eyebrow "CLIENT FEEDBACK", H2 "What Clients Say About My Work", lead "Feedback on my approach to web, mobile, and AI solutions." Embla carousel with 8 testimonials and no autoplay. One card on mobile and two cards side by side from tablet through desktop. Preserve the existing card surface, typography, 16px gap, and centered 44px round Previous / Next controls (blue fill on hover). Each card shows five gold stars and the full review, with the reviewer name aligned at the bottom. Previous / Next navigation loops from either end. `[P]`

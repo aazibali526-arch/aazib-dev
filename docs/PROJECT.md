@@ -47,10 +47,10 @@
 |---|---|---|
 | Home | `/` | Implemented (full section composition; project cards still contain placeholders) |
 | About | `/about` | Stub |
-| Contact | `/contact` | Stub |
+| Contact | `/contact` | Implemented page composition; contact workflow verification pending |
 | Services | `/services` | Planned (reuses Services + Process) |
 | Portfolio | `/portfolio` | Planned (reuses Work grid) |
-| FAQs | `/faqs` | Planned |
+| FAQs | `/faqs` | Implemented |
 | Schedule Consultation | `/schedule` | Planned (or external booking link) |
 
 ### Phase 2: Growth
@@ -76,7 +76,7 @@
 
 ## 6. Page Specs
 
-The shared root layout renders `Header` and `Footer`. The home page is assembled from the sections below; `/about` and `/contact` currently contain stubs, and the other listed routes are planned. Pages should start with a dark `.hero` banner so the transparent header stays readable at scroll `0`.
+The shared root layout renders `Header` and `Footer`. The home page is assembled from the sections below; `/about` remains a stub, while `/contact` and `/faqs` have page compositions. Pages should start with a dark `.hero` banner so the transparent header stays readable at scroll `0`.
 
 ### Home `/`
 1. Hero (eyebrow pill, H1, lead, primary + ghost CTA, `CodeWindow` visual)
@@ -96,8 +96,10 @@ The shared root layout renders `Header` and `Footer`. The home page is assembled
 
 ### Contact `/contact`
 1. Hero (eyebrow, H1, lead)
-2. Location intro + lazy-loaded map embed
-3. Contact intro + direct details + inquiry form (`name`, `email`, `project type`, `budget` optional, `message`)
+2. Get in Touch with Email Address and Phone Number cards + inquiry form
+3. Location intro + map embed
+4. "What happens next" process
+5. Final CTA with the same layered hero background and full-width glass panel
 
 ### Services `/services`
 1. Hero
@@ -126,7 +128,7 @@ The shared root layout renders `Header` and `Footer`. The home page is assembled
 4. Screenshots + Next project + Closing CTA
 
 ### FAQs `/faqs` & Schedule `/schedule`
-- **FAQs:** Hero + grouped Q&A covering scope, timeline, pricing, process, and support + Closing CTA.
+- **FAQs:** Hero + grouped Q&A covering scope, timeline, pricing, process, and support + full-width glass final CTA over `/images/faq-cta-bg.png`.
 - **Schedule:** Hero + booking embed/redirect or consultation request flow.
 
 ### Privacy `/privacy` & 404 `not-found.tsx`
@@ -152,7 +154,7 @@ The shared root layout renders `Header` and `Footer`. The home page is assembled
 | Process timeline | Implemented as a left-aligned, three-step timeline with scroll-driven progress, active/completed states, and reduced-motion behavior. |
 | Industries | Implemented after Testimonials: six cards in a responsive 1 / 2 / 3-column layout. |
 | Work | Section and six-card layout implemented; project titles and descriptions remain placeholders in `src/data/projects.ts`. |
-| Closing CTA | Implemented above the footer with a glass panel and `/images/Hero-cta-bg.png` background. |
+| Closing CTA | Home CTA uses a glass panel and `/images/Hero-cta-bg.png`. FAQ CTA uses `/images/faq-cta-bg.png`; both page-specific CTAs use full-width inner panels. Contact CTA uses the hero background. Page CTAs are styled independently from the home CTA. |
 | Scroll reveals | `Reveal.tsx` uses `IntersectionObserver` and CSS transitions; currently used by the Process section. |
 | Map | Planned; `MapEmbed.tsx` is an empty placeholder and no map is rendered yet. |
 | Resume | Planned; no resume PDF or download button is currently present. |

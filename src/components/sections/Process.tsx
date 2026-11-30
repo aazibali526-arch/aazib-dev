@@ -4,19 +4,33 @@ import { Section } from "@/components/shared/Section";
 import { SectionIntro } from "@/components/shared/SectionIntro";
 import { IconNode } from "@/components/ui/IconNode";
 import { processSection, processSteps } from "@/data/process";
+import type { ProcessStep } from "@/data/process";
+import type { IntroContent } from "@/data/types";
 
-export function Process() {
+interface ProcessProps {
+  label?: string;
+  intro?: IntroContent;
+  steps?: ProcessStep[];
+  background?: "base" | "alt";
+}
+
+export function Process({
+  label = "How I Work",
+  intro = processSection.intro,
+  steps = processSteps,
+  background,
+}: ProcessProps) {
   return (
-    <Section label="How I Work">
+    <Section label={label} background={background}>
       <div className="grid gap-6 md:gap-8 lg:grid-cols-2 lg:gap-10">
         <SectionIntro
-          {...processSection.intro}
+          {...intro}
           alignment="start"
           className="mb-0 md:mb-0 lg:mb-0"
         />
         <div className="max-w-3xl">
           <ProcessList>
-            {processSteps.map((step, index) => (
+            {steps.map((step, index) => (
               <li
                 key={step.title}
                 data-state={index === 0 ? "active" : "upcoming"}

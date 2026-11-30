@@ -10,7 +10,7 @@ export function PageHero({
   secondaryCta,
 }: HeroContent) {
   return (
-    <section className="hero px-5 pb-12 pt-28 md:px-8 md:pb-16 md:pt-36 lg:px-10 lg:pb-20 lg:pt-40">
+    <section className="hero flex min-h-svh flex-col justify-center px-5 pb-12 pt-28 md:px-8 md:pb-16 md:pt-36 lg:px-10 lg:pb-20 lg:pt-40">
       <div className="mx-auto flex max-w-300 flex-col items-center gap-4 text-center">
         {eyebrow ? <Eyebrow className="self-center">{eyebrow}</Eyebrow> : null}
 

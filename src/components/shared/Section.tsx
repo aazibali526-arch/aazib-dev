@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 interface SectionProps {
+  id?: string;
   label: string;
   background?: "base" | "alt";
   className?: string;
@@ -14,6 +15,7 @@ const backgrounds = {
 } as const;
 
 export function Section({
+  id,
   label,
   background = "base",
   className,
@@ -21,6 +23,7 @@ export function Section({
 }: SectionProps) {
   return (
     <section
+      id={id}
       aria-label={label}
       className={cn(
         "px-5 py-12 md:px-8 md:py-16 lg:px-10 lg:py-20",
