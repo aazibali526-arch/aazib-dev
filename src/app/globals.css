@@ -115,6 +115,14 @@
     background-size: cover;
   }
 
+  .about-cta {
+    background-color: var(--blue-900);
+    background-image: url("/images/about/about-cta-bg.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
   @media (max-width: 767px) {
     .hero {
       --cell: 32px;

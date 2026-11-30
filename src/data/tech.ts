@@ -36,7 +36,6 @@ export const techSection: TechSection = {
         { name: "JavaScript", logo: "/images/tech/javascript.svg", hoverMode: "brand" },
         { name: "TypeScript", logo: "/images/tech/typescript.svg", hoverMode: "brand" },
         { name: "Python", logo: "/images/tech/python.svg", hoverMode: "brand" },
-        { name: "Dart", logo: "/images/tech/dart.svg", hoverMode: "brand" },
       ],
     },
     {
@@ -52,7 +51,6 @@ export const techSection: TechSection = {
           hoverMode: "white",
         },
         { name: "Tailwind CSS", logo: "/images/tech/tailwindcss.svg", hoverMode: "brand" },
-        { name: "Bootstrap", logo: "/images/tech/bootstrap.svg", hoverMode: "brand" },
       ],
     },
     {
@@ -66,13 +64,6 @@ export const techSection: TechSection = {
           hoverMode: "white",
         },
         { name: "FastAPI", logo: "/images/tech/fastapi.svg", hoverMode: "brand" },
-        {
-          name: "Django",
-          logo: "/images/tech/django.svg",
-          whiteLogo: "/images/tech/django-white.svg",
-          hoverMode: "white",
-        },
-        { name: "Flask", logo: "/images/tech/flask.svg", hoverMode: "brand" },
       ],
     },
     {
@@ -86,18 +77,11 @@ export const techSection: TechSection = {
           whiteLogo: "/images/tech/expo-white.svg",
           hoverMode: "white",
         },
-        { name: "Android", logo: "/images/tech/android.svg", hoverMode: "brand" },
       ],
     },
     {
       name: "AI & Machine Learning",
       items: [
-        {
-          name: "NumPy",
-          logo: "/images/tech/numpy.svg",
-          whiteLogo: "/images/tech/numpy-white.svg",
-          hoverMode: "white",
-        },
         {
           name: "Pandas",
           logo: "/images/tech/pandas.svg",
@@ -107,8 +91,6 @@ export const techSection: TechSection = {
         { name: "Scikit-learn", logo: "/images/tech/scikitlearn.svg", hoverMode: "brand" },
         { name: "TensorFlow", logo: "/images/tech/tensorflow.svg", hoverMode: "brand" },
         { name: "PyTorch", logo: "/images/tech/pytorch.svg", hoverMode: "brand" },
-        { name: "OpenCV", logo: "/images/tech/opencv.svg", hoverMode: "brand" },
-        { name: "Hugging Face", logo: "/images/tech/huggingface.svg", hoverMode: "brand" },
       ],
     },
     {
@@ -116,13 +98,6 @@ export const techSection: TechSection = {
       items: [
         { name: "LangChain", logo: "/images/tech/langchain.svg", hoverMode: "brand" },
         { name: "LangGraph", logo: "/images/tech/langgraph.svg", hoverMode: "brand" },
-        { name: "OpenAI", type: "wordmark" },
-        {
-          name: "Ollama",
-          logo: "/images/tech/ollama.svg",
-          whiteLogo: "/images/tech/ollama-white.svg",
-          hoverMode: "white",
-        },
       ],
     },
     {
@@ -130,17 +105,13 @@ export const techSection: TechSection = {
       items: [
         { name: "PostgreSQL", logo: "/images/tech/postgresql.svg", hoverMode: "brand" },
         { name: "MongoDB", logo: "/images/tech/mongodb.svg", hoverMode: "brand" },
-        { name: "MySQL", logo: "/images/tech/mysql.svg", hoverMode: "brand" },
-        { name: "Redis", logo: "/images/tech/redis.svg", hoverMode: "brand" },
         { name: "Firebase", logo: "/images/tech/firebase.svg", hoverMode: "brand" },
-        { name: "Supabase", logo: "/images/tech/supabase.svg", hoverMode: "brand" },
       ],
     },
     {
       name: "DevOps & Deployment",
       items: [
         { name: "Linux", logo: "/images/tech/linux.svg", hoverMode: "brand" },
-        { name: "Ubuntu", logo: "/images/tech/ubuntu.svg", hoverMode: "brand" },
         { name: "Docker", logo: "/images/tech/docker.svg", hoverMode: "brand" },
         { name: "Nginx", logo: "/images/tech/nginx.svg", hoverMode: "brand" },
         { name: "Git", logo: "/images/tech/git.svg", hoverMode: "brand" },
@@ -148,14 +119,6 @@ export const techSection: TechSection = {
           name: "GitHub",
           logo: "/images/tech/github.svg",
           whiteLogo: "/images/tech/github-white.svg",
-          hoverMode: "white",
-        },
-        { name: "GitHub Actions", logo: "/images/tech/githubactions.svg", hoverMode: "brand" },
-        { name: "AWS", type: "wordmark" },
-        {
-          name: "Vercel",
-          logo: "/images/tech/vercel.svg",
-          whiteLogo: "/images/tech/vercel-white.svg",
           hoverMode: "white",
         },
       ],

@@ -4,7 +4,7 @@ import type { NavLink } from "@/data/nav";
 import { cn } from "@/lib/utils";
 
 export interface PageCtaContent {
-  variant: "faq" | "contact";
+  variant: "faq" | "contact" | "about";
   label: string;
   eyebrow?: string;
   title: string;
@@ -28,7 +28,11 @@ export function PageCta({
     <section
       aria-label={label}
       className={cn(
-        variant === "faq" ? "faq-cta" : "hero",
+        variant === "faq"
+          ? "faq-cta"
+          : variant === "about"
+            ? "about-cta"
+            : "hero",
         "px-5 py-12 md:px-8 md:py-16 lg:px-10 lg:py-20",
       )}
     >
