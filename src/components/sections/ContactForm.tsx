@@ -11,7 +11,7 @@ import { IconNode } from "@/components/ui/IconNode";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { Textarea } from "@/components/ui/Textarea";
-import type { ContactFormContent } from "@/data/contact";
+import type { ContactFormContent } from "@/data/content";
 import { contactSchema } from "@/lib/contactSchema";
 import type { ContactFormValues } from "@/lib/contactSchema";
 

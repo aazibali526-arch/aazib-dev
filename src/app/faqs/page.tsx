@@ -4,7 +4,7 @@ import { PageCta } from "@/components/sections/PageCta";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/shared/Section";
 import { SectionIntro } from "@/components/shared/SectionIntro";
-import { faqCategories, faqsPage } from "@/data/faqs";
+import { faqCategories, faqsPage } from "@/data/content";
 
 export const metadata: Metadata = faqsPage.metadata;
 

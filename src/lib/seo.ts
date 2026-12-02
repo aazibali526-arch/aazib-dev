@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site } from "@/data/site";
+import { site } from "@/data/content";
 
 /** Parses NEXT_PUBLIC_SITE_URL safely so malformed env values never crash startup. */
 function parseSiteUrl(rawUrl?: string): URL | undefined {

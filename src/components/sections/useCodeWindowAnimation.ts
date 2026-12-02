@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { codeWindow } from "@/data/codeWindow";
+import { codeWindow } from "@/data/content";
 
 interface SelectionRange {
   start: number;

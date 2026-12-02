@@ -10,7 +10,7 @@ import {
   dropdownItem,
   dropdownItemActive,
 } from "@/components/layout/navStyles";
-import type { NavGroup } from "@/data/nav";
+import type { NavGroup } from "@/data/content";
 import { isActivePath } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 

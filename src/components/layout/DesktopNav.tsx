@@ -7,7 +7,7 @@ import {
   desktopNavLink,
   desktopNavLinkActive,
 } from "@/components/layout/navStyles";
-import { headerLinks } from "@/data/nav";
+import { headerLinks } from "@/data/content";
 import { isActivePath } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 

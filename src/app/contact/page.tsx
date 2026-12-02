@@ -5,7 +5,7 @@ import { MapEmbed } from "@/components/sections/MapEmbed";
 import { PageCta } from "@/components/sections/PageCta";
 import { PageHero } from "@/components/sections/PageHero";
 import { Process } from "@/components/sections/Process";
-import { contactPage } from "@/data/contact";
+import { contactPage } from "@/data/content";
 
 export const metadata: Metadata = contactPage.metadata;
 

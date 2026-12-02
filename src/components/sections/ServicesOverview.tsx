@@ -4,9 +4,13 @@ import { SectionIntro } from "@/components/shared/SectionIntro";
 import { Button } from "@/components/ui/Button";
 import { cardSurface } from "@/components/ui/cardStyles";
 import { IconNode } from "@/components/ui/IconNode";
-import { services } from "@/data/services";
-import type { ServiceDetail } from "@/data/servicesPage";
-import type { IntroContent } from "@/data/types";
+import {
+  services,
+  type IntroContent,
+  type ServiceDetail,
+} from "@/data/content";
+
+
 import { cn } from "@/lib/utils";
 
 interface ServicesOverviewProps {

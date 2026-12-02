@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import type { HeroContent } from "@/data/hero";
+import type { HeroContent } from "@/data/content";
 
 export function PageHero({
   title,

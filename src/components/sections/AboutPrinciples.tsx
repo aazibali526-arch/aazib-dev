@@ -3,7 +3,7 @@ import { Section } from "@/components/shared/Section";
 import { SectionIntro } from "@/components/shared/SectionIntro";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import type { AboutPage } from "@/data/about";
+import type { AboutPage } from "@/data/content";
 
 export function AboutPrinciples({
   label,

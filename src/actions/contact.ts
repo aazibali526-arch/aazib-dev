@@ -1,7 +1,7 @@
 "use server";
 
 import { Resend } from "resend";
-import { contactPage } from "@/data/contact";
+import { contactPage } from "@/data/content";
 import { contactSchema } from "@/lib/contactSchema";
 
 export type ContactResult =

@@ -2,7 +2,7 @@ import { ProjectCard } from "@/components/sections/ProjectCard";
 import { Section } from "@/components/shared/Section";
 import { SectionIntro } from "@/components/shared/SectionIntro";
 import { Button } from "@/components/ui/Button";
-import { projects, workSection } from "@/data/projects";
+import { projects, workSection } from "@/data/content";
 
 export function Work() {
   const ordered = [...projects].sort((a, b) => a.priority - b.priority);

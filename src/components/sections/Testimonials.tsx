@@ -1,7 +1,7 @@
 import { TestimonialCarousel } from "@/components/sections/TestimonialCarousel";
 import { Section } from "@/components/shared/Section";
 import { SectionIntro } from "@/components/shared/SectionIntro";
-import { testimonials, testimonialsSection } from "@/data/testimonials";
+import { testimonials, testimonialsSection } from "@/data/content";
 
 export function Testimonials() {
   return (

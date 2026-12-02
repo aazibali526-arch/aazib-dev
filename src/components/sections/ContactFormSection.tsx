@@ -1,8 +1,8 @@
 import { ContactForm } from "@/components/sections/ContactForm";
 import { Section } from "@/components/shared/Section";
 import { SectionIntro } from "@/components/shared/SectionIntro";
-import type { ContactFormContent } from "@/data/contact";
-import type { IntroContent } from "@/data/types";
+import type { ContactFormContent, IntroContent } from "@/data/content";
+
 
 interface ContactFormSectionProps {
   intro: IntroContent;

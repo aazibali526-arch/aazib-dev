@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { CodeTone } from "@/data/codeWindow";
+import type { CodeTone } from "@/data/content";
 
 const toneClasses: Record<CodeTone, string> = {
   text: "text-code-text",

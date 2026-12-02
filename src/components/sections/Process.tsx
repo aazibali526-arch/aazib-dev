@@ -3,9 +3,14 @@ import { Reveal } from "@/components/shared/Reveal";
 import { Section } from "@/components/shared/Section";
 import { SectionIntro } from "@/components/shared/SectionIntro";
 import { IconNode } from "@/components/ui/IconNode";
-import { processSection, processSteps } from "@/data/process";
-import type { ProcessStep } from "@/data/process";
-import type { IntroContent } from "@/data/types";
+import {
+  processSection,
+  processSteps,
+  type IntroContent,
+  type ProcessStep,
+} from "@/data/content";
+
+
 
 interface ProcessProps {
   label?: string;

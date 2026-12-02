@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import { navLinkActive, navLinkBase } from "@/components/layout/navStyles";
 import { Button } from "@/components/ui/Button";
-import { headerCta, headerLinks } from "@/data/nav";
+import { headerCta, headerLinks } from "@/data/content";
 import { isActivePath } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 

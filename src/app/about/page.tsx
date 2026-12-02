@@ -5,7 +5,7 @@ import { AboutSkills } from "@/components/sections/AboutSkills";
 import { PageCta } from "@/components/sections/PageCta";
 import { PageHero } from "@/components/sections/PageHero";
 import { Process } from "@/components/sections/Process";
-import { aboutPage } from "@/data/about";
+import { aboutPage } from "@/data/content";
 
 export const metadata: Metadata = aboutPage.metadata;
 

@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Section } from "@/components/shared/Section";
 import { SectionIntro } from "@/components/shared/SectionIntro";
 import { Button } from "@/components/ui/Button";
-import type { AboutIntroContent } from "@/data/about";
+import type { AboutIntroContent } from "@/data/content";
 
 export function AboutIntro({
   eyebrow,

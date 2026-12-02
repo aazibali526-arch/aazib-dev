@@ -3,8 +3,8 @@ import { Section } from "@/components/shared/Section";
 import { SectionIntro } from "@/components/shared/SectionIntro";
 import { cardSurface } from "@/components/ui/cardStyles";
 import { Chip } from "@/components/ui/Chip";
-import type { AboutPage } from "@/data/about";
-import { techSection } from "@/data/tech";
+import { techSection, type AboutPage } from "@/data/content";
+
 import { cn } from "@/lib/utils";
 
 export function AboutSkills({ intro }: AboutPage["skills"]) {

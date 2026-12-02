@@ -1,7 +1,7 @@
 "use client";
 
 import { CircleAlert, GitBranch, X } from "lucide-react";
-import { codeWindow } from "@/data/codeWindow";
+import { codeWindow } from "@/data/content";
 import { useCodeWindowAnimation } from "@/components/sections/useCodeWindowAnimation";
 import { CodeWindowEditor, getCodeLocation } from "@/components/sections/CodeWindowEditor";
 

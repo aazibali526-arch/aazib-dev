@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import type { HeroContent } from "@/data/hero";
+import type { HeroContent } from "@/data/content";
 
 interface HeroProps extends HeroContent {
   visual?: ReactNode;

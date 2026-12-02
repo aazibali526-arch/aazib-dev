@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { techSection, type TechItem } from "@/data/tech";
+import { techSection, type TechItem } from "@/data/content";
 
 const REPEATS = 3;
 

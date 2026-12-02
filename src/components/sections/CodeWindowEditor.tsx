@@ -1,7 +1,7 @@
 "use client";
 
 import { Code2 } from "lucide-react";
-import { codeWindow } from "@/data/codeWindow";
+import { codeWindow } from "@/data/content";
 import { cn } from "@/lib/utils";
 import { renderCodeLine } from "@/components/sections/codeWindowSyntax";
 import type { CodeWindowSelection } from "@/components/sections/codeWindowSyntax";

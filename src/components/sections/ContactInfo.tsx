@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { cardSurface } from "@/components/ui/cardStyles";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { IconNode } from "@/components/ui/IconNode";
-import type { ContactInfoContent } from "@/data/contact";
+import type { ContactInfoContent } from "@/data/content";
 import { cn } from "@/lib/utils";
 
 const valueClass =

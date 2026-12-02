@@ -1,9 +1,9 @@
 import { Coffee, Mail, MapPin, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { footerLinks, privacyLink } from "@/data/nav";
-import type { NavLink } from "@/data/nav";
-import { site } from "@/data/site";
+import { footerLinks, privacyLink, site, type NavLink } from "@/data/content";
+
+
 import { cn } from "@/lib/utils";
 
 const headingClass =

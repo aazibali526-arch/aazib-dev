@@ -1,6 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import { IconNode } from "@/components/ui/IconNode";
-import type { FaqCategory } from "@/data/faqs";
+import type { FaqCategory } from "@/data/content";
 import { cn } from "@/lib/utils";
 
 interface FaqListProps {

@@ -1,6 +1,6 @@
 import { Section } from "@/components/shared/Section";
 import { SectionIntro } from "@/components/shared/SectionIntro";
-import type { MapContent } from "@/data/contact";
+import type { MapContent } from "@/data/content";
 
 export function MapEmbed({ intro, src, title }: MapContent) {
   return (

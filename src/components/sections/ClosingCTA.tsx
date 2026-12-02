@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/Button";
-import { closingCta } from "@/data/cta";
+import { closingCta } from "@/data/content";
 
 export function ClosingCTA() {
   return (

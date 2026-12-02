@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import type { NavLink } from "@/data/nav";
+import type { NavLink } from "@/data/content";
 import { cn } from "@/lib/utils";
 
 export interface PageCtaContent {

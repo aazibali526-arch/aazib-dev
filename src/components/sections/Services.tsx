@@ -2,7 +2,7 @@ import { Section } from "@/components/shared/Section";
 import { SectionIntro } from "@/components/shared/SectionIntro";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { services, servicesSection } from "@/data/services";
+import { services, servicesSection } from "@/data/content";
 
 export function Services() {
   return (

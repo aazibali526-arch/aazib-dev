@@ -1,7 +1,7 @@
 import { Section } from "@/components/shared/Section";
 import { SectionIntro } from "@/components/shared/SectionIntro";
 import { Card } from "@/components/ui/Card";
-import { industries, industriesSection } from "@/data/industries";
+import { industries, industriesSection } from "@/data/content";
 
 export function Industries() {
   return (

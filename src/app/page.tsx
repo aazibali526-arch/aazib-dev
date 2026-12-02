@@ -7,7 +7,7 @@ import { Services } from "@/components/sections/Services";
 import { TechCarousel } from "@/components/sections/TechCarousel";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Work } from "@/components/sections/Work";
-import { homeHero } from "@/data/hero";
+import { homeHero } from "@/data/content";
 
 export default function Home() {
   return (

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ContactFormSection } from "@/components/sections/ContactFormSection";
 import { PageHero } from "@/components/sections/PageHero";
-import { schedulePage } from "@/data/schedule";
+import { schedulePage } from "@/data/content";
 
 export const metadata: Metadata = schedulePage.metadata;
 

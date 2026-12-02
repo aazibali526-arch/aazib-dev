@@ -6,7 +6,7 @@ import { useSyncExternalStore } from "react";
 import { DesktopNav } from "@/components/layout/DesktopNav";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { Button } from "@/components/ui/Button";
-import { headerCta } from "@/data/nav";
+import { headerCta } from "@/data/content";
 import { cn } from "@/lib/utils";
 
 const SCROLL_THRESHOLD = 8;

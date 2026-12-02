@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { useCallback, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
 import { cardSurface } from "@/components/ui/cardStyles";
-import type { Testimonial, TestimonialsSection } from "@/data/testimonials";
+import type { Testimonial, TestimonialsSection } from "@/data/content";
 import { cn } from "@/lib/utils";
 
 interface TestimonialCarouselProps {
