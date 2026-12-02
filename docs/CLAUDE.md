@@ -12,9 +12,9 @@ Portfolio site for **Aazib Ali**, a freelance developer in Islamabad, Pakistan (
 - Tailwind CSS v4 (theme defined in CSS via `@theme` in `src/app/globals.css`)
 - `next/font/google`: Space Grotesk, Poppins, JetBrains Mono, Aldrich
 - `lucide-react` icons, `embla-carousel-react` for testimonials
-- `react-hook-form` + `zod` (v4) + `@hookform/resolvers` are installed for the planned contact form; the form is not implemented yet
-- `resend` is installed for the planned email Server Action; the action is not implemented yet
-- `motion` is installed but currently unused
+- `react-hook-form` + `zod` (v4) + `@hookform/resolvers` power the contact / schedule form (`ContactForm.tsx`, `src/lib/contactSchema.ts`)
+- `resend` sends the inquiry email from the Server Action in `src/actions/contact.ts`
+- `motion` is installed but **unused** (remove it or adopt it deliberately; see `STATE.md`)
 - `clsx` + `tailwind-merge` via `cn()` in `src/lib/utils.ts`
 - Package manager: **pnpm** only. Never use npm or yarn.
 
@@ -33,31 +33,41 @@ pnpm exec tsc --noEmit   # type check (must pass)
 
 ```
 docs/            DESIGN.md, STATE.md, PROJECT.md, CONTENT.md, CLAUDE.md, AGENTS.md
-public/images/   projects/, services/, tech/, logo-header.png, Hero-cta-bg.png
-src/app/         layout.tsx, page.tsx, globals.css, about/ and contact/ stubs, sitemap.ts, robots.ts
+public/images/   about/, projects/, tech/, logo-header.png, Hero-cta-bg.png, faq-cta-bg.png
+public/          resume.pdf (must be named exactly this; see STATE.md)
+src/app/         layout.tsx, page.tsx, globals.css, robots.ts, sitemap.ts,
+                 about/, contact/, faqs/, schedule/, services/ (each page.tsx only composes sections)
 src/components/
-  ui/            primitives: Button, Card, Eyebrow, Field, IconNode, Input, Textarea
+  ui/            Button, Card (+ cardStyles.ts), Chip, CopyButton, Eyebrow, Field,
+                 IconNode, Input, Select, Textarea
   layout/        Header, DesktopNav, NavDropdown, MobileNav, navStyles.ts, Footer
-  sections/      Hero, Services, TechCarousel, Work, Process, Testimonials,
-                 Industries, ClosingCTA, CodeWindow (editor, syntax, animation);
-                 ContactForm and MapEmbed are empty placeholders
-  shared/        SectionIntro, Reveal
-src/data/        typed content: site, nav, hero, services, projects, process,
-                 testimonials, industries, tech, codeWindow, cta, types
-src/lib/         fonts.ts, navigation.ts, seo.ts, utils.ts
-src/actions/     contact.ts placeholder (Server Action not implemented)
+  sections/      Home: Hero, CodeWindow (+ Editor, Syntax, animation hook), Services, TechCarousel,
+                 Work, ProjectCard, Process, ProcessList, Testimonials, TestimonialCarousel,
+                 Industries, ClosingCTA
+                 Inner pages: PageHero, PageCta, AboutIntro, AboutSkills, AboutPrinciples,
+                 ServicesOverview, FaqList, ContactInfo, ContactForm, ContactFormSection, MapEmbed
+  shared/        Section, SectionIntro, Reveal
+src/data/        typed content: about, codeWindow, contact, cta, faqs, hero, industries, nav,
+                 process, projects, schedule, services, servicesPage, site, tech, testimonials, types
+src/lib/         contactSchema.ts, fonts.ts, navigation.ts, seo.ts, utils.ts
+src/actions/     contact.ts (Server Action: validate, honeypot, Resend)
 src/styles/      tokens.css (the ONLY place hex values live)
+graphify-out/    generated code graph (refresh with `graphify update .`)
 ```
+
+**Routes that do not exist yet** (but are linked): `/portfolio`, `/services/[slug]`, `/privacy`, and `not-found.tsx`. See `STATE.md`.
 
 ## Core rules
 
 1. **Pages only compose sections.** No layout logic or copy inside `page.tsx`.
 2. **All copy lives in `src/data/`.** Never hardcode headlines, card text, or nav items in components.
 3. **Build primitives once in `ui/`, reuse everywhere.** Never duplicate button or card styles.
-4. **Tokens only.** Every color, radius, shadow, and font comes from `tokens.css` / the Tailwind theme mapped from DESIGN.md. No raw hex, no arbitrary Tailwind values like `text-[#2A5BB0]`, `p-[13px]`, or `rounded-[7px]` unless DESIGN.md lists that exact value.
+4. **Tokens only.** Every color, radius, shadow, and font comes from `tokens.css` / the Tailwind theme mapped from DESIGN.md. No raw hex, no arbitrary Tailwind values like `text-[#2A5BB0]`, `p-[13px]`, or `rounded-[7px]` unless DESIGN.md lists that exact value. *Known debt:* about 100 arbitrary values (`leading-[1.6]`, `text-[13px]`, …) already exist; do not add new ones (see `STATE.md` Issue 7).
 5. **Mobile-first.** Write the base (≤767px) style, then `md:` (tablet) and `lg:` (desktop). Match DESIGN.md breakpoints: tablet 768px, desktop 1025px (map to custom Tailwind screens, do not use default values if they differ).
 6. **Server Components by default.** Add `"use client"` only for interactivity (mobile nav, carousel, form, reveal animations, hover-driven state). Keep client components small and leaf-level.
 7. **Never alter `[S]`-tagged values in DESIGN.md.** `[P]` values can change only if the user approves, and DESIGN.md must be updated in the same change.
+8. **Page wrapper:** inner pages wrap content in `<main>` and start with `PageHero` (dark hero behind the transparent header). Use `Section` (`base` / `alt` background) for every light section so padding, `max-w-300`, and `aria-label` stay consistent.
+9. **Metadata lives in the page's data file** and is exported by `page.tsx`.
 
 ## Code conventions
 
@@ -82,22 +92,25 @@ src/styles/      tokens.css (the ONLY place hex values live)
 - Section intros centered. Card paragraphs justified. CTA panel text left-aligned.
 - Copy: Title Case headlines, buttons 2–5 words, card links end with ` →`, use `&` in service names, typographic apostrophe `’`.
 
-## Forms and email
+## Forms and email (implemented)
 
-- Planned contact form: `react-hook-form` + `zod` schema shared between client and server. The current `ContactForm`, `MapEmbed`, and `src/actions/contact.ts` files are empty placeholders.
-- Submit through the Server Action in `src/actions/contact.ts`. Always re-validate on the server.
-- Send with Resend. Add a honeypot field (and Cloudflare Turnstile if configured).
-- Return typed results (`{ success: true }` or `{ success: false, error }`). Show inline errors and a success state per DESIGN.md Section 6.13.
+- One Zod schema (`src/lib/contactSchema.ts`) is shared by client and server. `ContactForm` uses `react-hook-form` + `zodResolver`; the Server Action re-validates with the same schema. Never skip server validation.
+- Submit through `sendContact()` in `src/actions/contact.ts`. It returns `{ success: true }` or `{ success: false, error: "validation" | "delivery" }`.
+- Spam: a hidden `hpCheck` honeypot field. A filled honeypot returns fake success. Cloudflare Turnstile is allowed in the CSP but is **not** used.
+- Email is sent with Resend (`replyTo` = the visitor). Header-injection is prevented by flattening single-line fields (`singleLine`).
+- The same form powers `/contact` and `/schedule`. Copy overrides live in `src/data/schedule.ts`; never fork the component.
 - Environment variables (never commit, never log):
   - `RESEND_API_KEY`
   - `CONTACT_TO_EMAIL`
   - `CONTACT_FROM_EMAIL`
+  - `NEXT_PUBLIC_SITE_URL` (public; no trailing slash)
+- If any email env var is missing the action returns `delivery`, and the form shows the generic error. Test with real values before launch.
 - Keep `.env.local` out of git. Document required vars in `.env.example`.
 
 ## SEO and performance
 
-- Use the Metadata API in each page and `src/lib/seo.ts` for shared defaults (title template, description, Open Graph, `metadataBase`).
-- Maintain `sitemap.ts` and `robots.ts`.
+- Each page exports `metadata` from its data file (`aboutPage.metadata`, `contactPage.metadata`, etc.). Use `title: { absolute: ... }` for page-specific titles; `src/lib/seo.ts` holds the shared title template and `metadataBase`. The Home page still lacks its own metadata.
+- Maintain `sitemap.ts` (currently returns an empty list) and `robots.ts`.
 - Add JSON-LD `Person` schema on the home page.
 - Use `priority` only on the hero image if one exists. Lazy-load below-the-fold images, the map iframe, and the carousel.
 - Target Lighthouse 95+ on all four categories. No layout shift: set image dimensions and use `next/font`.
@@ -123,6 +136,8 @@ src/styles/      tokens.css (the ONLY place hex values live)
 - Never skip the tablet and mobile variants.
 - Never commit secrets or `.env.local`.
 - Never delete or rewrite files outside the task's scope.
+- Never link to a route that does not exist without noting it in `STATE.md`.
+- Never use a straight apostrophe `'` in visible copy; use `’`.
 
 ## Workflow
 
@@ -134,13 +149,15 @@ src/styles/      tokens.css (the ONLY place hex values live)
 6. Update `STATE.md`. If a design value changed, update `docs/DESIGN.md` in the same change.
 7. If something is ambiguous or missing from DESIGN.md, ask. Do not guess.
 
-## Build order
+## Build order (remaining)
 
-1. `tokens.css`, fonts, Tailwind theme (from DESIGN.md)
-2. `ui/` primitives: Button, Card, Eyebrow, IconNode
-3. Header and Footer
-4. Hero (with dot-grid background)
-5. Remaining Home sections (Services, TechCarousel, Work, Process, Testimonials, ClosingCTA)
-6. About page, then Contact page (form, map)
-7. SEO, analytics, accessibility pass, performance pass
-8. Deploy to Vercel
+Done: tokens / fonts / theme, `ui/` primitives, Header and Footer, Home sections, About, FAQs, Services overview, Schedule, Contact (form, action, map).
+
+Next, in order (details in `STATE.md`):
+
+1. Fix resume filename; run lint, type check, and build.
+2. Configure `.env.local`; test contact and schedule submissions end to end.
+3. `/portfolio`, `/privacy`, `not-found.tsx`, then the three `/services/[slug]` pages.
+4. Image compression and cleanup of unused assets.
+5. SEO: Home metadata, sitemap, OG images, JSON-LD, analytics.
+6. Accessibility and performance pass; deploy to Vercel and connect the domain.

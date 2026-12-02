@@ -181,7 +181,7 @@ Max **1200px** (`max-w-300` in Tailwind v4), centered. Section backgrounds full-
 
 Hero direction: row on desktop, column on tablet and below. The hero extends under the fixed Header (the Header is transparent at the top of the page).
 
-The shared `PageHero` used on `/faqs` and `/contact` has `min-height: 100svh` and vertically centers its content. It retains the responsive hero padding above, typography, dark `.hero` background, and centered alignment.
+The shared `PageHero` used on every inner page (`/about`, `/contact`, `/faqs`, `/schedule`, `/services`) has `min-height: 100svh` and vertically centers its content. It retains the responsive hero padding above, typography, dark `.hero` background, and centered alignment.
 
 ### Gaps `[S]`
 Between blocks 16px · inside cards 12px · card padding 16px · grid gap 16px.
@@ -217,7 +217,7 @@ Work content is in `src/data/projects.ts`. Its intro is "Selected Work" / "Featu
 ### Section background order `[S]`
 Hero (navy) → Services `--surface-50` → Tech carousel `--ink-950` → Work `--surface-100` → Process `--surface-50` → Testimonials `--surface-100` → Industries `--surface-50` → Closing CTA (cover image + glass panel).
 
-About: Hero → `--surface-50` content (+ timeline). Contact: Hero → Get in Touch with Email Address and Phone Number cards → form → map → process → final CTA. The separate map section retains the location details; the Get in Touch cards do not include Location or Availability.
+About: `PageHero` → AboutIntro `--surface-50` → AboutSkills `--surface-100` → journey Process `--surface-50` → AboutPrinciples `--surface-100` → `about` PageCta. Services: `PageHero` → ServicesOverview `--surface-50` → Process `--surface-100` → contact PageCta. FAQs: `PageHero` → `--surface-50` list → `faq` PageCta. Schedule: `PageHero` → form section `--surface-100` (no CTA). Contact: Hero → Get in Touch with Email Address and Phone Number cards → form → map → process → final CTA. The separate map section retains the location details; the Get in Touch cards do not include Location or Availability.
 
 Every page starts with a dark `.hero` banner so the transparent Header stays readable.
 
@@ -285,7 +285,7 @@ Hover (pointer devices only): bg and border `--blue-600`, icon `--white`, `--rin
 Sizes: process node 36/40/44, icon 16/18/20 (6.5).
 
 ### 6.5 Process timeline `[S]`
-Three-step vertical list, node left, track 2px `rgba(74,85,101,0.20)` with `--blue-600` fill animating on scroll. Desktop uses two columns: the left-aligned intro on the left and the left-aligned timeline on the right. Tablet and mobile stack the intro above the timeline, keeping both left-aligned. Section bg `--surface-50`, text `--slate-600`, titles Space Grotesk 600 `--ink-900`.
+Vertical list (3 steps on Home and Services, 4 on Contact and the About journey; the `Process` component accepts any count and a `base` / `alt` background), node left, track 2px `rgba(74,85,101,0.20)` with `--blue-600` fill animating on scroll. Desktop uses two columns: the left-aligned intro on the left and the left-aligned timeline on the right. Tablet and mobile stack the intro above the timeline, keeping both left-aligned. Section bg `--surface-50`, text `--slate-600`, titles Space Grotesk 600 `--ink-900`.
 
 Track uses `--track`. Each step draws its own segment (node centre to next node centre); fill follows scroll progress at 40% of viewport height. Completed steps have filled blue icon circles, the active step has a blue border and ring, and upcoming steps have muted icons. The active state uses an 8px hysteresis to avoid flicker at step boundaries and is exposed with `aria-current="step"`. In reduced-motion mode, all steps remain fully visible with static icons and an unfilled track. The timeline is constrained by its column width and left-aligned in every layout. `[P]`
 
@@ -339,7 +339,7 @@ Page-specific final CTAs use `PageCta` variants, so their visuals do not change 
 Eyebrow "CLIENT FEEDBACK", H2 "What Clients Say About My Work", lead "Feedback on my approach to web, mobile, and AI solutions." Embla carousel with 8 testimonials and no autoplay. One card on mobile and two cards side by side from tablet through desktop. Preserve the existing card surface, typography, 16px gap, and centered 44px round Previous / Next controls (blue fill on hover). Each card shows five gold stars and the full review, with the reviewer name aligned at the bottom. Previous / Next navigation loops from either end. `[P]`
 
 ### 6.10 Map (Contact) `[S]`
-Full-width embedded map, height 560px. Section intro above: eyebrow "My Location", H2, lead (centered).
+Full-width embedded Google Map (`MapEmbed`), height 560px (`h-140`), lazy-loaded, 1px `--border` frame with `--shadow-card`, grayscale filter `[P]`. Query: "F-11 Markaz, Islamabad, Pakistan". Section intro above: eyebrow "My Location", H2, lead (centered). The CSP `frame-src` must keep the Google origins.
 
 ### 6.11 Header / Nav `[P]`
 - **Position and size:** fixed top, full width, z above content. Height 72px (tablet and up), 64px mobile. Inner content max 1200px, padding `20 / 32 / 40px` (mobile / tablet / desktop).
@@ -372,6 +372,9 @@ Full-width embedded map, height 560px. Section intro above: eyebrow "My Location
 - Error: border + message `--error`. Success: border + message `--success`. Messages Poppins 400 13px, 6px below the field. No focus ring on error/success.
 - Disabled: opacity 60%, `not-allowed` cursor.
 - Field gap 16px.
+- Select `[P]`: same control styles as Input (`fieldControlClasses`), native `<select>` with `appearance-none`, right padding 44px, Lucide `ChevronDown` 16px in `--slate-600` at 16px from the right. Empty first option is the placeholder.
+- Honeypot `[P]`: one visually hidden (`sr-only`), `aria-hidden`, `tabIndex=-1` text input (`hpCheck`). Never shown.
+- Submit and states `[P]`: the submit button shows the pending label ("Sending…") and is disabled while sending. Failure shows a `role="alert"` message in `--error`. Success replaces the form with a card holding a `process` IconNode (`CircleCheck`), an H3, and text (`role="status"`).
 
 ### 6.14 Section intro `[P]`
 Eyebrow (light pill) + H2 section + lead paragraph, centered by default (see alignment rules). Gap between the three 16px. Max width 768px, centered. Space below the intro before the section content: 24px mobile · 32px tablet · 40px desktop. Process uses the left-aligned variant. No dark-section variant is currently used.
@@ -380,6 +383,38 @@ Eyebrow (light pill) + H2 section + lead paragraph, centered by default (see ali
 Text column left (H1 max 768px, lead max 672px), `visual` slot right at 50/50 on desktop with 32px gap. On tablet and mobile the visual sits below the buttons. Only Home uses `CodeWindow`.
 
 Home copy in `src/data/hero.ts`: eyebrow "Open to Remote Work"; heading "Hi, I’m Aazib. I Build Web, Mobile & AI Solutions."; lead "I design and build fast websites, custom mobile applications, and AI solutions that streamline workflows and help your business grow."; primary CTA "Let's Work Together" (`/contact`); secondary CTA "Explore My Work" (`/portfolio`). The final CTA background image is not used in the Hero.
+
+### 6.16 Section wrapper `[P]`
+`Section` (shared) wraps every light section: `aria-label`, optional `id`, background `base` (`--surface-50`) or `alt` (`--surface-100`), padding per §4, inner container `max-w-300` (1200px). Alternate `base` and `alt` down the page.
+
+### 6.17 Chip `[P]`
+Pill (`--r-pill`), 1px border, JetBrains Mono 500 13px, padding `4px 12px`. Tones: `default` (border `--border-strong`, bg `--surface-100`, text `--blue-700`), `accent` (border and bg `--blue-600`, text `--white`), `soft` (border `--blue-600`, bg `--white`, text `--blue-700`). Used for project tags / tech and the About skills grid.
+
+### 6.18 Copy button `[P]`
+Link-button variant with a 16px Lucide `Copy` icon that switches to `Check` and the label "Copied" for 2 seconds. Writes to the clipboard; an `sr-only` `role="status"` announces the result. Used on the Contact info cards.
+
+### 6.19 Page hero and page CTA `[P]`
+`PageHero`: dark `.hero` banner, `min-height: 100svh`, vertically centered content (see §4). `PageCta`: glass panel (same glass tokens as §6.8) inside a section with variant background:
+
+| Variant | Background | Used on |
+|---|---|---|
+| `faq` | `.faq-cta` → `/images/faq-cta-bg.png`, centered, cover, no-repeat | `/faqs` |
+| `contact` | the `.hero` layered background | `/contact`, `/services` |
+| `about` | `.about-cta` → `/images/about/about-cta-bg.png`, centered, cover, no-repeat | `/about` |
+
+Panel fills the inner container, content left-aligned: optional eyebrow, H2 (32 / 36 / 40px), paragraph in `--on-glass`, primary button, optional ghost button, optional note. Padding as in §6.8. The home `ClosingCTA` is separate and unchanged.
+
+### 6.20 About page components `[P]`
+- `AboutIntro`: eyebrow, H2, bio paragraph, photo (`/images/about/aazib-ali-banner.jpeg`, 1195×896), an Accent resume button, and social link-buttons (currently placeholder URLs; they render whenever `socials` has entries).
+- `AboutSkills` (`id="expertise"`): one Card per `tech.ts` category (H3 + `Chip` list); grid 1 / 2 / 3 columns; staggered `Reveal` (80ms steps).
+- `AboutPrinciples`: four Cards (Lucide icon node, title, one line) plus an Accent Button.
+- Journey: the shared `Process` component with four steps. `aboutPage.journey.cta` ("Download My Resume") exists in data but `Process` does not render it, so only the `AboutIntro` resume button is visible. Either render it or delete it from `about.ts`; downloads should end with ` ↓` per §8.
+
+### 6.21 FAQ list `[P]`
+Container `max-w-4xl`, one native `<details>` per category (first open), Card surface with hover border/shadow, 44px min-height summary with a `strength` IconNode, H3 title, and a `ChevronDown` that rotates when open. Each category holds its question/answer items.
+
+### 6.22 Contact info cards `[P]`
+`cardSurface` card per item with a `strength` IconNode (hover driven by the parent card), H3 title, value in Aldrich 16px (link when `href`), note, and a bottom row with the action link-button and the Copy button. Two cards: 1 column mobile, 2 columns tablet and desktop.
 
 ---
 
@@ -397,7 +432,7 @@ Home copy in `src/data/hero.ts`: eyebrow "Open to Remote Work"; heading "Hi, I�
 | Card hover | 500ms `--ease-smooth` | `[P]` |
 | Form field focus | 300ms `--ease-smooth` | `[P]` |
 | Header scroll state, nav dropdown, nav and footer link colour | 300ms `--ease-smooth` | `[P]` |
-| Scroll reveal | process only, JS-enabled | `[S]` |
+| Scroll reveal | Process (original `[S]`); also AboutSkills, AboutPrinciples, ServicesOverview `[P]`; JS-enabled | `[S]` / `[P]` |
 | Scroll reveal values | 600ms `--ease-smooth`, fade + `translateY(16px)`, 0.15 threshold, plays once. Content is visible by default and hidden only when below the fold. | `[P]` |
 | `prefers-reduced-motion: reduce` | disable carousel, reveals, float, sheen | `[P]` |
 
@@ -441,6 +476,7 @@ No parallax, bounce, or auto-playing video.
 7. Never style per page. Change tokens, not components.
 8. Never skip the tablet and mobile variants.
 9. Never change `[S]` values without explicit approval.
+10. Known debt: the codebase uses about 100 arbitrary Tailwind values (mostly `leading-[1.6]`, `leading-[1.3]`, `text-[13px]`) that mirror §3 sizes but are not tokens. Do not add new ones; either tokenise them in `tokens.css` and this file, or approve them as a documented exception (owner decision, see `STATE.md` Issue 7).
 
 ---
 
@@ -459,5 +495,8 @@ Before finishing any task, confirm:
 ## 12. STILL UNCONFIRMED (NEEDS OWNER INPUT)
 
 - Original logo with tagline (for light backgrounds). The white header variant is in `public/images/logo-header.png`.
-- Final approval for footer positioning text (`site.ts`) and social profile links.
-- Booking link for "Schedule Consultation" (Calendly or Cal.com).
+- Final approval for footer positioning text (`site.ts`) and real social profile links (About placeholders point to site roots).
+- Booking link for "Schedule Consultation" (Calendly or Cal.com), or confirmation that the form-only page is final.
+- Decision on tokenising or allowing the arbitrary line-height and small-text values (§10, item 10).
+- Whether the Ace Micro role changes the hero eyebrow ("Open to Remote Work") and availability copy.
+- Visual specs for pages not built yet: Portfolio, Service detail, Project detail, Privacy, 404. Add them here before building.
