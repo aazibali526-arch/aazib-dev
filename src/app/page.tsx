@@ -1,5 +1,5 @@
-import { ClosingCTA } from "@/components/sections/ClosingCTA";
 import { CodeWindow } from "@/components/sections/CodeWindow";
+import { ContactFormSection } from "@/components/sections/ContactFormSection";
 import { Hero } from "@/components/sections/Hero";
 import { Industries } from "@/components/sections/Industries";
 import { Process } from "@/components/sections/Process";
@@ -7,7 +7,7 @@ import { Services } from "@/components/sections/Services";
 import { TechCarousel } from "@/components/sections/TechCarousel";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Work } from "@/components/sections/Work";
-import { homeHero } from "@/data/content";
+import { contactPage, homeHero } from "@/data/content";
 
 export default function Home() {
   return (
@@ -19,7 +19,7 @@ export default function Home() {
       <Process />
       <Testimonials />
       <Industries />
-      <ClosingCTA />
+      <ContactFormSection {...contactPage.formSection} />
     </main>
   );
 }

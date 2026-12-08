@@ -1,6 +1,6 @@
 import { ArrowUpRight, Check } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
+import { ProjectPicture } from "@/components/sections/ProjectPicture";
 import { cardSurface } from "@/components/ui/cardStyles";
 import { Chip } from "@/components/ui/Chip";
 import type { Project, ProjectSize, ProjectSpan } from "@/data/content";
@@ -61,13 +61,7 @@ function ProjectVisual({
       )}
     >
       {image ? (
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          sizes="(min-width: 1025px) 40vw, 100vw"
-          className="object-cover"
-        />
+        <ProjectPicture image={image} />
       ) : Icon ? (
         <Icon aria-hidden="true" strokeWidth={2} className="size-10 text-surface-50" />
       ) : null}

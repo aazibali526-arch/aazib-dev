@@ -123,6 +123,53 @@
     background-size: cover;
   }
 
+    .stack-tile {
+    animation: var(--stack-anim) 4s var(--ease-smooth) infinite;
+    animation-delay: calc(var(--i, 0) * 180ms);
+  }
+
+  [data-motif="web"] .stack-tile {
+    --stack-anim: stack-drift-y;
+  }
+
+  [data-motif="mobile"] .stack-tile {
+    --stack-anim: stack-drift-x;
+  }
+
+  [data-motif="ai"] .stack-tile {
+    --stack-anim: stack-glow;
+  }
+
+  @keyframes stack-drift-y {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+
+  @keyframes stack-drift-x {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(4px);
+    }
+  }
+
+  @keyframes stack-glow {
+    0%,
+    100% {
+      filter: none;
+    }
+    50% {
+      filter: drop-shadow(0 0 8px var(--blue-600));
+    }
+  }
+
   @media (max-width: 767px) {
     .hero {
       --cell: 32px;

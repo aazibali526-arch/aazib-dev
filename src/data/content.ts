@@ -183,13 +183,25 @@ export const processSteps: ProcessStep[] = [
 
 // ---------- about ----------
 
+
+export type SocialNetwork = "instagram" | "linkedin";
+export interface SocialProfile {
+  network: SocialNetwork;
+  label: string;
+  href: string;
+}
+export interface AboutFact {
+  label: string;
+  value: string;
+}
 export interface AboutIntroContent {
   eyebrow: string;
   title: string;
-  bio: string;
+  bio: string[];
+  facts: AboutFact[];
   image: CardImage;
   resumeCta: NavLink;
-  socials: NavLink[];
+  socials: SocialProfile[];
 }
 export interface AboutPrinciple {
   icon: LucideIcon;
@@ -228,20 +240,37 @@ export const aboutPage: AboutPage = {
     primaryCta: { label: "Explore My Expertise", href: "#expertise" },
     secondaryCta: { label: "View My Projects", href: "/portfolio" },
   },
-  intro: {
+    intro: {
     eyebrow: "A Little Introduction",
     title: "Turning Curiosity Into Code",
-    bio: "I’m Aazib Ali, a Full-Stack Developer with a Computer Science background and a strong interest in building web applications. I enjoy exploring new technologies, tackling technical challenges, and creating solutions that are practical, efficient, and built with purpose.",
+    bio: [
+      "I’m Aazib Ali, a Full-Stack and AI Developer based in Islamabad with a Computer Science background. I build web and mobile applications, REST APIs and backend systems, and I enjoy turning a technical challenge into something practical and reliable.",
+      "Alongside freelance work, I now work as a System Engineer, which keeps me close to Linux, servers and security. I start by understanding the problem, then build clean, maintainable solutions that are easy to use.",
+    ],
+    facts: [
+      { label: "Based in", value: "Islamabad, Pakistan" },
+      { label: "Focus", value: "Full-Stack, Mobile & AI Development" },
+      { label: "Currently", value: "System Engineer at Ace Micro" },
+      { label: "Education", value: "Bachelor’s in Computer Science" },
+    ],
     image: {
       src: "/images/about/aazib-ali-banner.jpeg",
       alt: "Aazib Ali, a full-stack and AI developer, seated at his desk with a laptop",
       width: 1195,
       height: 896,
     },
-    resumeCta: { label: "Download Resume", href: "/resume.pdf" }, // VERIFY: add public/resume.pdf
+    resumeCta: { label: "Download Resume", href: "/resume.pdf" },
     socials: [
-      { label: "Instagram", href: "https://www.instagram.com/" }, // VERIFY: your profile URL
-      { label: "LinkedIn", href: "https://www.linkedin.com/" }, // VERIFY: your profile URL
+      {
+        network: "instagram",
+        label: "Instagram",
+        href: "https://www.instagram.com/aazib.dev/",
+      },
+      {
+        network: "linkedin",
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/in/aazib-ali-3a2646377",
+      },
     ],
   },
   skills: {
@@ -845,7 +874,9 @@ export const industries: Industry[] = [
 export type ProjectSize = "large" | "medium" | "small";
 export type ProjectSpan = 4 | 6 | 8 | 12;
 export interface ProjectImage {
-  src: string;
+  desktop: string;
+  tablet: string;
+  mobile: string;
   alt: string;
 }
 export interface ProjectDetail {
@@ -886,7 +917,7 @@ export const workSection: WorkSection = {
   intro: {
     eyebrow: "Selected Work",
     title: "Featured Projects",
-    lead: "AI, machine learning and full-stack products built with practical engineering.",
+    lead: "A selection of my work, from mobile apps and machine learning models to AI tools and business websites.",
   },
   cta: {
     text: "Have an idea?",
@@ -895,7 +926,7 @@ export const workSection: WorkSection = {
   },
 };
 // OWNER: link "#" is a placeholder until project detail pages exist.
-// OWNER: add real screenshots with `image: { src: "/images/projects/<name>.png", alt: "..." }`.
+// OWNER: screenshots use `image: { desktop, tablet, mobile, alt }`, one file per screen in /images/projects/.
 // OWNER: Suraket and Mayfair Living need confirmed tech stack, your contribution, and (Mayfair) a link.
 export const projects: Project[] = [
   {
@@ -904,7 +935,7 @@ export const projects: Project[] = [
     tagline: "Explore Pakistan’s Trails. Plan Better. Hike Smarter.",
     description:
       "A hiking companion app for discovering Pakistani trails, tracking hikes live with GPS, planning multi-day trips and connecting with fellow hikers, with AI-driven recommendations.",
-    category: "Full-Stack Mobile Application, Final Year Project",
+    category: "Full-Stack Mobile Application",
     priority: 1,
     size: "large",
     span: 12,
@@ -932,7 +963,9 @@ export const projects: Project[] = [
     ],
     link: "#",
     image: {
-      src: "/images/projects/paktrails.png",
+      desktop: "/images/projects/paktrails.png",
+      tablet: "/images/projects/paktrails-tab.png",
+      mobile: "/images/projects/paktrails-mob.png",
       alt: "PakTrails app screens showing the trail map and live hike tracking",
     },
     icon: Mountain,
@@ -962,7 +995,9 @@ export const projects: Project[] = [
     tech: ["XGBoost", "Scikit-learn", "FastAPI", "Streamlit", "Pandas", "Pydantic"],
     link: "#",
     image: {
-      src: "/images/projects/crashsense.png",
+      desktop: "/images/projects/crashsense.png",
+      tablet: "/images/projects/crashsense-tab.png",
+      mobile: "/images/projects/crashsense-mob.png",
       alt: "CrashSense app showing predicted accident severity with class probabilities",
     },
     icon: Activity,
@@ -987,7 +1022,9 @@ export const projects: Project[] = [
     tech: ["Streamlit", "LangChain", "LCEL", "Groq", "LLaMA", "Mixtral", "Python"],
     link: "#",
     image: {
-      src: "/images/projects/synthesia.png",
+      desktop: "/images/projects/synthesia.png",
+      tablet: "/images/projects/synthesia-tab.png",
+      mobile: "/images/projects/synthesia-mob.png",
       alt: "Synthesia app showing a structured summary of an AI research paper",
     },
     icon: BookOpen,
@@ -1010,7 +1047,9 @@ export const projects: Project[] = [
     tech: [], // OWNER: confirm tech stack
     link: "https://suraket.com/",
     image: {
-      src: "/images/projects/suraket.png",
+      desktop: "/images/projects/suraket.png",
+      tablet: "/images/projects/suraket-tab.png",
+      mobile: "/images/projects/suraket-mob.png",
       alt: "Suraket website homepage for an AI development studio",
     },
     icon: Cpu,
@@ -1033,7 +1072,9 @@ export const projects: Project[] = [
     tech: [], // OWNER: confirm tech stack
     link: undefined, // OWNER: add link
     image: {
-      src: "/images/projects/mayfair-living.png",
+      desktop: "/images/projects/mayfair-living.png",
+      tablet: "/images/projects/mayfair-living-tab.png",
+      mobile: "/images/projects/mayfair-living-mob.png",
       alt: "Mayfair Living website showing retirement community options",
     },
     icon: Heart,
