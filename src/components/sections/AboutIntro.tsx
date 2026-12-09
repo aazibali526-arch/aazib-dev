@@ -9,14 +9,13 @@ export function AboutIntro({
   eyebrow,
   title,
   bio,
-  facts,
   image,
   resumeCta,
   socials,
 }: AboutIntroContent) {
   return (
     <Section label="About Aazib Ali">
-      <div className="grid gap-6 md:gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+      <div className="grid gap-6 md:gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
         <div className="lg:col-span-5">
           <Image
             src={image.src}
@@ -46,19 +45,6 @@ export function AboutIntro({
               </p>
             ))}
           </div>
-
-          <dl className="grid gap-x-6 gap-y-4 border-t border-border pt-6 sm:grid-cols-2">
-            {facts.map((fact) => (
-              <div key={fact.label} className="flex flex-col gap-1">
-                <dt className="font-tag text-xs font-normal leading-[1.6] text-slate-600">
-                  {fact.label}
-                </dt>
-                <dd className="font-tag text-base font-normal leading-[1.6] text-ink-900">
-                  {fact.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
 
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-6">
             <Button

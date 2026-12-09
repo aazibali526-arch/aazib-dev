@@ -1,10 +1,9 @@
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import type { NavLink } from "@/data/content";
-import { cn } from "@/lib/utils";
 
 export interface PageCtaContent {
-  variant: "faq" | "contact" | "about";
+  variant?: "faq" | "contact" | "about";
   label: string;
   eyebrow?: string;
   title: string;
@@ -15,7 +14,6 @@ export interface PageCtaContent {
 }
 
 export function PageCta({
-  variant,
   label,
   eyebrow,
   title,
@@ -27,22 +25,10 @@ export function PageCta({
   return (
     <section
       aria-label={label}
-      className={cn(
-        variant === "faq"
-          ? "faq-cta"
-          : variant === "about"
-            ? "about-cta"
-            : "hero",
-        "px-5 py-12 md:px-8 md:py-16 lg:px-10 lg:py-20",
-      )}
+      className="hero px-5 py-12 md:px-8 md:py-16 lg:px-10 lg:py-20"
     >
       <div className="mx-auto max-w-300">
-        <div
-          className={cn(
-            "flex flex-col items-start gap-4 rounded-card border border-glass-cta-border bg-linear-110 from-glass-cta-from to-glass-cta-to px-4.5 py-5 md:px-6.5 md:py-7 lg:px-8 lg:py-9",
-            "mx-auto w-full",
-          )}
-        >
+        <div className="mx-auto flex w-full flex-col items-start gap-4 rounded-card border border-glass-cta-border bg-linear-110 from-glass-cta-from to-glass-cta-to px-4.5 py-5 md:px-6.5 md:py-7 lg:px-8 lg:py-9">
           {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
 
           <h2 className="font-display text-[32px] font-semibold leading-[1.2] text-white md:text-4xl lg:text-[40px]">

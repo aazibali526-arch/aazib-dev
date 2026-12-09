@@ -2,8 +2,6 @@ import { Coffee, Mail, MapPin, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { footerLinks, privacyLink, site, type NavLink } from "@/data/content";
-
-
 import { cn } from "@/lib/utils";
 
 const headingClass =
@@ -104,12 +102,16 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-code-border pt-6 lg:flex-row lg:items-center lg:justify-between">
-          <p className={cn(metaClass, "inline-flex items-center gap-2")}>
+        <div className="flex flex-col items-center gap-3 border-t border-code-border pt-6 text-center lg:flex-row lg:justify-between lg:text-left">
+          <p className={metaClass}>
             Built with {site.builtWith.join(", ")} and a lot of coffee.
-            <Coffee aria-hidden="true" strokeWidth={2} className="size-4 shrink-0" />
+            <Coffee
+              aria-hidden="true"
+              strokeWidth={2}
+              className="ml-2 inline-block size-4 align-text-bottom"
+            />
           </p>
-          <div className="flex flex-col gap-1 md:flex-row md:flex-wrap md:items-center md:gap-x-4">
+          <div className="flex flex-col items-center gap-1 md:flex-row md:flex-wrap md:justify-center md:gap-x-4 lg:justify-end">
             <p className={metaClass}>
               © {site.copyrightYear} {site.name}. All rights reserved.
             </p>
