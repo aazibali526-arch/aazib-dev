@@ -6,12 +6,12 @@
 - Unclassified: 5 file(s) not represented in the graph (top: (none) 2, .example 1, .ico 1)
 
 ## Summary
-- 470 nodes · 1346 edges · 19 communities (17 shown, 2 thin omitted)
+- 470 nodes · 1329 edges · 15 communities
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 3 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ac522304`
+- Built from commit: `1d51060a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -20,136 +20,121 @@
 - compilerOptions
 - ContactForm.tsx
 - Header.tsx
-- Button.tsx
+- Button
 - content.ts
 - allowBuilds
-- layout.tsx
 - lib/projects.ts
 - TestimonialCarousel.tsx
 - serviceDetails.ts
 - SectionIntro
-- Card.tsx
-- SocialLinkIcon.tsx
+- CardImage
 - Footer.tsx
-- ClosingCTA.tsx
 - lucide-react
-- PageCtaContent
-- ServicesMarquee.tsx
+- next
 
 ## God Nodes (most connected - your core abstractions)
-1. `cn()` - 62 edges
+1. `cn()` - 56 edges
 2. `SectionIntro()` - 41 edges
 3. `Section()` - 40 edges
-4. `Button()` - 37 edges
+4. `Button()` - 35 edges
 5. `next` - 30 edges
 6. `react` - 24 edges
 7. `lucide-react` - 20 edges
 8. `PageHero()` - 19 edges
-9. `PageCta()` - 18 edges
-10. `Process()` - 16 edges
+9. `Process()` - 16 edges
+10. `compilerOptions` - 16 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `ClosingCTA()` --calls--> `Button()`  [EXTRACTED]
-  src/components/sections/ClosingCTA.tsx → src/components/ui/Button.tsx
-- `FaqListProps` --references--> `FaqCategory`  [EXTRACTED]
-  src/components/sections/FaqList.tsx → src/data/content.ts
-- `ServiceStackGroup` --references--> `TechItem`  [EXTRACTED]
-  src/data/serviceDetails.ts → src/data/content.ts
-- `ServiceDetailPage` --references--> `PageCtaContent`  [EXTRACTED]
-  src/data/serviceDetails.ts → src/components/sections/PageCta.tsx
-- `ServiceDetailPage` --references--> `IntroContent`  [EXTRACTED]
-  src/data/serviceDetails.ts → src/data/content.ts
+- `ServicesPage()` --calls--> `Process()`  [EXTRACTED]
+  src/app/services/page.tsx → src/components/sections/Process.tsx
+- `ServicesPage()` --calls--> `ServicesOverview()`  [EXTRACTED]
+  src/app/services/page.tsx → src/components/sections/ServicesOverview.tsx
+- `FooterGroupProps` --references--> `NavLink`  [EXTRACTED]
+  src/components/layout/Footer.tsx → src/data/content.ts
+- `Footer()` --calls--> `cn()`  [EXTRACTED]
+  src/components/layout/Footer.tsx → src/lib/utils.ts
+- `AboutIntro()` --calls--> `Button()`  [EXTRACTED]
+  src/components/sections/AboutIntro.tsx → src/components/ui/Button.tsx
 
 ## Import Cycles
 - None detected.
 
-## Communities (19 total, 2 thin omitted)
+## Communities (15 total, 0 thin omitted)
 
 ### Community 0 - "package.json"
-Cohesion: 0.06
-Nodes (47): eslintConfig, dependencies, clsx@^2.1.1, @hookform/resolvers@^7.0.8, lucide-react@^1.77.0, motion@^14.14.0, next@16.4.6, react@19.3.0 (+39 more)
+Cohesion: 0.05
+Nodes (49): eslintConfig, dependencies, clsx@^2.1.1, embla-carousel-react@^8.6.0, @hookform/resolvers@^7.0.8, lucide-react@^1.77.0, motion@^14.14.0, next@16.4.6 (+41 more)
 
 ### Community 1 - "compilerOptions"
 Cohesion: 0.11
 Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+10 more)
 
 ### Community 2 - "ContactForm.tsx"
-Cohesion: 0.09
-Nodes (35): react, ContactResult, sendContact(), singleLine(), ContactForm(), ContactFormProps, stateOf(), ContactFormSectionProps (+27 more)
+Cohesion: 0.11
+Nodes (33): react, ContactResult, sendContact(), singleLine(), ContactForm(), ContactFormProps, stateOf(), ContactFormSectionProps (+25 more)
 
 ### Community 3 - "Header.tsx"
-Cohesion: 0.10
-Nodes (24): contentSecurityPolicy, nextConfig, securityHeaders, next, DesktopNav(), getScrolled(), getServerScrolled(), Header() (+16 more)
+Cohesion: 0.09
+Nodes (29): metadata, RootLayout(), DesktopNav(), Footer(), FooterGroup(), getScrolled(), getServerScrolled(), Header() (+21 more)
 
-### Community 4 - "Button.tsx"
-Cohesion: 0.28
-Nodes (8): accent, ButtonAsButtonProps, ButtonAsLinkProps, ButtonOwnProps, ButtonProps, ButtonVariant, isInternal(), variants
+### Community 4 - "Button"
+Cohesion: 0.16
+Nodes (15): ClosingCTA(), ContactInfo(), accent, Button(), ButtonAsButtonProps, ButtonAsLinkProps, ButtonOwnProps, ButtonProps (+7 more)
 
 ### Community 5 - "content.ts"
 Cohesion: 0.06
-Nodes (31): AboutFact, aboutPage, AboutPrinciple, ClosingCtaContent, CodeWindowContent, ContactInfoItem, faqCategories, FaqItem (+23 more)
+Nodes (34): AboutFact, aboutPage, AboutPrinciple, ClosingCtaContent, CodeWindowContent, ContactInfoItem, FaqItem, FieldContent (+26 more)
 
 ### Community 6 - "allowBuilds"
 Cohesion: 0.50
 Nodes (3): allowBuilds, sharp, unrs-resolver
 
-### Community 7 - "layout.tsx"
-Cohesion: 0.20
-Nodes (9): metadata, RootLayout(), Footer(), FooterGroup(), aldrich, fontVariables, jetBrainsMono, poppins (+1 more)
-
 ### Community 8 - "lib/projects.ts"
 Cohesion: 0.06
-Nodes (55): metadata, PortfolioPage(), CaseStudyPage(), generateMetadata(), generateStaticParams(), sitemap(), staticRoutes, CaseStudyApproach() (+47 more)
+Nodes (56): metadata, PortfolioPage(), CaseStudyPage(), generateMetadata(), generateStaticParams(), sitemap(), staticRoutes, CaseStudyApproach() (+48 more)
 
 ### Community 9 - "TestimonialCarousel.tsx"
-Cohesion: 0.23
-Nodes (11): embla-carousel-react@^8.6.0, embla-carousel-react, Control(), ControlProps, TestimonialCarousel(), TestimonialCarouselProps, Testimonials(), Testimonial (+3 more)
+Cohesion: 0.29
+Nodes (9): Control(), ControlProps, TestimonialCarousel(), TestimonialCarouselProps, Testimonials(), Testimonial, testimonials, TestimonialsSection (+1 more)
 
 ### Community 10 - "serviceDetails.ts"
-Cohesion: 0.09
-Nodes (28): Home(), FaqListProps, Hero(), HeroProps, Services(), getLogoSource(), ServiceStack(), ServiceStackProps (+20 more)
+Cohesion: 0.08
+Nodes (33): FaqsPage(), metadata, generateMetadata(), ServiceDetailPage(), ServicePageProps, FaqList(), FaqListProps, HeroProps (+25 more)
 
 ### Community 11 - "SectionIntro"
-Cohesion: 0.09
-Nodes (57): AboutPage(), metadata, ContactPage(), metadata, FaqsPage(), metadata, metadata, SchedulePage() (+49 more)
+Cohesion: 0.11
+Nodes (35): AboutPage(), metadata, AboutIntro(), AboutPrinciples(), AboutSkills(), Industries(), MapEmbed(), Process() (+27 more)
 
-### Community 12 - "Card.tsx"
-Cohesion: 0.20
-Nodes (8): CardImage, CardLink, CardProps, AboutIntroContent, ServiceItem, services, ServicesSection, servicesSection
-
-### Community 13 - "SocialLinkIcon.tsx"
+### Community 12 - "CardImage"
 Cohesion: 0.67
-Nodes (3): glyphs, SocialLinkIconProps, SocialNetwork
+Nodes (3): CardImage, AboutIntroContent, ServiceItem
 
 ### Community 14 - "Footer.tsx"
-Cohesion: 0.29
-Nodes (7): FooterGroupProps, FooterLinks, footerLinks, NavLink, privacyLink, Site, site
+Cohesion: 0.20
+Nodes (10): FooterGroupProps, PageCtaContent, FaqsPage, FooterLinks, footerLinks, NavLink, privacyLink, ServicesPage (+2 more)
 
 ### Community 16 - "lucide-react"
 Cohesion: 0.16
 Nodes (19): lucide-react, CodeWindow(), CodeWindowEditor(), CodeWindowEditorProps, getAutocomplete(), getCodeLocation(), CodeWindowSelection, getTokenTone() (+11 more)
 
-### Community 17 - "PageCtaContent"
-Cohesion: 0.50
-Nodes (4): PageCtaContent, ContactPage, FaqsPage, ServicesPage
-
-## Knowledge Gaps
-- **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+### Community 18 - "next"
+Cohesion: 0.10
+Nodes (25): contentSecurityPolicy, nextConfig, securityHeaders, next, ContactPage(), metadata, Home(), metadata (+17 more)
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `next` connect `Header.tsx` to `package.json`, `Button.tsx`, `content.ts`, `layout.tsx`, `lib/projects.ts`, `serviceDetails.ts`, `SectionIntro`, `Card.tsx`, `Footer.tsx`?**
-  _High betweenness centrality (0.157) - this node is a cross-community bridge._
+- **Why does `next` connect `next` to `package.json`, `Header.tsx`, `Button`, `content.ts`, `lib/projects.ts`, `serviceDetails.ts`, `SectionIntro`, `Footer.tsx`?**
+  _High betweenness centrality (0.165) - this node is a cross-community bridge._
 - **Should `package.json` be split into smaller, more focused modules?**
-  _Cohesion score 0.055272108843537414 - nodes in this community are weakly interconnected._
-- **Why does `cn()` connect `SectionIntro` to `ContactForm.tsx`, `Header.tsx`, `Button.tsx`, `layout.tsx`, `lib/projects.ts`, `TestimonialCarousel.tsx`, `serviceDetails.ts`, `Card.tsx`, `SocialLinkIcon.tsx`, `Footer.tsx`, `lucide-react`?**
-  _High betweenness centrality (0.098) - this node is a cross-community bridge._
+  _Cohesion score 0.05333333333333334 - nodes in this community are weakly interconnected._
+- **Why does `cn()` connect `ContactForm.tsx` to `Header.tsx`, `Button`, `lib/projects.ts`, `TestimonialCarousel.tsx`, `serviceDetails.ts`, `SectionIntro`, `Footer.tsx`, `lucide-react`?**
+  _High betweenness centrality (0.090) - this node is a cross-community bridge._
 - **Should `compilerOptions` be split into smaller, more focused modules?**
   _Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected._
-- **Why does `lucide-react` connect `lucide-react` to `package.json`, `ContactForm.tsx`, `Header.tsx`, `content.ts`, `lib/projects.ts`, `TestimonialCarousel.tsx`, `serviceDetails.ts`, `SectionIntro`, `Card.tsx`, `Footer.tsx`?**
-  _High betweenness centrality (0.075) - this node is a cross-community bridge._
+- **Why does `lucide-react` connect `lucide-react` to `package.json`, `ContactForm.tsx`, `Header.tsx`, `Button`, `content.ts`, `lib/projects.ts`, `TestimonialCarousel.tsx`, `serviceDetails.ts`, `SectionIntro`, `Footer.tsx`?**
+  _High betweenness centrality (0.076) - this node is a cross-community bridge._
 - **Should `ContactForm.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.09178743961352658 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.11074197120708748 - nodes in this community are weakly interconnected._
 - **Should `Header.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.10099573257467995 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08527131782945736 - nodes in this community are weakly interconnected._
