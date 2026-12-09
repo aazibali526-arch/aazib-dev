@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ProjectPicture } from "@/components/sections/ProjectPicture";
 import { cardSurface } from "@/components/ui/cardStyles";
 import { Chip } from "@/components/ui/Chip";
-import type { Project, ProjectSize, ProjectSpan } from "@/data/content";
+import type { Project, ProjectSize, ProjectSpan } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
 const spans: Record<ProjectSpan, string> = {
