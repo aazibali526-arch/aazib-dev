@@ -32,7 +32,7 @@ interface ButtonAsLinkProps
 export type ButtonProps = ButtonAsButtonProps | ButtonAsLinkProps;
 
 const base =
-  "inline-flex items-center justify-center font-mono font-medium leading-[1.4] text-[15px] md:text-base transition-colors duration-500 ease-smooth disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex items-center justify-center text-center font-mono font-medium leading-[1.4] text-[15px] md:text-base transition-colors duration-500 ease-smooth disabled:cursor-not-allowed disabled:opacity-60";
 
 const solid = "min-h-12 rounded-btn border-2 px-7 py-3.5";
 const accent = cn(

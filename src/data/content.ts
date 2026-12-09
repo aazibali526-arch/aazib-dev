@@ -643,7 +643,7 @@ export const faqsPage: FaqsPage = {
     title: "Everything You Need to Know Before We Build Together",
     lead: "From my development process and technical expertise to project timelines, pricing, and collaboration, find answers to the questions you might have before getting started.",
     primaryCta: { label: "Have a Project in Mind?", href: "/contact" },
-    secondaryCta: { label: "Contact Me", href: "/contact" },
+    secondaryCta: { label: "Schedule a Consultation", href: "/schedule" },
   },
   intro: {
     title: "Frequently Asked Questions",
@@ -656,7 +656,7 @@ export const faqsPage: FaqsPage = {
     title: "Let’s Turn Your Idea Into Something Real.",
     text: "Whether you’re planning a web application, building a mobile app, or exploring AI-powered solutions, I’m here to help you figure out the right approach. Let’s discuss your project and make it happen.",
     primaryCta: { label: "Let’s Talk About Your Project", href: "/contact" },
-    secondaryCta: { label: "Get in Touch", href: "/contact" },
+    secondaryCta: { label: "Schedule a Consultation", href: "/schedule" },
     note: "Have a project in mind? Let’s discuss what’s possible.",
   },
 };
@@ -1098,8 +1098,7 @@ export const schedulePage: SchedulePage = {
     eyebrow: "Schedule Consultation",
     title: "Let’s Discuss Your Project",
     lead: "Tell me about your project in the form below. I will review your details and reply by email to arrange a time to talk.",
-    primaryCta: { label: "Request a Consultation", href: "#contact-form" },
-    secondaryCta: { label: "Email Me", href: `mailto:${site.email}` },
+    primaryCta: { label: "Email Me", href: `mailto:${site.email}` },
   },
   formSection: {
     intro: {

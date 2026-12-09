@@ -21,8 +21,9 @@ const chipLimits: Record<ProjectSize, number> = {
 
 const visualSizes: Record<ProjectSize, string> = {
   large: "md:aspect-auto md:w-5/12 md:shrink-0",
-  medium: "",
-  small: "lg:aspect-auto lg:w-2/5 lg:shrink-0",
+  medium: "md:max-lg:aspect-auto md:max-lg:min-h-48 md:max-lg:flex-1",
+  small:
+    "md:max-lg:aspect-auto md:max-lg:min-h-48 md:max-lg:flex-1 lg:aspect-auto lg:w-2/5 lg:shrink-0",
 };
 
 const headingText =
@@ -137,7 +138,12 @@ export function ProjectCard({ project }: { project: Project }) {
     >
       <ProjectVisual size={size} image={image} icon={icon} />
 
-      <div className="flex min-w-0 flex-1 flex-col gap-3">
+      <div
+        className={cn(
+          "flex min-w-0 flex-1 flex-col gap-3",
+          !isLarge && "md:max-lg:flex-none",
+        )}
+      >
         <div className="flex flex-wrap items-center gap-3">
           {badge ? <Chip tone={featured ? "accent" : "soft"}>{badge}</Chip> : null}
           <p className="font-tag text-xs font-normal leading-[1.6] text-ink-900">

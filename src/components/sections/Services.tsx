@@ -8,7 +8,7 @@ export function Services() {
   return (
     <Section label="Services">
       <SectionIntro {...servicesSection.intro} />
-      <div className="grid gap-4 md:max-lg:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 md:max-lg:grid-cols-2 md:max-lg:[&>:last-child]:col-span-2 lg:grid-cols-3">
         {services.map((service) => (
           <Card
             key={service.slug}
