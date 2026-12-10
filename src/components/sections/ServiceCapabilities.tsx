@@ -7,80 +7,64 @@ import type { ServiceDetailPage } from "@/data/serviceDetails";
 import { cn } from "@/lib/utils";
 
 /*
- * Grid: 1 column on mobile, 2 on tablet, 3 on desktop.
- * Item 0 is the highlighted card and spans 2 columns on tablet and desktop.
- * The last card stretches to fill any leftover cells, so no row ends with a gap.
+ * Flex-wrap with grow: any card that ends up alone or short on its row
+ * stretches to fill it, so no row ever has an empty cell.
+ * Mobile: 1 per row. Tablet: 2 per row. Desktop: 3 per row.
+ * The first (featured) card takes the full row on tablet and 2 of 3 columns on desktop.
  */
-function getSpans(count: number): string[] {
-  return Array.from({ length: count }, (_, index) => {
-    if (index === 0) {
-      return "md:max-lg:col-span-2 lg:col-span-2";
-    }
-
-    if (index !== count - 1) {
-      return "";
-    }
-
-    const tabletRest = (count - 1) % 2;
-    const desktopRest = (count - 2) % 3;
-
-    return cn(
-      tabletRest === 1 && "md:max-lg:col-span-2",
-      desktopRest === 1 && "lg:col-span-3",
-      desktopRest === 2 && "lg:col-span-2",
-    );
-  });
-}
-
 export function ServiceCapabilities({
   intro,
   badge,
   items,
 }: ServiceDetailPage["capabilities"]) {
-  const spans = getSpans(items.length);
-
   return (
     <Section id="capabilities" label="Capabilities">
       <SectionIntro {...intro} />
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <ul className="flex flex-wrap gap-4">
         {items.map((item, index) => {
           const featured = index === 0;
 
           return (
-            <article
+            <li
               key={item.title}
               className={cn(
-                cardSurface,
-                "group",
-                spans[index],
-                featured &&
-                  "border-blue-600 shadow-card-hover hover:border-blue-700",
+                "flex grow basis-full md:basis-[calc(50%-0.5rem)] lg:basis-[calc((100%-2rem)/3)]",
+                featured && "md:basis-full lg:basis-[calc((200%-1rem)/3)]",
               )}
             >
-              <div className="flex items-center justify-between gap-3">
-                <IconNode icon={item.icon} variant="strength" hoverOnParent />
-                {featured ? <Chip tone="accent">{badge}</Chip> : null}
-              </div>
+              <article
+                className={cn(
+                  cardSurface,
+                  "group w-full",
+                  featured &&
+                    "border-blue-600 shadow-card-hover hover:border-blue-700",
+                )}
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <IconNode icon={item.icon} variant="strength" hoverOnParent />
+                  {featured ? <Chip tone="accent">{badge}</Chip> : null}
+                </div>
 
-              <h3 className="font-display text-lg font-semibold leading-[1.3] text-ink-900 md:text-xl lg:text-2xl">
-                {item.title}
-              </h3>
+                <h3 className="font-display text-lg font-semibold leading-[1.3] text-ink-900 md:text-xl lg:text-2xl">
+                  {item.title}
+                </h3>
 
-              <p className="font-body text-[13px] leading-[1.6] text-slate-600 md:text-sm lg:text-base">
-                {item.description}
-              </p>
+                <p className="font-body text-[13px] leading-[1.6] text-slate-600 md:text-sm lg:text-base">
+                  {item.description}
+                </p>
 
-              <ul className="mt-auto flex flex-wrap gap-2 pt-1">
-                {item.tags.map((tag) => (
-                  <li key={tag}>
-                    <Chip tone={featured ? "soft" : "default"}>{tag}</Chip>
-                  </li>
-                ))}
-              </ul>
-            </article>
+                <ul className="mt-auto flex flex-wrap gap-2 pt-1">
+                  {item.tags.map((tag) => (
+                    <li key={tag}>
+                      <Chip tone={featured ? "soft" : "default"}>{tag}</Chip>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </li>
           );
         })}
-      </div>
+      </ul>
     </Section>
   );
 }

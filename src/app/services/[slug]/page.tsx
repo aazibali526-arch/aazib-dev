@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { FaqList } from "@/components/sections/FaqList";
 import { PageCta } from "@/components/sections/PageCta";
 import { PageHero } from "@/components/sections/PageHero";
@@ -30,7 +31,7 @@ export async function generateMetadata({
   return page ? page.metadata : {};
 }
 
-export default async function ServiceDetailPage({ params }: ServicePageProps) {
+async function ServiceDetail({ params }: ServicePageProps) {
   const { slug } = await params;
   const page = getServiceDetailPage(slug);
 
@@ -50,5 +51,13 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       </Section>
       <PageCta {...page.cta} />
     </main>
+  );
+}
+
+export default function ServiceDetailPage({ params }: ServicePageProps) {
+  return (
+    <Suspense fallback={<main className="min-h-dvh" />}>
+      <ServiceDetail params={params} />
+    </Suspense>
   );
 }

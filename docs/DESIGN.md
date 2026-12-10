@@ -416,6 +416,11 @@ Container `max-w-4xl`, one native `<details>` per category (first open), Card su
 ### 6.22 Contact info cards `[P]`
 `cardSurface` card per item with a `strength` IconNode (hover driven by the parent card), H3 title, value in Aldrich 16px (link when `href`), note, and a bottom row with the action link-button and the Copy button. Two cards: 1 column mobile, 2 columns tablet and desktop.
 
+### 6.23 Service tech stack `[P]`
+Dark `--ink-950` section. Each group is a full-width glass band (1px `--glass-cta-border`, radius 5px, padding 32px top and 16/20px elsewhere). The group name sits on the top border as a pill label (`--ink-950` fill, 1px `--glass-cta-border`, blue dot, Space Grotesk 600 18px). Gap between bands 32px. Tiles stretch to fill every row, so no row ends with a gap. Same component on Web, Mobile and AI pages.
+
+### 6.24 Service capabilities grid `[P]`
+Flex-wrap with grow, gap 16px: 1 card per row on mobile, 2 on tablet, 3 on desktop. First card is featured: full row on tablet, 2 of 3 columns on desktop. A short or lone last row always stretches to full width.
 ---
 
 ## 7. MOTION

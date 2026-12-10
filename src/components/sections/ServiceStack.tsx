@@ -66,16 +66,20 @@ export function ServiceStack({ intro, groups, motif }: ServiceStackProps) {
           ) : null}
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="flex flex-col gap-8">
           {groups.map((group) => (
             <article
               key={group.title}
-              className="flex flex-col gap-4 rounded-card border border-glass-cta-border bg-linear-110 from-glass-cta-from to-glass-cta-to p-4 md:max-lg:last:odd:col-span-2 md:p-5"
+              className="relative rounded-card border border-glass-cta-border bg-linear-110 from-glass-cta-from to-glass-cta-to px-4 pb-4 pt-8 md:px-5 md:pb-5"
             >
-              <h3 className="font-display text-lg font-semibold leading-[1.3] text-white md:text-xl">
+              <h3 className="absolute left-4 top-0 flex -translate-y-1/2 items-center gap-2 rounded-pill border border-glass-cta-border bg-ink-950 px-4 py-1 font-display text-lg font-semibold leading-[1.3] text-white md:left-5">
+                <span
+                  aria-hidden="true"
+                  className="size-2 rounded-circle bg-blue-600"
+                />
                 {group.title}
               </h3>
-              <ul className="flex flex-1 flex-wrap content-start gap-3">
+              <ul className="flex flex-wrap gap-3">
                 {group.items.map((item, index) => (
                   <StackTile key={item.name} item={item} index={index} />
                 ))}
