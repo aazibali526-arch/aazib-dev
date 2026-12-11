@@ -23,12 +23,11 @@ import type { LucideIcon } from "lucide-react";
 import type { PageCtaContent } from "@/components/sections/PageCta";
 import {
   site,
-  techSection,
   type FaqCategory,
   type HeroContent,
   type IntroContent,
-  type TechItem,
 } from "@/data/content";
+import { stackItem, type StackGroup } from "@/data/techStack";
 
 export type ServiceMotif = "web" | "mobile" | "ai";
 
@@ -37,11 +36,6 @@ export interface ServiceCapability {
   title: string;
   description: string;
   tags: string[];
-}
-
-export interface ServiceStackGroup {
-  title: string;
-  items: TechItem[];
 }
 
 export interface ServiceDetailPage {
@@ -55,41 +49,13 @@ export interface ServiceDetailPage {
     /** First item is the highlighted (featured) card. */
     items: ServiceCapability[];
   };
-  stack: { intro: IntroContent; groups: ServiceStackGroup[] };
+  stack: {
+    defaultSummary: string;
+    intro: IntroContent;
+    groups: StackGroup[];
+  };
   faq: { intro: IntroContent; category: FaqCategory };
   cta: PageCtaContent;
-}
-
-const serviceOnlyTech: TechItem[] = [
-  { name: "MySQL", logo: "/images/tech/mysql.svg", hoverMode: "brand" },
-  { name: "Vercel", logo: "/images/tech/vercel.svg", whiteLogo: "/images/tech/vercel-white.svg", hoverMode: "white" },
-  { name: "Dart", logo: "/images/tech/dart.svg", hoverMode: "brand" },
-  { name: "Android", logo: "/images/tech/android.svg", hoverMode: "brand" },
-  { name: "GitHub Actions", logo: "/images/tech/githubactions.svg", hoverMode: "brand" },
-  { name: "Supabase", logo: "/images/tech/supabase.svg", hoverMode: "brand" },
-  { name: "OpenAI", type: "wordmark" },
-  { name: "NumPy", logo: "/images/tech/numpy.svg", whiteLogo: "/images/tech/numpy-white.svg", hoverMode: "white" },
-  { name: "Redis", logo: "/images/tech/redis.svg", hoverMode: "brand" },
-  { name: "Ollama", logo: "/images/tech/ollama.svg", whiteLogo: "/images/tech/ollama-white.svg", hoverMode: "white" },
-  { name: "Hugging Face", logo: "/images/tech/huggingface.svg", hoverMode: "brand" },
-  { name: "AWS", type: "wordmark" },
-];
-
-const allTech = [
-  ...techSection.categories.flatMap((category) => category.items),
-  ...serviceOnlyTech,
-];
-
-function pick(names: string[]): TechItem[] {
-  return names.map((name) => {
-    const item = allTech.find((tech) => tech.name === name);
-
-    if (!item) {
-      throw new Error(`Unknown technology in serviceDetails: ${name}`);
-    }
-
-    return item;
-  });
 }
 
 const emailHref = `mailto:${site.email}`;
@@ -176,37 +142,149 @@ const webDevelopment: ServiceDetailPage = {
     ],
   },
   stack: {
+    defaultSummary:
+      "Select any technology to see how Next.js, Python APIs, Shopify, and cloud tooling combine for speed, SEO, and maintainability.",
     intro: {
-      eyebrow: "My Tech Stack",
-      title: "Tools I Use to Build for the Web",
-      lead: "I choose tools to fit your project, not trends, so your site stays fast and easy to maintain.",
+      eyebrow: "Web Tech Stack",
+      title: "Modern Web Stack Built for Speed, SEO & Scale",
+      lead: "Every frontend framework, Python or Node.js backend, database, and hosting layer is chosen to ship fast Next.js apps, editable CMS sites, and reliable Shopify storefronts.",
     },
     groups: [
       {
-        title: "Frontend",
-        items: pick([
-          "TypeScript",
-          "React",
-          "Next.js",
-          "Tailwind CSS",
-          "HTML",
-          "CSS",
-        ]),
+        id: "frontend",
+        title: "Frontend & UI Architecture",
+        shortTitle: "Frontend",
+        summary:
+          "Fast, accessible interfaces tuned for Core Web Vitals and organic search visibility.",
+        items: [
+          stackItem(
+            "Next.js",
+            "SSR & App Router",
+            "Server-rendered React pages, clean URLs, and metadata structured for fast indexing and Core Web Vitals.",
+          ),
+          stackItem(
+            "React",
+            "Component UI",
+            "Modular, interactive interfaces and client-side workflows built for complex web apps and SaaS dashboards.",
+          ),
+          stackItem(
+            "TypeScript",
+            "Type-Safe Logic",
+            "End-to-end static typing across UI, API contracts, and forms so features stay predictable as your site grows.",
+          ),
+          stackItem(
+            "Tailwind CSS",
+            "Design Systems",
+            "Lean, responsive styling with zero CSS bloat, keeping mobile and desktop pages crisp and fast.",
+          ),
+        ],
       },
       {
-        title: "Backend & Data",
-        items: pick([
-          "Node.js",
-          "Express.js",
-          "PostgreSQL",
-          "MongoDB",
-          "MySQL",
-          "Supabase",
-        ]),
+        id: "cms-commerce-auth",
+        title: "CMS, Commerce & Auth",
+        shortTitle: "CMS & Commerce",
+        summary:
+          "Self-editable marketing pages, high-converting storefronts, and secure user accounts.",
+        items: [
+          stackItem(
+            "Shopify",
+            "E-Commerce Stores",
+            "Custom storefronts, product templates, and checkout integrations you can run day to day.",
+          ),
+          stackItem(
+            "Headless CMS",
+            "Editable Content",
+            "Structured content models so your team can publish pages, blogs, and media without touching code.",
+          ),
+          stackItem(
+            "Clerk",
+            "User Auth & Roles",
+            "Production-ready sign-in, session security, and multi-user permissions for SaaS and member portals.",
+          ),
+          stackItem(
+            "MySQL",
+            "CMS Databases",
+            "Dependable relational storage powering custom business backends and traditional CMS setups.",
+          ),
+        ],
       },
       {
-        title: "Deployment & Tools",
-        items: pick(["Git", "GitHub", "Docker", "Vercel", "Nginx", "AWS"]),
+        id: "backend-data",
+        title: "Backend, Python & Databases",
+        shortTitle: "Backend & Python",
+        summary:
+          "High-efficiency Python and Node.js server logic paired with structured relational and document databases.",
+        items: [
+          stackItem(
+            "Python",
+            "Backend & Automation",
+            "Clean, efficient Python services for data-heavy web backends, background automation, and AI-ready APIs.",
+          ),
+          stackItem(
+            "FastAPI",
+            "High-Speed Python APIs",
+            "Async Python REST APIs with strict Pydantic validation and automatic OpenAPI docs for modern web apps.",
+          ),
+          stackItem(
+            "Node.js",
+            "Server Runtime",
+            "High-throughput backend services, webhooks, and scheduled jobs powering custom web applications.",
+          ),
+          stackItem(
+            "Express.js",
+            "REST Middleware",
+            "Clean, well-documented API endpoints connecting your frontend with internal tools and third-party services.",
+          ),
+          stackItem(
+            "PostgreSQL",
+            "Relational Data",
+            "ACID-compliant relational storage for SaaS accounts, transactions, reporting, and complex queries.",
+          ),
+          stackItem(
+            "MongoDB",
+            "Document Store",
+            "Flexible schema storage suited for evolving product catalogs, user activity, and content-heavy apps.",
+          ),
+        ],
+      },
+      {
+        id: "cloud-delivery",
+        title: "Cloud, Storage & Delivery",
+        shortTitle: "Cloud & Delivery",
+        summary:
+          "Edge caching, managed data storage, containers, and automated deployments with zero downtime.",
+        items: [
+          stackItem(
+            "Vercel",
+            "Edge Hosting",
+            "Global CDN edge caching, instant preview links, and zero-config Next.js deployments.",
+          ),
+          stackItem(
+            "Supabase",
+            "Postgres & Realtime",
+            "Managed PostgreSQL with row-level security, file storage, and real-time subscriptions out of the box.",
+          ),
+          stackItem(
+            "Docker",
+            "Containers",
+            "Consistent production environments so Python and Node.js backends run identically from local to cloud.",
+          ),
+          stackItem(
+            "Nginx",
+            "Reverse Proxy & SSL",
+            "Fast static caching, SSL termination, and clean traffic routing on self-managed Linux servers.",
+          ),
+          stackItem(
+            "AWS",
+            "Cloud Infrastructure",
+            "Scalable compute, S3 media storage, and managed databases for growing web platforms.",
+          ),
+          stackItem(
+            "GitHub Actions",
+            "CI/CD Pipelines",
+            "Automated type checks, tests, and safe deployments on every code update.",
+          ),
+        ],
       },
     ],
   },
@@ -316,35 +394,149 @@ const mobileAppDevelopment: ServiceDetailPage = {
     ],
   },
   stack: {
+    defaultSummary:
+      "Select any technology to see how React Native, Flutter, Python/FastAPI backends, and store pipelines power your mobile app.",
     intro: {
-      eyebrow: "My Tech Stack",
-      title: "Tools I Use to Build Mobile Apps",
-      lead: "I pick the framework that suits your app and team, then back it with a solid server and database.",
+      eyebrow: "Mobile Tech Stack",
+      title: "Cross-Platform Mobile Stack for iOS & Android",
+      lead: "Built around React Native, Expo, and Flutter backed by high-efficiency Python and Node.js APIs, real-time sync, and automated store releases.",
     },
     groups: [
       {
-        title: "Mobile Frameworks",
-        items: pick(["Flutter", "Dart", "React Native", "Expo", "Android"]),
+        id: "mobile-frameworks",
+        title: "Cross-Platform Frameworks",
+        shortTitle: "Frameworks",
+        summary:
+          "Shared codebases delivering native-feeling iOS and Android interfaces without double the build cost.",
+        items: [
+          stackItem(
+            "React Native",
+            "iOS & Android UI",
+            "Native mobile views and gestures from one TypeScript codebase, sharing logic cleanly with web apps.",
+          ),
+          stackItem(
+            "Expo",
+            "Native APIs & OTA",
+            "Camera, location, push notifications, and over-the-air updates without native build friction.",
+          ),
+          stackItem(
+            "Flutter",
+            "Multi-Platform UI",
+            "Pixel-consistent custom animations and 60fps rendering across both iOS and Android devices.",
+          ),
+          stackItem(
+            "Dart",
+            "Compiled App Logic",
+            "Ahead-of-time compiled mobile logic keeping Flutter screens fast and responsive on mid-range phones.",
+          ),
+          stackItem(
+            "TypeScript",
+            "Type-Safe State",
+            "Predictable navigation params, API responses, and offline state across your mobile codebase.",
+          ),
+          stackItem(
+            "iOS & Android",
+            "Native Platform Parity",
+            "Adaptive layouts, native gestures, and permissions tailored for both Apple and Google ecosystems.",
+          ),
+        ],
       },
       {
-        title: "Backend & Data",
-        items: pick([
-          "Node.js",
-          "Firebase",
-          "Supabase",
-          "PostgreSQL",
-          "MongoDB",
-        ]),
+        id: "mobile-backend",
+        title: "Python & Mobile Backends",
+        shortTitle: "Python & Backend",
+        summary:
+          "Efficient Python and Node.js APIs paired with real-time databases built for mobile connectivity.",
+        items: [
+          stackItem(
+            "Python",
+            "Backend & AI Logic",
+            "Clean Python services powering mobile recommendation engines, data workflows, and AI assistants.",
+          ),
+          stackItem(
+            "FastAPI",
+            "High-Speed APIs",
+            "Lightweight, validated Python endpoints delivering low-latency mobile feeds, auth, and AI responses.",
+          ),
+          stackItem(
+            "Node.js",
+            "Realtime Services",
+            "Scalable REST backends, webhook handlers, and background notifications for mobile apps.",
+          ),
+          stackItem(
+            "Firebase",
+            "Push & Realtime Sync",
+            "Cloud Messaging push alerts, real-time listeners, and analytics tailored for mobile engagement.",
+          ),
+          stackItem(
+            "Supabase",
+            "Postgres & Storage",
+            "Managed Postgres, media buckets, and row-level auth ready for mobile and web clients alike.",
+          ),
+          stackItem(
+            "MongoDB",
+            "Flexible App Data",
+            "Fast document queries and geospatial indexing for location-aware and content-driven apps.",
+          ),
+        ],
       },
       {
-        title: "Languages & Workflow",
-        items: pick([
-          "TypeScript",
-          "JavaScript",
-          "Git",
-          "GitHub",
-          "GitHub Actions",
-        ]),
+        id: "device-integrations",
+        title: "Auth, Maps & Integrations",
+        shortTitle: "Auth & Maps",
+        summary:
+          "Secure user sessions, live GPS tracking, and reliable third-party mobile integrations.",
+        items: [
+          stackItem(
+            "Clerk",
+            "Mobile Auth",
+            "Frictionless sign-in, token refresh, and account management built for React Native and Expo.",
+          ),
+          stackItem(
+            "Google Maps",
+            "Live GPS & Routes",
+            "Interactive map layers, route tracking, and location search for travel, delivery, and field apps.",
+          ),
+          stackItem(
+            "PostgreSQL",
+            "Geospatial & Sync",
+            "Reliable relational data and spatial queries backing user profiles, bookings, and activity logs.",
+          ),
+          stackItem(
+            "REST APIs",
+            "Payments & Media",
+            "Clean integration with your existing company backend, payment gateways, and external services.",
+          ),
+        ],
+      },
+      {
+        id: "release-delivery",
+        title: "Testing, CI/CD & Store Launch",
+        shortTitle: "Store Launch",
+        summary:
+          "Automated build pipelines taking your app and its backend cleanly through store approval and updates.",
+        items: [
+          stackItem(
+            "Android",
+            "Play Console Builds",
+            "Signed AAB bundles, background service tuning, and device compatibility across Android versions.",
+          ),
+          stackItem(
+            "App Store & Play",
+            "Store Deployment",
+            "End-to-end submission prep, store guidelines, versioning, and post-launch hotfix rollouts.",
+          ),
+          stackItem(
+            "GitHub Actions",
+            "Release Automation",
+            "Automated type checks, build previews, and repeatable release workflows after launch.",
+          ),
+          stackItem(
+            "Docker",
+            "Backend Containers",
+            "Reliable containerized Python and Node.js APIs keeping your live app backend stable under load.",
+          ),
+        ],
       },
     ],
   },
@@ -475,43 +667,149 @@ const aiLlmSolutions: ServiceDetailPage = {
     ],
   },
   stack: {
+    defaultSummary:
+      "Select any technology to see how Python engineering, LLM orchestration, ML models, and private hosting come together.",
     intro: {
-      eyebrow: "My Tech Stack",
-      title: "Tools I Use to Build AI Solutions",
-      lead: "I match the model and tooling to your goals, data, and budget instead of defaulting to one vendor.",
+      eyebrow: "AI & LLM Tech Stack",
+      title: "Production AI Stack Powered by Python, LLMs & FastAPI",
+      lead: "I combine efficient Python engineering with the right language models, agent workflows, and vector backends to deliver grounded, private, and cost-effective AI systems.",
     },
     groups: [
       {
-        title: "LLM & AI Tooling",
-        items: pick([
-          "OpenAI",
-          "LangChain",
-          "LangGraph",
-          "Ollama",
-          "Hugging Face",
-        ]),
+        id: "llm-agents",
+        title: "LLMs, Agents & Private Models",
+        shortTitle: "LLMs & Agents",
+        summary:
+          "Production chat assistants, RAG search, stateful agents, and self-hosted private models.",
+        items: [
+          stackItem(
+            "OpenAI",
+            "GPT & Embeddings",
+            "Frontier reasoning, tool calling, and vector embeddings tuned for accuracy and predictable cost.",
+          ),
+          stackItem(
+            "LangChain",
+            "RAG & LCEL Chains",
+            "Composable retrieval and prompt pipelines grounding LLM answers in your own documents and data.",
+          ),
+          stackItem(
+            "LangGraph",
+            "Stateful Agents",
+            "Multi-step agent workflows with branching, retries, memory, and human-in-the-loop checkpoints.",
+          ),
+          stackItem(
+            "Groq",
+            "Ultra-Fast Inference",
+            "Sub-second LLaMA and Mixtral inference for real-time assistants and responsive document analysis.",
+          ),
+          stackItem(
+            "Hugging Face",
+            "Open Models",
+            "Open-weights transformers, embedding models, and domain-specific checkpoints without vendor lock-in.",
+          ),
+          stackItem(
+            "Ollama",
+            "Private Local LLMs",
+            "Self-hosted open models running on your own servers so sensitive business data never leaves your network.",
+          ),
+        ],
       },
       {
-        title: "Machine Learning",
-        items: pick([
-          "Python",
-          "NumPy",
-          "Pandas",
-          "Scikit-learn",
-          "TensorFlow",
-          "PyTorch",
-        ]),
+        id: "python-apis",
+        title: "Python AI & API Engineering",
+        shortTitle: "Python & APIs",
+        summary:
+          "High-efficiency Python pipelines, strict schema validation, and streaming AI endpoints.",
+        items: [
+          stackItem(
+            "Python",
+            "Core AI Engineering",
+            "My primary language for production AI pipelines, data workflows, model serving, and backend automation.",
+          ),
+          stackItem(
+            "FastAPI",
+            "Streaming AI APIs",
+            "Async Python endpoints with token streaming and clean OpenAPI docs for web and mobile clients.",
+          ),
+          stackItem(
+            "Pydantic",
+            "Structured Outputs",
+            "Strict JSON schema validation ensuring LLM extractions and API payloads never break downstream tools.",
+          ),
+          stackItem(
+            "Pandas",
+            "Data Processing",
+            "Dataset cleaning, feature engineering, and automated reporting before data hits your models.",
+          ),
+          stackItem(
+            "NumPy",
+            "Vector Math",
+            "High-speed numerical arrays powering similarity scoring, embeddings math, and ML preprocessing.",
+          ),
+          stackItem(
+            "Streamlit",
+            "Rapid AI Apps",
+            "Interactive internal AI tools, data explorers, and model demos shipped quickly for team testing.",
+          ),
+        ],
       },
       {
-        title: "Backend & Deployment",
-        items: pick([
-          "FastAPI",
-          "Node.js",
-          "PostgreSQL",
-          "Redis",
-          "Docker",
-          "AWS",
-        ]),
+        id: "machine-learning",
+        title: "Machine Learning & Modeling",
+        shortTitle: "Machine Learning",
+        summary:
+          "Custom predictive models trained, balanced, and evaluated with measurable accuracy.",
+        items: [
+          stackItem(
+            "PyTorch",
+            "Deep Learning",
+            "Custom model training, fine-tuning, and evaluation when off-the-shelf APIs aren’t enough.",
+          ),
+          stackItem(
+            "TensorFlow",
+            "Neural Pipelines",
+            "Production machine learning models for classification, forecasting, and computer vision tasks.",
+          ),
+          stackItem(
+            "Scikit-learn",
+            "Classical ML",
+            "Fast, interpretable classification, clustering, and preprocessing pipelines with measurable metrics.",
+          ),
+          stackItem(
+            "XGBoost",
+            "Tabular Prediction",
+            "High-accuracy gradient-boosted models with class probability scores for structured business data.",
+          ),
+        ],
+      },
+      {
+        id: "memory-deployment",
+        title: "Memory, Caching & Deployment",
+        shortTitle: "Memory & Infra",
+        summary:
+          "Vector-ready storage, fast response caching, and isolated containers built for production uptime.",
+        items: [
+          stackItem(
+            "PostgreSQL",
+            "Data & pgvector",
+            "Unified storage for conversation history, user permissions, and semantic vector embeddings.",
+          ),
+          stackItem(
+            "Redis",
+            "Cache & Queues",
+            "Semantic response caching, rate limiting, and background queues for heavy AI jobs.",
+          ),
+          stackItem(
+            "Docker",
+            "Isolated Containers",
+            "Reproducible Python, model, and API containers that deploy cleanly across cloud or on-prem servers.",
+          ),
+          stackItem(
+            "Linux",
+            "Self-Hosted & Cloud",
+            "Hardened Ubuntu/Linux server administration for private AI workloads and predictable hosting costs.",
+          ),
+        ],
       },
     ],
   },

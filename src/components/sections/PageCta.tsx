@@ -4,6 +4,7 @@ import type { NavLink } from "@/data/content";
 
 export interface PageCtaContent {
   variant?: "faq" | "contact" | "about";
+  background?: "hero" | "closing";
   label: string;
   eyebrow?: string;
   title: string;
@@ -14,6 +15,7 @@ export interface PageCtaContent {
 }
 
 export function PageCta({
+  background = "hero",
   label,
   eyebrow,
   title,
@@ -22,10 +24,12 @@ export function PageCta({
   secondaryCta,
   note,
 }: PageCtaContent) {
+  const bgClass = background === "closing" ? "closing-cta" : "hero";
+
   return (
     <section
       aria-label={label}
-      className="hero px-5 py-12 md:px-8 md:py-16 lg:px-10 lg:py-20"
+      className={`${bgClass} px-5 py-12 md:px-8 md:py-16 lg:px-10 lg:py-20`}
     >
       <div className="mx-auto max-w-300">
         <div className="mx-auto flex w-full flex-col items-start gap-4 rounded-card border border-glass-cta-border bg-linear-110 from-glass-cta-from to-glass-cta-to px-4.5 py-5 md:px-6.5 md:py-7 lg:px-8 lg:py-9">

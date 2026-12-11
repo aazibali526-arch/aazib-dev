@@ -1,6 +1,7 @@
 import { Coffee, Mail, MapPin, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { SocialLinkIcon } from "@/components/ui/SocialLinkIcon";
 import { footerLinks, privacyLink, site, type NavLink } from "@/data/content";
 import { cn } from "@/lib/utils";
 
@@ -56,6 +57,20 @@ export function Footer() {
               <p className="max-w-md font-body text-sm font-normal leading-normal text-code-text">
                 {site.positioning}
               </p>
+              {site.socials.length > 0 ? (
+                <ul aria-label="Social links" className="flex flex-wrap items-center gap-3">
+                  {site.socials.map((social) => (
+                    <li key={social.network}>
+                      <SocialLinkIcon
+                        tone="dark"
+                        network={social.network}
+                        label={social.label}
+                        href={social.href}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
             </div>
 
             <div className="grid gap-8 md:grid-cols-3 lg:col-span-7">

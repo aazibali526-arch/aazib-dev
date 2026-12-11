@@ -7,10 +7,13 @@ import { techSection, type TechItem } from "@/data/content";
 const REPEATS = 3;
 
 const slot =
-  "flex h-7.5 w-26 shrink-0 items-center justify-center sm:max-lg:h-9.5 sm:max-lg:w-32.5 lg:h-11 lg:w-40";
+  "tech-slot flex h-8.5 w-28 shrink-0 items-center justify-center px-2 sm:max-lg:h-10.5 sm:max-lg:w-34 lg:h-12 lg:w-42";
+
+const pill =
+  "tech-pill flex h-full w-full items-center justify-center px-3";
 
 const logoSize =
-  "h-7.5 w-16.5 object-contain sm:max-lg:h-9.5 sm:max-lg:w-21 lg:h-11 lg:w-25";
+  "h-6.5 w-16.5 object-contain sm:max-lg:h-8 sm:max-lg:w-21 lg:h-9.5 lg:w-25";
 
 function getLogoSource(item: Exclude<TechItem, { type: "wordmark" }>) {
   return item.hoverMode === "white" ? item.whiteLogo : item.logo;
@@ -39,6 +42,7 @@ function TechMark({ item, copy }: { item: TechItem; copy: number }) {
 }
 
 export function TechCarousel() {
+  const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const groupRef = useRef<HTMLUListElement>(null);
   const { label: sectionLabel, categories } = techSection;
@@ -46,6 +50,18 @@ export function TechCarousel() {
   const repeated = Array.from({ length: REPEATS }, (_, copy) =>
     items.map((item) => ({ ...item, copy })),
   ).flat();
+
+  const handleMouseMove = (event: React.MouseEvent<HTMLElement>) => {
+    const section = sectionRef.current;
+
+    if (!section) {
+      return;
+    }
+
+    const rect = section.getBoundingClientRect();
+    section.style.setProperty("--spotlight-x", `${event.clientX - rect.left}px`);
+    section.style.setProperty("--spotlight-y", `${event.clientY - rect.top}px`);
+  };
 
   useEffect(() => {
     const track = trackRef.current;
@@ -88,17 +104,29 @@ export function TechCarousel() {
   }, []);
 
   return (
-    <section aria-label={sectionLabel} className="bg-ink-950">
-      <div className="marquee-viewport overflow-hidden py-2 sm:py-3">
+    <section
+      ref={sectionRef}
+      aria-label={sectionLabel}
+      onMouseMove={handleMouseMove}
+      className="tech-bar relative overflow-hidden bg-ink-950"
+    >
+      <div
+        aria-hidden="true"
+        className="tech-bar-spotlight pointer-events-none absolute inset-0"
+      />
+      <div className="marquee-viewport relative z-1 overflow-hidden py-2.5 sm:py-3.5">
         <div ref={trackRef} className="marquee-track">
           <ul ref={groupRef} className="flex shrink-0" aria-label={sectionLabel}>
             {repeated.map((item, index) => (
               <li
                 key={`${item.name}-${item.copy}-${index}`}
                 aria-hidden={item.copy > 0 ? true : undefined}
+                title={item.name}
                 className={`${slot} ${item.copy > 0 ? "motion-reduce:hidden" : ""}`}
               >
-                <TechMark item={item} copy={item.copy} />
+                <div className={pill}>
+                  <TechMark item={item} copy={item.copy} />
+                </div>
               </li>
             ))}
           </ul>
@@ -107,8 +135,14 @@ export function TechCarousel() {
             className="marquee-copy flex shrink-0 motion-reduce:hidden"
           >
             {repeated.map((item, index) => (
-              <li key={`${item.name}-${item.copy}-${index}`} className={slot}>
-                <TechMark item={item} copy={item.copy} />
+              <li
+                key={`${item.name}-${item.copy}-${index}`}
+                title={item.name}
+                className={slot}
+              >
+                <div className={pill}>
+                  <TechMark item={item} copy={item.copy} />
+                </div>
               </li>
             ))}
           </ul>

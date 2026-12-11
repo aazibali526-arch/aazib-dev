@@ -8,15 +8,13 @@ import { contactPage, servicesPage } from "@/data/content";
 
 export const metadata: Metadata = servicesPage.metadata;
 
-const marqueeItems = servicesPage.details.flatMap((detail) => detail.points);
-
 export default function ServicesPage() {
   return (
     <main>
       <PageHero {...servicesPage.hero} />
       <ServicesOverview intro={servicesPage.intro} />
       <Process {...servicesPage.process} background="alt" />
-      <ServicesMarquee items={marqueeItems} />
+      <ServicesMarquee details={servicesPage.details} />
       <ContactFormSection {...contactPage.formSection} />
     </main>
   );

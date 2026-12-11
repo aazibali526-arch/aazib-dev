@@ -1,5 +1,6 @@
 import type { PageCtaContent } from "@/components/sections/PageCta";
 import type { CardImage } from "@/components/ui/Card";
+import { stackItem, type StackGroup } from "@/data/techStack";
 import type { ServiceId } from "@/lib/contactSchema";
 import {
   Activity,
@@ -43,7 +44,9 @@ export interface IntroContent {
 
 // ---------- site ----------
 
-export interface SocialLink {
+export type SocialNetwork = "instagram" | "facebook" | "github" | "linkedin";
+export interface SocialProfile {
+  network: SocialNetwork;
   label: string;
   href: string;
 }
@@ -56,7 +59,7 @@ export interface Site {
   copyrightYear: number;
   email: string;
   phone: string;
-  socials: SocialLink[];
+  socials: SocialProfile[];
 }
 export const site: Site = {
   name: "Aazib Ali",
@@ -68,7 +71,28 @@ export const site: Site = {
   copyrightYear: 2026,
   email: "aazibali.dev@gmail.com",
   phone: "+92 371 2426373",
-  socials: [],
+  socials: [
+    {
+      network: "instagram",
+      label: "Instagram",
+      href: "https://www.instagram.com/aazib.dev/",
+    },
+    {
+      network: "facebook",
+      label: "Facebook",
+      href: "https://www.facebook.com/", // OWNER: add Facebook profile URL
+    },
+    {
+      network: "github",
+      label: "GitHub",
+      href: "https://github.com/aazibali526-arch",
+    },
+    {
+      network: "linkedin",
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/aazib-ali-3a2646377",
+    },
+  ],
 };
 
 // ---------- nav ----------
@@ -184,12 +208,6 @@ export const processSteps: ProcessStep[] = [
 // ---------- about ----------
 
 
-export type SocialNetwork = "instagram" | "linkedin";
-export interface SocialProfile {
-  network: SocialNetwork;
-  label: string;
-  href: string;
-}
 export interface AboutFact {
   label: string;
   value: string;
@@ -212,7 +230,10 @@ export interface AboutPage {
   metadata: Metadata;
   hero: HeroContent;
   intro: AboutIntroContent;
-  skills: { intro: IntroContent };
+  skills: {
+    intro: IntroContent;
+    groups: StackGroup[];
+  };
   journey: {
     label: string;
     intro: IntroContent;
@@ -262,9 +283,9 @@ export const aboutPage: AboutPage = {
     resumeCta: { label: "Download Resume", href: "/resume.pdf" },
     socials: [
       {
-        network: "instagram",
-        label: "Instagram",
-        href: "https://www.instagram.com/aazib.dev/",
+        network: "github",
+        label: "GitHub",
+        href: "https://github.com/aazibali526-arch",
       },
       {
         network: "linkedin",
@@ -276,9 +297,225 @@ export const aboutPage: AboutPage = {
   skills: {
     intro: {
       eyebrow: "What I Work With",
-      title: "The Tools Behind My Work",
-      lead: "I work with modern technologies and development tools to build responsive interfaces, powerful web applications, and reliable digital solutions.",
+      title: "Full-Stack, Mobile, AI & Systems Engineering Toolkit",
+      lead: "From Next.js interfaces and cross-platform mobile apps to efficient Python backends, LLM workflows, and Linux servers, these are the core tools behind my work.",
     },
+    groups: [
+      {
+        id: "about-frontend",
+        title: "Frontend & Web UI",
+        shortTitle: "Frontend",
+        summary:
+          "Fast, search-friendly web interfaces built for responsiveness, accessibility, and clean design systems.",
+        items: [
+          stackItem(
+            "Next.js",
+            "SSR & App Router",
+            "Server-rendered React applications engineered for fast load times, clean routing, and strong technical SEO.",
+          ),
+          stackItem(
+            "React",
+            "Component UI",
+            "Interactive web interfaces and reusable component architecture for dashboards and product frontends.",
+          ),
+          stackItem(
+            "TypeScript",
+            "Type-Safe Logic",
+            "End-to-end static typing across UI, API schemas, and mobile codebases for reliable maintenance.",
+          ),
+          stackItem(
+            "Tailwind CSS",
+            "Design Systems",
+            "Consistent, utility-first responsive styling with minimal CSS footprint across every breakpoint.",
+          ),
+        ],
+      },
+      {
+        id: "about-mobile",
+        title: "Mobile Applications",
+        shortTitle: "Mobile",
+        summary:
+          "Cross-platform iOS and Android apps built from shared codebases with smooth native performance.",
+        items: [
+          stackItem(
+            "React Native",
+            "iOS & Android UI",
+            "Native mobile screens and gestures built in TypeScript with shared web-to-mobile engineering patterns.",
+          ),
+          stackItem(
+            "Expo",
+            "Native APIs & OTA",
+            "Rapid device integration for GPS, camera, notifications, and over-the-air updates.",
+          ),
+          stackItem(
+            "Flutter",
+            "Multi-Platform UI",
+            "High-frame-rate cross-platform interfaces and custom widget systems for iOS and Android.",
+          ),
+          stackItem(
+            "Dart",
+            "Compiled App Logic",
+            "Ahead-of-time compiled client logic keeping Flutter apps smooth across Android and iOS devices.",
+          ),
+        ],
+      },
+      {
+        id: "about-backend-python",
+        title: "Backend & Python APIs",
+        shortTitle: "Backend & Python",
+        summary:
+          "Efficient Python and Node.js server logic paired with structured relational and document databases.",
+        items: [
+          stackItem(
+            "Python",
+            "Core Engineering",
+            "My primary language for high-efficiency APIs, AI/ML pipelines, data workflows, and automation tooling.",
+          ),
+          stackItem(
+            "FastAPI",
+            "High-Speed APIs",
+            "Async Python REST APIs with strict Pydantic validation and clean documentation for web, mobile, and AI.",
+          ),
+          stackItem(
+            "Node.js",
+            "Server Runtime",
+            "Scalable JavaScript/TypeScript backend services, webhooks, and API integrations.",
+          ),
+          stackItem(
+            "Express.js",
+            "REST Middleware",
+            "Lightweight API routing and middleware layers connecting client applications with data stores.",
+          ),
+          stackItem(
+            "PostgreSQL",
+            "Relational Data",
+            "ACID-compliant relational databases for user accounts, SaaS workflows, and vector storage.",
+          ),
+          stackItem(
+            "MongoDB",
+            "Document Store",
+            "Flexible document and geospatial storage powering mobile apps and dynamic product catalogs.",
+          ),
+        ],
+      },
+      {
+        id: "about-ai-llms",
+        title: "AI, Agents & LLMs",
+        shortTitle: "AI & LLMs",
+        summary:
+          "Practical LLM assistants, RAG search, stateful workflows, and private on-premise model hosting.",
+        items: [
+          stackItem(
+            "OpenAI",
+            "GPT & Embeddings",
+            "Reasoning models, structured tool calling, and embeddings integrated into real business workflows.",
+          ),
+          stackItem(
+            "LangChain",
+            "RAG & LCEL Chains",
+            "Composable retrieval and prompt chains grounding assistant responses in your own documents.",
+          ),
+          stackItem(
+            "LangGraph",
+            "Stateful Agents",
+            "Multi-step agent workflows with branching, memory, and reliable human-in-the-loop controls.",
+          ),
+          stackItem(
+            "Groq",
+            "Ultra-Fast Inference",
+            "Low-latency LPU inference powering responsive conversational assistants and paper summarization.",
+          ),
+          stackItem(
+            "Ollama",
+            "Private Local LLMs",
+            "Self-hosted open models running on private infrastructure so sensitive data stays in-house.",
+          ),
+          stackItem(
+            "Hugging Face",
+            "Open Models",
+            "Open-weights transformers and specialized embeddings tailored for custom AI tasks.",
+          ),
+        ],
+      },
+      {
+        id: "about-ml-data",
+        title: "Data Science & ML",
+        shortTitle: "Data & ML",
+        summary:
+          "Exploratory analysis, feature engineering, and predictive models trained and evaluated on real data.",
+        items: [
+          stackItem(
+            "PyTorch",
+            "Deep Learning",
+            "Custom neural architectures, training loops, and fine-tuning for specialized ML tasks.",
+          ),
+          stackItem(
+            "TensorFlow",
+            "Neural Pipelines",
+            "Production machine learning workflows for classification, forecasting, and vision applications.",
+          ),
+          stackItem(
+            "Scikit-learn",
+            "Classical ML",
+            "Feature preprocessing, cross-validation, and interpretable classification and regression models.",
+          ),
+          stackItem(
+            "XGBoost",
+            "Tabular Prediction",
+            "Gradient-boosted decision trees delivering calibrated probability scores on structured datasets.",
+          ),
+          stackItem(
+            "Pandas",
+            "Data Processing",
+            "Exploratory data analysis, dataset cleaning, and automated transformation pipelines.",
+          ),
+          stackItem(
+            "NumPy",
+            "Vector Math",
+            "Fast numerical array computation supporting ML preprocessing and similarity scoring.",
+          ),
+        ],
+      },
+      {
+        id: "about-systems-devops",
+        title: "Systems & Cloud",
+        shortTitle: "Systems & Cloud",
+        summary:
+          "Linux administration, containerized deployments, reverse proxying, and automated CI/CD.",
+        items: [
+          stackItem(
+            "Linux",
+            "Systems Engineering",
+            "Server administration, process hardening, and infrastructure reliability from my Systems Engineer work.",
+          ),
+          stackItem(
+            "Docker",
+            "Containers",
+            "Reproducible service containers keeping web, Python, and AI workloads consistent in production.",
+          ),
+          stackItem(
+            "Nginx",
+            "Reverse Proxy & SSL",
+            "Secure TLS termination, caching, and traffic routing across self-managed Linux servers.",
+          ),
+          stackItem(
+            "Supabase",
+            "Managed Postgres",
+            "Hosted PostgreSQL, auth, and media storage accelerating full-stack web and mobile launches.",
+          ),
+          stackItem(
+            "Vercel",
+            "Edge Hosting",
+            "Global CDN edge delivery and instant preview deployments for Next.js applications.",
+          ),
+          stackItem(
+            "GitHub Actions",
+            "CI/CD Pipelines",
+            "Automated type checks, linting, and repeatable build workflows on every release.",
+          ),
+        ],
+      },
+    ],
   },
   journey: {
     label: "Professional Journey",
@@ -344,6 +581,7 @@ export const aboutPage: AboutPage = {
   },
   cta: {
     variant: "about",
+    background: "closing",
     label: "What Drives Me",
     eyebrow: "My Perspective",
     title: "Always Curious, Always Building",
@@ -592,6 +830,7 @@ export const contactPage: ContactPage = {
   },
   cta: {
     variant: "contact",
+    background: "closing",
     label: "Start a conversation",
     eyebrow: "Let’s Build Something",
     title: "Your Next Big Idea Deserves a Great Start.",
@@ -825,7 +1064,7 @@ export interface Industry {
 }
 export const industriesSection: { intro: IntroContent } = {
   intro: {
-    eyebrow: "INDUSTRIES I SERVE",
+    eyebrow: "Industries I Serve",
     title: "Shaping Digital Solutions for Every Industry",
     lead: "Every industry has unique challenges. I build tailored web, mobile, and AI-powered solutions that help businesses streamline operations, improve customer experiences, and grow with technology.",
   },
@@ -1099,6 +1338,7 @@ export const schedulePage: SchedulePage = {
     title: "Let’s Discuss Your Project",
     lead: "Tell me about your project in the form below. I will review your details and reply by email to arrange a time to talk.",
     primaryCta: { label: "Email Me", href: `mailto:${site.email}` },
+    secondaryCta: { label: "Explore My Work", href: "/portfolio" },
   },
   formSection: {
     intro: {
@@ -1395,7 +1635,7 @@ export interface TestimonialsSection {
 }
 export const testimonialsSection: TestimonialsSection = {
   intro: {
-    eyebrow: "CLIENT FEEDBACK",
+    eyebrow: "Client Feedback",
     title: "What Clients Say About My Work",
     lead: "Feedback on my approach to web, mobile, and AI solutions.",
   },
