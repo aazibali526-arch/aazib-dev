@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  ArrowUpRight,
   RotateCcw,
   SendHorizontal,
   Sparkles,
@@ -357,7 +356,7 @@ export function ChatWidget({ isOpen, onOpenChange }: ChatWidgetProps) {
           aria-label={chatbot.panel.dialogLabel}
           aria-modal="false"
           className={cn(
-            "flex max-h-120 w-full flex-col overflow-hidden rounded-card border border-border bg-white shadow-card-hover md:max-h-128 md:w-96",
+            "flex max-h-[calc(100dvh-7rem)] w-full flex-col overflow-hidden rounded-card border border-border bg-white shadow-card-hover md:max-h-[min(32rem,calc(100dvh-11rem))] md:w-96",
             "transition-[opacity,transform] duration-300 ease-smooth motion-reduce:transition-none",
           )}
         >
@@ -559,8 +558,8 @@ export function ChatWidget({ isOpen, onOpenChange }: ChatWidgetProps) {
           aria-label={chatbot.launcher.ariaLabel}
           onClick={() => onOpenChange(true)}
           className={cn(
-            "group inline-flex min-h-12 w-72 items-center justify-between gap-3 rounded-card border border-glass-eyebrow-border bg-blue-900 px-4 py-2.5 text-white shadow-card-hover md:w-96",
-            "transition-[background-color,border-color,transform] duration-300 ease-smooth hover:border-code-accent hover:bg-blue-700 focus-visible:outline-white motion-reduce:transition-none",
+            "group inline-flex min-h-11 items-center gap-2.5 rounded-card border border-glass-eyebrow-border bg-blue-900 px-4 py-2.5 text-white shadow-card-hover",
+            "transition-[background-color,border-color,transform] duration-300 ease-smooth hover:border-code-accent hover:bg-blue-700 motion-safe:hover:-translate-y-0.5 focus-visible:outline-white motion-reduce:transition-none",
           )}
         >
           <span className="flex items-center gap-2.5">
@@ -573,11 +572,6 @@ export function ChatWidget({ isOpen, onOpenChange }: ChatWidgetProps) {
               {chatbot.launcher.label}
             </span>
           </span>
-          <ArrowUpRight
-            aria-hidden="true"
-            strokeWidth={2}
-            className="size-4 shrink-0 text-on-glass transition-transform duration-300 ease-smooth group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
-          />
         </button>
       )}
     </div>

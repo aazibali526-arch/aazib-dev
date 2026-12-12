@@ -10,9 +10,9 @@ import { SYSTEM_PROMPT } from "@/lib/chat/systemPrompt";
 
 const GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions";
 // Re-check Groq's deprecation page (https://console.groq.com/docs/deprecations) before changing or deploying.
-const GROQ_MODEL = "llama-3.1-8b-instant";
+const GROQ_MODEL = "openai/gpt-oss-20b";
 const UPSTREAM_TIMEOUT_MS = 20_000;
-const MAX_COMPLETION_TOKENS = 300;
+const MAX_COMPLETION_TOKENS = 500;
 const TEMPERATURE = 0.3;
 
 function isSameOrigin(request: NextRequest): boolean {
@@ -153,6 +153,7 @@ export async function POST(request: NextRequest) {
         stream: true,
         temperature: TEMPERATURE,
         max_tokens: MAX_COMPLETION_TOKENS,
+        reasoning_effort: "low",
       }),
       signal: upstreamController.signal,
     });
