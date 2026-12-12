@@ -255,33 +255,6 @@
     transition: opacity 350ms var(--ease-smooth);
   }
 
-  .tech-slot {
-    position: relative;
-  }
-
-  .tech-slot::after {
-    content: "";
-    position: absolute;
-    inset-inline-end: -1.5px;
-    top: 50%;
-    width: 3px;
-    height: 3px;
-    border-radius: var(--r-circle);
-    background-color: rgba(255, 255, 255, 0.14);
-    transform: translateY(-50%);
-    pointer-events: none;
-  }
-
-  .tech-pill {
-    border-radius: var(--r-pill);
-    border: 1px solid transparent;
-    transition:
-      background-color 280ms var(--ease-smooth),
-      border-color 280ms var(--ease-smooth),
-      box-shadow 280ms var(--ease-smooth),
-      transform 280ms var(--ease-smooth);
-  }
-
   .marquee-viewport {
     -webkit-mask-image: linear-gradient(
       90deg,
@@ -355,33 +328,20 @@
       animation-play-state: paused;
     }
 
-    .tech-slot:hover .tech-pill {
-      background-color: rgba(255, 255, 255, 0.045);
-      border-color: rgba(97, 175, 239, 0.24);
-      box-shadow:
-        0 0 22px rgba(42, 91, 176, 0.22),
-        inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      transform: translateY(-1px);
-    }
-
-    .tech-slot:hover .tech-logo,
     .tech-logo:hover {
       opacity: 1;
-      transform: scale(1.07);
+      transform: scale(1.08);
     }
 
-    .tech-slot:hover .tech-wordmark,
     .tech-wordmark:hover {
       opacity: 1;
-      transform: scale(1.07);
+      transform: scale(1.08);
     }
 
-    .tech-slot:hover .tech-logo[data-hover-mode="brand"],
     .tech-logo[data-hover-mode="brand"]:hover {
       filter: none;
     }
 
-    .tech-slot:hover .tech-logo[data-hover-mode="white"],
     .tech-logo[data-hover-mode="white"]:hover {
       filter: none;
     }
@@ -403,16 +363,19 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .marquee-track {
-      width: auto;
-      flex-wrap: wrap;
-      justify-content: center;
+    .tech-bar .marquee-viewport {
+      overflow-x: auto;
     }
 
-    .marquee-track > ul:not(.marquee-copy) {
-      width: 100%;
-      flex-wrap: wrap;
-      justify-content: center;
+    .tech-bar .marquee-track {
+      width: max-content;
+      flex-wrap: nowrap;
+      row-gap: 0;
+    }
+
+    .tech-bar .marquee-track > ul:not(.marquee-copy) {
+      width: max-content;
+      flex-wrap: nowrap;
     }
   }
 
@@ -483,35 +446,6 @@
   color: var(--white);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .tech-logo:hover {
-    transform: none;
-  }
-
-  .tech-wordmark:hover {
-    transform: none;
-  }
-
-  .process-step[data-state] .process-icon {
-    background-color: var(--surface-100);
-    border-color: var(--border-strong);
-    box-shadow: none;
-    color: var(--blue-600);
-    opacity: 1;
-  }
-
-  .process-step:not(:last-child)::after {
-    display: none;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation: none;
-    transition: none;
-    scroll-behavior: auto;
-  }
-}
 
 
 
@@ -554,7 +488,36 @@
     row-gap: 1rem;
   }
 
+  .tech-bar .marquee-viewport {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--white) 8%,
+      var(--white) 92%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--white) 8%,
+      var(--white) 92%,
+      transparent 100%
+    );
+  }
+
+  .tech-bar .marquee-track {
+    width: max-content;
+    flex-wrap: nowrap;
+    row-gap: 0;
+    animation: marquee var(--marquee-duration, 60s) linear infinite;
+  }
+
   .marquee-track > [aria-hidden="true"] {
     display: none;
+  }
+
+  .tech-bar .marquee-track > [aria-hidden="true"] {
+    display: flex;
   }
 }

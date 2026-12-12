@@ -36,7 +36,7 @@ export function useCodeWindowAnimation() {
   const [cursor, setCursor] = useState(codeWindow.initialCode.length);
   const [selection, setSelection] = useState<SelectionRange | null>(null);
   const [isInView, setIsInView] = useState(false);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const prefersReducedMotion = false;
 
   const codeRef = useRef(codeWindow.initialCode);
   const selectionRef = useRef<SelectionRange | null>(null);
@@ -46,15 +46,6 @@ export function useCodeWindowAnimation() {
   const serviceIndexRef = useRef(0);
   const serviceStartRef = useRef(0);
   const serviceTypedIndexRef = useRef(0);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updatePreference = () => setPrefersReducedMotion(mediaQuery.matches);
-
-    updatePreference();
-    mediaQuery.addEventListener("change", updatePreference);
-    return () => mediaQuery.removeEventListener("change", updatePreference);
-  }, []);
 
   useEffect(() => {
     const element = containerRef.current;
@@ -80,16 +71,6 @@ export function useCodeWindowAnimation() {
       selectionRef.current = nextSelection;
       setSelection(nextSelection);
     };
-
-    if (prefersReducedMotion) {
-      applyCode(codeWindow.initialCode);
-      applySelection(null);
-      animationStartedRef.current = false;
-      phaseRef.current = "typing";
-      typedIndexRef.current = 0;
-      serviceIndexRef.current = 0;
-      return;
-    }
 
     if (!isInView) return;
 
@@ -195,7 +176,7 @@ export function useCodeWindowAnimation() {
       active = false;
       if (timer !== undefined) window.clearTimeout(timer);
     };
-  }, [isInView, prefersReducedMotion]);
+  }, [isInView]);
 
   return {
     code,

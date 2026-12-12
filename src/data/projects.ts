@@ -15,7 +15,9 @@ export type ProjectSpan = 4 | 6 | 8 | 12;
 export type ProjectGroupId = "web-mobile" | "ai-llm" | "data-ml";
 
 export interface ProjectImage {
-  src: string;
+  desktop: { src: string };
+  tablet: { src: string };
+  mobile: { src: string };
   alt: string;
 }
 
@@ -137,7 +139,9 @@ export const projects: Project[] = [
     link: "/portfolio/paktrails",
     repo: "https://github.com/aazibali526-arch/Paktrails",
     image: {
-      src: "/images/projects/paktrails.png",
+      desktop: { src: "/images/projects/paktrails.jpeg" },
+      tablet: { src: "/images/projects/paktrails-tab.jpeg" },
+      mobile: { src: "/images/projects/paktrails-mob.jpeg" },
       alt: "PakTrails app screens showing the trail map and live hike tracking",
     },
     icon: Mountain,
@@ -194,7 +198,9 @@ export const projects: Project[] = [
     link: "/portfolio/crashsense",
     repo: "https://github.com/aazibali526-arch/CrashSense",
     image: {
-      src: "/images/projects/crashsense.png",
+      desktop: { src: "/images/projects/crashsense.jpeg" },
+      tablet: { src: "/images/projects/crashsense-tab.jpeg" },
+      mobile: { src: "/images/projects/crashsense-mob.jpeg" },
       alt: "CrashSense app showing predicted accident severity with class probabilities",
     },
     icon: Activity,
@@ -242,7 +248,9 @@ export const projects: Project[] = [
     link: "/portfolio/synthesia",
     repo: "https://github.com/aazibali526-arch/Synthesia",
     image: {
-      src: "/images/projects/synthesia.png",
+      desktop: { src: "/images/projects/synthesia.jpeg" },
+      tablet: { src: "/images/projects/synthesia-tab.jpeg" },
+      mobile: { src: "/images/projects/synthesia-mob.jpeg" },
       alt: "Synthesia app showing a structured summary of an AI research paper",
     },
     icon: BookOpen,
@@ -288,7 +296,9 @@ export const projects: Project[] = [
     link: "https://suraket.com/",
     live: "https://suraket.com/",
     image: {
-      src: "/images/projects/suraket.png",
+      desktop: { src: "/images/projects/suraket.jpeg" },
+      tablet: { src: "/images/projects/suraket-tab.jpeg" },
+      mobile: { src: "/images/projects/suraket-mob.jpeg" },
       alt: "Suraket website homepage for an AI development studio",
     },
     icon: Cpu,
@@ -313,7 +323,9 @@ export const projects: Project[] = [
     tech: [], // OWNER: confirm tech stack
     link: undefined, // OWNER: add link
     image: {
-      src: "/images/projects/mayfair-living.png",
+      desktop: { src: "/images/projects/mayfair-living.jpeg" },
+      tablet: { src: "/images/projects/mayfair-living-tab.png" },
+      mobile: { src: "/images/projects/mayfair-living-mob.jpeg" },
       alt: "Mayfair Living website showing retirement community options",
     },
     icon: Heart,
@@ -336,6 +348,12 @@ export const projects: Project[] = [
     tech: ["Python"], // OWNER: add algorithms, dataset and libraries used
     link: "https://github.com/aazibali526-arch/SMARTREC",
     repo: "https://github.com/aazibali526-arch/SMARTREC",
+    image: {
+      desktop: { src: "/images/projects/smartrec.jpeg" },
+      tablet: { src: "/images/projects/smartrec-tab.jpeg" },
+      mobile: { src: "/images/projects/smartrec-mob.jpeg" },
+      alt: "Dark teal shelves of glass product cubes, with a glowing user-profile orb lighting up three matching products",
+    },
     icon: Sparkles,
   },
   {
@@ -357,6 +375,14 @@ export const projects: Project[] = [
     tech: ["Python", "Jupyter Notebook"], // OWNER: add libraries and key findings
     link: "https://github.com/aazibali526-arch/Credit-Risk-Utilization-Analysis",
     repo: "https://github.com/aazibali526-arch/Credit-Risk-Utilization-Analysis",
+    image: {
+      desktop: {
+        src: "/images/projects/credit-risk-utilization-analysiscredit-risk-utilization-analysis.jpeg",
+      },
+      tablet: { src: "/images/projects/credit-risk-utilization-analysis-tab.jpeg" },
+      mobile: { src: "/images/projects/credit-risk-utilization-analysis-mob.jpeg" },
+      alt: "Bright slate-white scene with a navy line chart crossing a dashed threshold, an amber early-warning marker, utilization bars and a gauge",
+    },
     icon: ChartColumn,
   },
 ];

@@ -7,13 +7,10 @@ import { techSection, type TechItem } from "@/data/content";
 const REPEATS = 3;
 
 const slot =
-  "tech-slot flex h-8.5 w-28 shrink-0 items-center justify-center px-2 sm:max-lg:h-10.5 sm:max-lg:w-34 lg:h-12 lg:w-42";
-
-const pill =
-  "tech-pill flex h-full w-full items-center justify-center px-3";
+  "flex h-7 w-24 shrink-0 items-center justify-center sm:max-lg:h-8 sm:max-lg:w-28 lg:h-9 lg:w-34";
 
 const logoSize =
-  "h-6.5 w-16.5 object-contain sm:max-lg:h-8 sm:max-lg:w-21 lg:h-9.5 lg:w-25";
+  "h-6 w-15 object-contain sm:max-lg:h-7 sm:max-lg:w-18 lg:h-8 lg:w-22";
 
 function getLogoSource(item: Exclude<TechItem, { type: "wordmark" }>) {
   return item.hoverMode === "white" ? item.whiteLogo : item.logo;
@@ -114,7 +111,7 @@ export function TechCarousel() {
         aria-hidden="true"
         className="tech-bar-spotlight pointer-events-none absolute inset-0"
       />
-      <div className="marquee-viewport relative z-1 overflow-hidden py-2.5 sm:py-3.5">
+      <div className="marquee-viewport relative z-1 overflow-hidden py-2">
         <div ref={trackRef} className="marquee-track">
           <ul ref={groupRef} className="flex shrink-0" aria-label={sectionLabel}>
             {repeated.map((item, index) => (
@@ -122,27 +119,20 @@ export function TechCarousel() {
                 key={`${item.name}-${item.copy}-${index}`}
                 aria-hidden={item.copy > 0 ? true : undefined}
                 title={item.name}
-                className={`${slot} ${item.copy > 0 ? "motion-reduce:hidden" : ""}`}
+                className={slot}
               >
-                <div className={pill}>
-                  <TechMark item={item} copy={item.copy} />
-                </div>
+                <TechMark item={item} copy={item.copy} />
               </li>
             ))}
           </ul>
-          <ul
-            aria-hidden="true"
-            className="marquee-copy flex shrink-0 motion-reduce:hidden"
-          >
+          <ul aria-hidden="true" className="marquee-copy flex shrink-0">
             {repeated.map((item, index) => (
               <li
                 key={`${item.name}-${item.copy}-${index}`}
                 title={item.name}
                 className={slot}
               >
-                <div className={pill}>
-                  <TechMark item={item} copy={item.copy} />
-                </div>
+                <TechMark item={item} copy={item.copy} />
               </li>
             ))}
           </ul>
