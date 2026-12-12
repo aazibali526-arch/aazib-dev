@@ -8,8 +8,6 @@ import {
 } from "@/lib/chat/schema";
 import { SYSTEM_PROMPT } from "@/lib/chat/systemPrompt";
 
-export const runtime = "nodejs";
-
 const GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions";
 // Re-check Groq's deprecation page (https://console.groq.com/docs/deprecations) before changing or deploying.
 const GROQ_MODEL = "llama-3.1-8b-instant";
