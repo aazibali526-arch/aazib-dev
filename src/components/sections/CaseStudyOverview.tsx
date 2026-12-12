@@ -1,5 +1,5 @@
 import { Check } from "lucide-react";
-import Image from "next/image";
+import { ProjectPicture } from "@/components/sections/ProjectPicture";
 import { Section } from "@/components/shared/Section";
 import { SectionIntro } from "@/components/shared/SectionIntro";
 import { Button } from "@/components/ui/Button";
@@ -43,12 +43,9 @@ export function CaseStudyOverview({ project }: { project: Project }) {
 
           {image ? (
             <div className="hero relative mt-6 aspect-video overflow-hidden rounded-card md:mt-8">
-              <Image
-                src={image.src}
-                alt={image.alt}
-                fill
+              <ProjectPicture
+                image={image}
                 sizes="(min-width: 1025px) 66vw, 100vw"
-                className="object-cover"
               />
             </div>
           ) : null}
@@ -85,12 +82,24 @@ export function CaseStudyOverview({ project }: { project: Project }) {
           {repo || live ? (
             <div className="flex flex-col gap-3">
               {repo ? (
-                <Button fullWidthOnMobile variant="accent" href={repo}>
+                <Button
+                  fullWidthOnMobile
+                  variant="accent"
+                  href={repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   {sourceLabel}
                 </Button>
               ) : null}
               {live ? (
-                <Button fullWidthOnMobile variant="outline" href={live}>
+                <Button
+                  fullWidthOnMobile
+                  variant="outline"
+                  href={live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   {liveLabel}
                 </Button>
               ) : null}

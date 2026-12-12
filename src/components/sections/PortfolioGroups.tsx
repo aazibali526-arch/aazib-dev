@@ -19,7 +19,7 @@ export function PortfolioGroups() {
             background={index % 2 === 0 ? "alt" : "base"}
           >
             <SectionIntro {...group.intro} alignment="start" />
-            <div className="grid gap-4 md:grid-cols-2 md:max-lg:[&>:last-child:nth-child(odd)]:col-span-2 lg:grid-cols-12">
+            <div className="grid gap-4 md:max-lg:grid-cols-2 md:max-lg:[&>:last-child:nth-child(odd)]:col-span-2 lg:grid-cols-12">
               {arrangeGroup(list).map((project) => (
                 <ProjectCard key={project.id} project={project} />
               ))}

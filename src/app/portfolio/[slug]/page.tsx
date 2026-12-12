@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { CaseStudyApproach } from "@/components/sections/CaseStudyApproach";
 import { CaseStudyMore } from "@/components/sections/CaseStudyMore";
 import { CaseStudyOverview } from "@/components/sections/CaseStudyOverview";
@@ -25,9 +26,9 @@ export async function generateMetadata({
   };
 }
 
-export default async function CaseStudyPage({
+async function CaseStudy({
   params,
-}: PageProps<"/portfolio/[slug]">) {
+}: Pick<PageProps<"/portfolio/[slug]">, "params">) {
   const { slug } = await params;
   const project = getCaseStudy(slug);
   if (!project) notFound();
@@ -40,5 +41,15 @@ export default async function CaseStudyPage({
       <CaseStudyMore project={project} />
       <PageCta {...caseStudyCopy.cta} />
     </main>
+  );
+}
+
+export default function CaseStudyPage({
+  params,
+}: PageProps<"/portfolio/[slug]">) {
+  return (
+    <Suspense fallback={<main className="min-h-dvh" />}>
+      <CaseStudy params={params} />
+    </Suspense>
   );
 }

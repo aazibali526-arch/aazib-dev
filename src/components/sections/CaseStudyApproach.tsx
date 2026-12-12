@@ -35,13 +35,18 @@ export function CaseStudyApproach({ project }: { project: Project }) {
   const { approach, outcomes, limitations } = caseStudy;
   const { approach: copy, results } = caseStudyCopy;
   const hasResults = outcomes.length > 0 || limitations.length > 0;
+  const hasBothResults = outcomes.length > 0 && limitations.length > 0;
+  const approachGrid =
+    approach.length === 4
+      ? "grid gap-4 md:grid-cols-2"
+      : "grid gap-4 md:grid-cols-2 md:max-lg:[&>:last-child:nth-child(odd)]:col-span-2 lg:grid-cols-3";
 
   return (
     <>
       {approach.length > 0 ? (
         <Section label={copy.title} background="alt">
           <SectionIntro eyebrow={copy.eyebrow} title={copy.title} alignment="start" />
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className={approachGrid}>
             {approach.map((step, index) => (
               <article key={step.title} className={cardSurface}>
                 <Chip tone="soft" className="self-start">
@@ -62,7 +67,7 @@ export function CaseStudyApproach({ project }: { project: Project }) {
             title={results.title}
             alignment="start"
           />
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className={hasBothResults ? "grid gap-4 md:grid-cols-2" : "grid gap-4"}>
             <ResultList title={results.outcomes} items={outcomes} />
             <ResultList title={results.limitations} items={limitations} />
           </div>

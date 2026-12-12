@@ -22,22 +22,11 @@ export function ProcessList({ children }: ProcessListProps) {
     );
     if (steps.length === 0) return;
 
-    const motionPreference = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    );
     let frame = 0;
     let activeIndex = 0;
 
     const update = () => {
       frame = 0;
-      if (motionPreference.matches) {
-        steps.forEach((step) => {
-          step.dataset.state = "static";
-          step.removeAttribute("aria-current");
-          step.style.removeProperty("--fill");
-        });
-        return;
-      }
 
       const triggerY = window.innerHeight * TRIGGER_RATIO;
       const centers = steps.map((step) => {
@@ -102,29 +91,19 @@ export function ProcessList({ children }: ProcessListProps) {
     };
 
     const schedule = () => {
-      if (!motionPreference.matches && !frame) {
+      if (!frame) {
         frame = requestAnimationFrame(update);
       }
-    };
-
-    const handleMotionChange = () => {
-      if (frame) {
-        cancelAnimationFrame(frame);
-        frame = 0;
-      }
-      update();
     };
 
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
-    motionPreference.addEventListener("change", handleMotionChange);
 
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
-      motionPreference.removeEventListener("change", handleMotionChange);
     };
   }, []);
 

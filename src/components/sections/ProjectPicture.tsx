@@ -10,36 +10,66 @@ const tabletSizes = "50vw";
 const mobileSizes = "100vw";
 
 type ProjectPictureImage = ProjectDataImage | LegacyProjectImage;
+type SingleProjectImage = { src: string; alt: string };
 
-export function ProjectPicture({ image }: { image: ProjectPictureImage }) {
-  if (!("desktop" in image)) {
+export function ProjectPicture({
+  image,
+  sizes,
+}: {
+  image: ProjectPictureImage | SingleProjectImage;
+  sizes?: string;
+}) {
+  if ("src" in image) {
     return (
       <Image
         src={image.src}
         alt={image.alt}
         fill
-        sizes="100vw"
+        sizes={sizes ?? "100vw"}
         className="object-cover"
       />
     );
   }
 
+  const desktopSrc =
+    typeof image.desktop === "string" ? image.desktop : image.desktop.src;
+  const tabletSrc =
+    typeof image.tablet === "string" ? image.tablet : image.tablet.src;
+  const mobileSrc =
+    typeof image.mobile === "string" ? image.mobile : image.mobile.src;
+  const responsiveSizes = {
+    desktop: sizes ?? desktopSizes,
+    tablet: sizes ?? tabletSizes,
+    mobile: sizes ?? mobileSizes,
+  };
   const shared = { alt: image.alt, fill: true, className: "object-cover" } as const;
-  const desktop = getImageProps({ ...shared, src: image.desktop, sizes: desktopSizes });
-  const tablet = getImageProps({ ...shared, src: image.tablet, sizes: tabletSizes });
-  const mobile = getImageProps({ ...shared, src: image.mobile, sizes: mobileSizes });
+  const desktop = getImageProps({
+    ...shared,
+    src: desktopSrc,
+    sizes: responsiveSizes.desktop,
+  });
+  const tablet = getImageProps({
+    ...shared,
+    src: tabletSrc,
+    sizes: responsiveSizes.tablet,
+  });
+  const mobile = getImageProps({
+    ...shared,
+    src: mobileSrc,
+    sizes: responsiveSizes.mobile,
+  });
 
   return (
     <picture>
       <source
         media={DESKTOP_MIN}
         srcSet={desktop.props.srcSet}
-        sizes={desktopSizes}
+        sizes={responsiveSizes.desktop}
       />
       <source
         media={TABLET_MIN}
         srcSet={tablet.props.srcSet}
-        sizes={tabletSizes}
+        sizes={responsiveSizes.tablet}
       />
       <img {...mobile.props} alt={image.alt} />
     </picture>
