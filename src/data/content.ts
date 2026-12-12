@@ -59,6 +59,7 @@ export interface Site {
   copyrightYear: number;
   email: string;
   phone: string;
+  whatsapp?: string;
   socials: SocialProfile[];
 }
 export const site: Site = {
@@ -71,6 +72,7 @@ export const site: Site = {
   copyrightYear: 2026,
   email: "aazibali.dev@gmail.com",
   phone: "+92 371 2426373",
+  whatsapp: undefined, // OWNER: add WhatsApp number in src/data/content.ts
   socials: [
     {
       network: "instagram",
