@@ -293,7 +293,7 @@ export function AboutSkills({ intro, groups }: AboutPage["skills"]) {
     <Section id="expertise" label="Skills" background="alt">
       <SectionIntro {...intro} />
 
-      <MotionConfig reducedMotion="user">
+      <MotionConfig reducedMotion="never">
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}

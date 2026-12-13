@@ -20,7 +20,7 @@ const chipLimits: Record<ProjectSize, number> = {
 };
 
 const visualSizes: Record<ProjectSize, string> = {
-  large: "md:aspect-auto md:w-5/12 md:shrink-0",
+  large: "md:min-h-72 md:w-5/12 md:shrink-0 lg:min-h-80",
   medium: "md:max-lg:aspect-auto md:max-lg:min-h-48 md:max-lg:flex-1",
   small:
     "md:max-lg:aspect-auto md:max-lg:min-h-48 md:max-lg:flex-1 lg:aspect-auto lg:w-2/5 lg:shrink-0",

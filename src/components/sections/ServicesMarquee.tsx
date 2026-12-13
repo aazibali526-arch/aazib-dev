@@ -6,7 +6,6 @@ import {
   MotionConfig,
   motion,
   useMotionValue,
-  useReducedMotion,
   useSpring,
   useTransform,
 } from "motion/react";
@@ -518,7 +517,7 @@ function DepthArchitectureStack({
 
 /** Clean, editorial 3D-layered Service Architecture showcase for the main Services page. */
 export function ServicesMarquee({ details, items }: ServicesMarqueeProps) {
-  const prefersReducedMotion = Boolean(useReducedMotion());
+  const prefersReducedMotion = false;
   const tracks = buildTracks(details, items);
 
   const [activeIndex, setActiveIndex] = useState(0);
@@ -542,7 +541,7 @@ export function ServicesMarquee({ details, items }: ServicesMarqueeProps) {
   if (!activeTrack) return null;
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion="never">
       <section
         aria-label="What I build"
         onMouseEnter={() => setIsPaused(true)}

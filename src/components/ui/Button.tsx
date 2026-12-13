@@ -55,7 +55,7 @@ const variants: Record<ButtonVariant, string> = {
   ),
   accent,
   submit: accent,
-  link: "m-0 min-h-11 border-0 bg-transparent p-0 text-blue-600 leading-[1.5] tracking-[0.02px] transition-transform duration-[1300ms] ease-smooth motion-safe:hover:-translate-y-1 lg:text-lg",
+  link: "m-0 min-h-11 border-0 bg-transparent p-0 text-blue-600 leading-[1.5] tracking-[0.02px] transition-transform duration-[1300ms] ease-smooth hover:-translate-y-1 lg:text-lg",
 };
 
 function isInternal(href: string): boolean {

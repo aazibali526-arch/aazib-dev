@@ -72,7 +72,7 @@ export const site: Site = {
   copyrightYear: 2026,
   email: "aazibali.dev@gmail.com",
   phone: "+92 371 2426373",
-  whatsapp: undefined, // OWNER: add WhatsApp number in src/data/content.ts
+  whatsapp: "+92 371 2426373",
   socials: [
     {
       network: "instagram",
@@ -156,6 +156,133 @@ export const footerLinks: FooterLinks = {
 export const privacyLink: NavLink = {
   label: "Privacy Policy",
   href: "/privacy",
+};
+
+export interface PrivacySection {
+  id: string;
+  title: string;
+  paragraphs?: string[];
+  items?: string[];
+}
+
+export interface PrivacyPage {
+  metadata: Metadata;
+  hero: HeroContent;
+  effectiveDate: string;
+  introduction: string[];
+  sections: PrivacySection[];
+}
+
+export const privacyPage: PrivacyPage = {
+  metadata: {
+    title: { absolute: "Privacy Policy | Aazib Ali" },
+    description:
+      "Learn how Aazib Ali collects, uses, and protects personal information submitted through this website.",
+  },
+  hero: {
+    eyebrow: "Privacy & Data",
+    title: "Privacy Policy",
+    lead: "Clear information about the data this website collects, why it is used, and the choices you have.",
+  },
+  effectiveDate: "December 13, 2026",
+  introduction: [
+    "This Privacy Policy explains how Aazib Ali (“we,” “us,” or “our”) collects, uses, and safeguards information when you visit or interact with this website.",
+    "By using this website, you agree to the practices described below. If you do not agree, please discontinue use of the site.",
+  ],
+  sections: [
+    {
+      id: "information-we-collect",
+      title: "Information We Collect",
+      paragraphs: [
+        "We collect information that you choose to provide and limited technical information needed to operate the website.",
+      ],
+      items: [
+        "Contact and consultation details, including your name, email address, company, selected service, budget, and project information.",
+        "Chat messages that you submit to the website assistant.",
+        "Basic technical and usage data sent by your browser, such as IP address, device and browser information, requested pages, and security-related request data.",
+      ],
+    },
+    {
+      id: "how-we-use-information",
+      title: "How We Use Your Information",
+      items: [
+        "Respond to questions, project inquiries, consultation requests, and support requests.",
+        "Provide and improve the website, chat assistant, and requested services.",
+        "Operate, secure, troubleshoot, and prevent abuse of the website.",
+        "Comply with legal obligations and enforce reasonable terms and policies.",
+      ],
+    },
+    {
+      id: "forms-and-email",
+      title: "Forms and Email Delivery",
+      paragraphs: [
+        "Information submitted through contact and consultation forms is delivered to us by email using Resend. The information is used for the purpose of responding to your inquiry and managing a potential project.",
+        "Please do not submit passwords, payment details, confidential records, or other sensitive information through the forms or chat assistant.",
+      ],
+    },
+    {
+      id: "chat-assistant",
+      title: "Chat Assistant",
+      paragraphs: [
+        "The chat assistant sends recent messages to Groq to generate a response. We do not use the assistant as a secret or sensitive data storage service.",
+        "Your recent chat history may be stored in your browser’s session storage until you close or clear it. Do not include confidential or unnecessary personal information in a chat.",
+      ],
+    },
+    {
+      id: "cookies-and-storage",
+      title: "Cookies and Browser Storage",
+      paragraphs: [
+        "This website may use browser storage for essential interface features, including preserving recent chat messages within the current browser session.",
+        "We do not use browser storage to sell personal information. Your browser settings may allow you to view, manage, or remove stored data.",
+      ],
+    },
+    {
+      id: "third-parties",
+      title: "Third-Party Services",
+      paragraphs: [
+        "The website may rely on trusted providers for hosting, email delivery, AI chat responses, maps, and communication tools. These providers process information only as needed to perform their services.",
+        "If you choose to use a third-party service linked from this website, such as WhatsApp or a map provider, that service’s own privacy policy will apply.",
+      ],
+    },
+    {
+      id: "data-retention",
+      title: "Data Retention",
+      paragraphs: [
+        "We retain personal information only for as long as reasonably necessary to respond to inquiries, maintain project records, meet legal obligations, and protect the website.",
+        "Chat history stored by your browser can be removed by clearing the website data or closing the relevant browser session.",
+      ],
+    },
+    {
+      id: "data-security",
+      title: "Data Security",
+      paragraphs: [
+        "We use reasonable administrative and technical safeguards to protect information. However, no internet-based system is completely secure, and we cannot guarantee absolute security.",
+      ],
+    },
+    {
+      id: "your-choices",
+      title: "Your Choices",
+      items: [
+        "You may choose not to provide optional information in a form or chat.",
+        "You may ask to access, correct, or delete personal information you have shared with us.",
+        "You may disable browser storage or block third-party links and services at any time.",
+      ],
+    },
+    {
+      id: "policy-changes",
+      title: "Changes to This Policy",
+      paragraphs: [
+        "We may update this policy as the website, services, or legal requirements change. The effective date at the top will indicate the latest revision.",
+      ],
+    },
+    {
+      id: "contact",
+      title: "Contact",
+      paragraphs: [
+        "For privacy questions or requests, contact us at aazibali.dev@gmail.com.",
+      ],
+    },
+  ],
 };
 
 // ---------- hero ----------

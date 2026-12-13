@@ -155,9 +155,6 @@ function StackLayerCard({
               {group.title}
             </h3>
           </div>
-          <span className="shrink-0 font-mono text-xs text-code-title">
-            {group.items.length} tools
-          </span>
         </div>
 
         <p className="font-body text-[13px] leading-[1.6] text-on-glass/80 md:text-sm">
@@ -200,7 +197,7 @@ export function TechStackBento({
   };
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion="never">
       <section
         id={id}
         aria-labelledby={headingId}
