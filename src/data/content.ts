@@ -3,17 +3,14 @@ import type { CardImage } from "@/components/ui/Card";
 import { stackItem, type StackGroup } from "@/data/techStack";
 import type { ServiceId } from "@/lib/contactSchema";
 import {
-  Activity,
   BookOpen,
   BrainCircuit,
   ClipboardList,
   Code,
   Code2,
   Compass,
-  Cpu,
   GraduationCap,
   Handshake,
-  Heart,
   House,
   Landmark,
   Lightbulb,
@@ -21,7 +18,6 @@ import {
   MessageCircleQuestion,
   MessagesSquare,
   MonitorSmartphone,
-  Mountain,
   Phone,
   Puzzle,
   Rocket,
@@ -33,6 +29,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 
 // ---------- types ----------
 
@@ -82,7 +79,7 @@ export const site: Site = {
     {
       network: "facebook",
       label: "Facebook",
-      href: "https://www.facebook.com/", // OWNER: add Facebook profile URL
+      href: "https://www.facebook.com/profile.php?id=61577073400111",
     },
     {
       network: "github",
@@ -158,6 +155,15 @@ export const privacyLink: NavLink = {
   href: "/privacy",
 };
 
+export const homeMetadata: Metadata = buildPageMetadata({
+  title: {
+    absolute: "Aazib Ali | Freelance Web, Mobile & AI Developer in Pakistan",
+  },
+  description:
+    "Freelance full-stack, mobile app, and AI developer in Islamabad, Pakistan. Fast Next.js sites, React Native apps, and LLM tools for remote teams.",
+  path: "/",
+});
+
 export interface PrivacySection {
   id: string;
   title: string;
@@ -174,11 +180,12 @@ export interface PrivacyPage {
 }
 
 export const privacyPage: PrivacyPage = {
-  metadata: {
+  metadata: buildPageMetadata({
     title: { absolute: "Privacy Policy | Aazib Ali" },
     description:
-      "Learn how Aazib Ali collects, uses, and protects personal information submitted through this website.",
-  },
+      "How aazib.dev handles contact form inquiries, chat messages, and your personal data when you reach out for web, mobile, or AI development.",
+    path: "/privacy",
+  }),
   hero: {
     eyebrow: "Privacy & Data",
     title: "Privacy Policy",
@@ -378,11 +385,14 @@ export interface AboutPage {
   cta: PageCtaContent;
 }
 export const aboutPage: AboutPage = {
-  metadata: {
-    title: { absolute: "About Aazib Ali | Full-Stack & AI Developer" },
+  metadata: buildPageMetadata({
+    title: {
+      absolute: "About Aazib Ali | Full-Stack & AI Developer Islamabad",
+    },
     description:
-      "Meet Aazib Ali, a Full-Stack and AI Developer in Islamabad with a Computer Science background. Explore my skills, journey, and development approach.",
-  },
+      "Meet Aazib Ali, a Computer Science graduate and Full-Stack, Mobile & AI Developer in Islamabad building reliable products for remote clients.",
+    path: "/about",
+  }),
   hero: {
     eyebrow: "About My Work",
     title: "Driven by Technology, Focused on Solutions",
@@ -832,11 +842,14 @@ const phoneHref = `tel:${site.phone.replace(/\s/g, "")}`;
 const emailHref = `mailto:${site.email}`;
 const mapQuery = encodeURIComponent("F-11 Markaz, Islamabad, Pakistan");
 export const contactPage: ContactPage = {
-  metadata: {
-    title: { absolute: "Contact Aazib Ali | Full-Stack, Mobile & AI Developer" },
+  metadata: buildPageMetadata({
+    title: {
+      absolute: "Hire a Full-Stack & AI Developer | Contact Aazib Ali",
+    },
     description:
-      "Contact Aazib Ali for full-stack web development, mobile apps, and AI solutions. Based in Islamabad, Pakistan. Send your project details today.",
-  },
+      "Contact Aazib Ali in Islamabad for remote Next.js web, mobile app, and AI development. Share your project details and get a direct email reply.",
+    path: "/contact",
+  }),
   hero: {
     eyebrow: "Let’s Connect",
     title: "Have a Project in Mind? Let’s Talk.",
@@ -995,17 +1008,18 @@ export interface FaqCategory {
   items: FaqItem[];
 }
 export interface FaqsPage {
-  metadata: { title: string; description: string };
+  metadata: Metadata;
   hero: HeroContent;
   intro: IntroContent;
   cta: PageCtaContent;
 }
 export const faqsPage: FaqsPage = {
-  metadata: {
-    title: "FAQs",
+  metadata: buildPageMetadata({
+    title: { absolute: "Web, Mobile & AI Development FAQs | Aazib Ali" },
     description:
-      "Answers about full-stack web development, mobile apps and AI integration: services, pricing, timelines, MVPs, maintenance and how to start a project.",
-  },
+      "Answers on timelines, pricing, code ownership, and hiring Aazib Ali for Next.js web, React Native mobile, and custom AI development projects.",
+    path: "/faqs",
+  }),
   hero: {
     eyebrow: "Got Questions?",
     title: "Everything You Need to Know Before We Build Together",
@@ -1237,218 +1251,6 @@ export const industries: Industry[] = [
   },
 ];
 
-// ---------- projects ----------
-
-export type ProjectSize = "large" | "medium" | "small";
-export type ProjectSpan = 4 | 6 | 8 | 12;
-export interface ProjectImage {
-  desktop: string;
-  tablet: string;
-  mobile: string;
-  alt: string;
-}
-export interface ProjectDetail {
-  label: string;
-  value: string;
-}
-export interface Project {
-  id: string;
-  title: string;
-  tagline: string;
-  description: string;
-  category: string;
-  priority: number;
-  size: ProjectSize;
-  span: ProjectSpan;
-  featured: boolean;
-  badge?: string;
-  visualPosition?: "left" | "right";
-  highlights: string[];
-  note?: string;
-  details: ProjectDetail[];
-  tags: string[];
-  tech: string[];
-  link?: string;
-  image?: ProjectImage;
-  icon?: LucideIcon;
-}
-export interface WorkCta {
-  text: string;
-  label: string;
-  href: string;
-}
-export interface WorkSection {
-  intro: IntroContent;
-  cta: WorkCta;
-}
-export const workSection: WorkSection = {
-  intro: {
-    eyebrow: "Selected Work",
-    title: "Featured Projects",
-    lead: "A selection of my work, from mobile apps and machine learning models to AI tools and business websites.",
-  },
-  cta: {
-    text: "Have an idea?",
-    label: "Let’s Build Something",
-    href: "/contact",
-  },
-};
-// OWNER: link "#" is a placeholder until project detail pages exist.
-// OWNER: screenshots use `image: { desktop, tablet, mobile, alt }`, one file per screen in /images/projects/.
-// OWNER: Suraket and Mayfair Living need confirmed tech stack, your contribution, and (Mayfair) a link.
-export const projects: Project[] = [
-  {
-    id: "paktrails",
-    title: "PakTrails",
-    tagline: "Explore Pakistan’s Trails. Plan Better. Hike Smarter.",
-    description:
-      "A hiking companion app for discovering Pakistani trails, tracking hikes live with GPS, planning multi-day trips and connecting with fellow hikers, with AI-driven recommendations.",
-    category: "Full-Stack Mobile Application",
-    priority: 1,
-    size: "large",
-    span: 12,
-    featured: true,
-    badge: "Featured Project",
-    visualPosition: "left",
-    highlights: [
-      "Curated trails across Gilgit-Baltistan, Azad Kashmir, Khyber Pakhtunkhwa and Islamabad",
-      "Live GPS hike recording with pause and resume, speed, pace, calories and elevation profile",
-      "AI hiking assistant and personalized recommendations powered by Groq and LLaMA",
-      "Interactive maps (Standard, Satellite, Terrain, Hybrid), weather, multi-day trip planner, community feed and achievements",
-    ],
-    details: [{ label: "Platform", value: "Android / Mobile" }],
-    tags: [],
-    tech: [
-      "React Native",
-      "Expo",
-      "TypeScript",
-      "FastAPI",
-      "MongoDB",
-      "Groq",
-      "LLaMA",
-      "Google Maps",
-      "Clerk",
-    ],
-    link: "#",
-    image: {
-      desktop: "/images/projects/paktrails.png",
-      tablet: "/images/projects/paktrails-tab.png",
-      mobile: "/images/projects/paktrails-mob.png",
-      alt: "PakTrails app screens showing the trail map and live hike tracking",
-    },
-    icon: Mountain,
-  },
-  {
-    id: "crashsense",
-    title: "CrashSense",
-    tagline: "Predicting Road Accident Severity Through Machine Learning.",
-    description:
-      "An XGBoost-powered app that predicts accident severity (Slight, Serious or Fatal) from driver, vehicle, road, weather and collision details, with class-wise probability scores.",
-    category: "Machine Learning Application (Full-Stack ML)",
-    priority: 2,
-    size: "large",
-    span: 8,
-    featured: false,
-    badge: "Machine Learning",
-    visualPosition: "right",
-    highlights: [
-      "Severity prediction with a probability breakdown for every class",
-      "Class balancing with SMOTETomek and tuning with RandomizedSearchCV",
-      "FastAPI REST API (prediction, feature options, health check) with a Streamlit UI",
-      "Modular architecture across ML, backend and frontend",
-    ],
-    note: "Recall on Fatal and Serious cases is limited by severe class imbalance.",
-    details: [],
-    tags: [],
-    tech: ["XGBoost", "Scikit-learn", "FastAPI", "Streamlit", "Pandas", "Pydantic"],
-    link: "#",
-    image: {
-      desktop: "/images/projects/crashsense.png",
-      tablet: "/images/projects/crashsense-tab.png",
-      mobile: "/images/projects/crashsense-mob.png",
-      alt: "CrashSense app showing predicted accident severity with class probabilities",
-    },
-    icon: Activity,
-  },
-  {
-    id: "synthesia",
-    title: "Synthesia",
-    tagline: "Turning Complex AI Research Papers into Clear, Actionable Insights.",
-    description:
-      "An AI research paper summarizer that creates structured summaries tailored to different technical backgrounds, powered by Groq’s fast inference.",
-    category: "AI / LLM Application, Personal Project",
-    priority: 3,
-    size: "medium",
-    span: 4,
-    featured: false,
-    highlights: [
-      "Curated papers plus custom paper lookup",
-      "Multiple explanation styles with customizable length, Markdown export and session history",
-    ],
-    details: [],
-    tags: [],
-    tech: ["Streamlit", "LangChain", "LCEL", "Groq", "LLaMA", "Mixtral", "Python"],
-    link: "#",
-    image: {
-      desktop: "/images/projects/synthesia.png",
-      tablet: "/images/projects/synthesia-tab.png",
-      mobile: "/images/projects/synthesia-mob.png",
-      alt: "Synthesia app showing a structured summary of an AI research paper",
-    },
-    icon: BookOpen,
-  },
-  {
-    id: "suraket",
-    title: "Suraket",
-    tagline: "Building AI-Powered Products and Scalable Digital Solutions.",
-    description:
-      "Corporate website for an AI development studio based in Austin, Texas, presenting AI services, software development, engagement models and industry case studies.",
-    category: "Corporate Website, AI Development Studio",
-    priority: 4,
-    size: "small",
-    span: 6,
-    featured: false,
-    visualPosition: "left",
-    highlights: [],
-    details: [],
-    tags: ["Corporate Website", "AI & Software Development"],
-    tech: [], // OWNER: confirm tech stack
-    link: "https://suraket.com/",
-    image: {
-      desktop: "/images/projects/suraket.png",
-      tablet: "/images/projects/suraket-tab.png",
-      mobile: "/images/projects/suraket-mob.png",
-      alt: "Suraket website homepage for an AI development studio",
-    },
-    icon: Cpu,
-  },
-  {
-    id: "mayfair-living",
-    title: "Mayfair Living",
-    tagline: "Compassionate Senior Living, Designed Around You.",
-    description:
-      "A retirement living platform showcasing senior care communities across Ontario and Newfoundland, helping families explore care options and book personal tours.",
-    category: "Retirement Living Website",
-    priority: 5,
-    size: "small",
-    span: 6,
-    featured: false,
-    visualPosition: "right",
-    highlights: [],
-    details: [],
-    tags: ["Healthcare / Senior Living", "Website"],
-    tech: [], // OWNER: confirm tech stack
-    link: undefined, // OWNER: add link
-    image: {
-      desktop: "/images/projects/mayfair-living.png",
-      tablet: "/images/projects/mayfair-living-tab.png",
-      mobile: "/images/projects/mayfair-living-mob.png",
-      alt: "Mayfair Living website showing retirement community options",
-    },
-    icon: Heart,
-  },
-];
-
 // ---------- schedule ----------
 
 interface SchedulePage {
@@ -1457,11 +1259,12 @@ interface SchedulePage {
   formSection: { intro: IntroContent; form: ContactFormContent };
 }
 export const schedulePage: SchedulePage = {
-  metadata: {
-    title: { absolute: "Schedule a Consultation | Aazib Ali, Full-Stack Developer" },
+  metadata: buildPageMetadata({
+    title: { absolute: "Schedule a Project Consultation | Aazib Ali" },
     description:
-      "Schedule a consultation with Aazib Ali, a Full-Stack, Mobile & AI Developer in Islamabad. Share your project details and get a reply by email.",
-  },
+      "Book a project consultation with Aazib Ali for web, mobile, or AI development. Share your project goals and timeline to arrange a call by email.",
+    path: "/schedule",
+  }),
   hero: {
     eyebrow: "Schedule Consultation",
     title: "Let’s Discuss Your Project",
@@ -1558,11 +1361,12 @@ interface ServicesPage {
   cta: PageCtaContent;
 }
 export const servicesPage: ServicesPage = {
-  metadata: {
+  metadata: buildPageMetadata({
     title: { absolute: "Web, Mobile & AI Development Services | Aazib Ali" },
     description:
-      "Hire Aazib Ali for web development, mobile apps, and AI & LLM solutions. Based in Islamabad, Pakistan and working with clients worldwide. Start a project.",
-  },
+      "Custom Next.js websites, cross-platform mobile apps, and practical AI & LLM solutions built in Islamabad for startups and remote businesses.",
+    path: "/services",
+  }),
   hero: {
     eyebrow: "My Services",
     title: "Web, Mobile & AI Services Built Around Your Goals",

@@ -6,8 +6,11 @@ import { CaseStudyMore } from "@/components/sections/CaseStudyMore";
 import { CaseStudyOverview } from "@/components/sections/CaseStudyOverview";
 import { PageCta } from "@/components/sections/PageCta";
 import { PageHero } from "@/components/sections/PageHero";
+import { JsonLd } from "@/components/shared/JsonLd";
 import { caseStudyCopy } from "@/data/portfolio";
+import { breadcrumbJsonLd } from "@/lib/jsonLd";
 import { caseStudyHero, caseStudySlugs, getCaseStudy } from "@/lib/projects";
+import { buildPageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return caseStudySlugs().map((slug) => ({ slug }));
@@ -20,10 +23,14 @@ export async function generateMetadata({
   const project = getCaseStudy(slug);
   if (!project?.caseStudy) return {};
 
-  return {
-    title: `${project.title} Case Study`,
+  return buildPageMetadata({
+    title: {
+      absolute:
+        project.caseStudy.seoTitle ?? `${project.title} Case Study | Aazib Ali`,
+    },
     description: project.caseStudy.summary,
-  };
+    path: `/portfolio/${project.id}`,
+  });
 }
 
 async function CaseStudy({
@@ -35,6 +42,13 @@ async function CaseStudy({
 
   return (
     <main>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Portfolio", path: "/portfolio" },
+          { name: project.title, path: `/portfolio/${project.id}` },
+        ])}
+      />
       <PageHero {...caseStudyHero(project)} />
       <CaseStudyOverview project={project} />
       <CaseStudyApproach project={project} />

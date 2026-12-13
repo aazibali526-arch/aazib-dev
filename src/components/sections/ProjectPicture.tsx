@@ -1,7 +1,6 @@
 import { getImageProps } from "next/image";
 import Image from "next/image";
 import type { ProjectImage as ProjectDataImage } from "@/data/projects";
-import type { ProjectImage as LegacyProjectImage } from "@/data/content";
 
 const DESKTOP_MIN = "(min-width: 1025px)";
 const TABLET_MIN = "(min-width: 768px)";
@@ -9,14 +8,13 @@ const desktopSizes = "40vw";
 const tabletSizes = "50vw";
 const mobileSizes = "100vw";
 
-type ProjectPictureImage = ProjectDataImage | LegacyProjectImage;
 type SingleProjectImage = { src: string; alt: string };
 
 export function ProjectPicture({
   image,
   sizes,
 }: {
-  image: ProjectPictureImage | SingleProjectImage;
+  image: ProjectDataImage | SingleProjectImage;
   sizes?: string;
 }) {
   if ("src" in image) {
@@ -31,12 +29,9 @@ export function ProjectPicture({
     );
   }
 
-  const desktopSrc =
-    typeof image.desktop === "string" ? image.desktop : image.desktop.src;
-  const tabletSrc =
-    typeof image.tablet === "string" ? image.tablet : image.tablet.src;
-  const mobileSrc =
-    typeof image.mobile === "string" ? image.mobile : image.mobile.src;
+  const desktopSrc = image.desktop.src;
+  const tabletSrc = image.tablet.src;
+  const mobileSrc = image.mobile.src;
   const responsiveSizes = {
     desktop: sizes ?? desktopSizes,
     tablet: sizes ?? tabletSizes,

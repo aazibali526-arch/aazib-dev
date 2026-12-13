@@ -1,7 +1,9 @@
 "use server";
 
+import { headers } from "next/headers";
 import { Resend } from "resend";
 import { contactPage } from "@/data/content";
+import { checkRateLimit, getClientIp } from "@/lib/chat/rateLimit";
 import { contactSchema } from "@/lib/contactSchema";
 
 export type ContactResult =
@@ -18,6 +20,11 @@ export async function sendContact(input: unknown): Promise<ContactResult> {
 
   const data = parsed.data;
   if (data.hpCheck) return { success: true };
+
+  const ip = getClientIp(await headers());
+  if (!checkRateLimit(`contact:${ip}`).allowed) {
+    return { success: false, error: "delivery" };
+  }
 
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;

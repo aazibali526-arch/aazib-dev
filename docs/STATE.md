@@ -34,7 +34,7 @@
 
 - **Config & styles:** `next.config.ts` (Cache Components, Partial Prefetching, security headers + CSP), `src/styles/tokens.css`, `src/app/globals.css` (tokens mapped to Tailwind `@theme`; `.hero`, `.faq-cta`, `.about-cta`, `.btn-shine`, `.reveal`, process-step states).
 - **Lib:** `fonts.ts`, `navigation.ts`, `seo.ts`, `utils.ts`, `contactSchema.ts` (Zod v4).
-- **Server Action:** `src/actions/contact.ts` — validates with Zod, honeypot (`hpCheck`) silently succeeds for bots, sends through Resend, returns `{ success } | { success: false, error: "validation" | "delivery" }`. Returns `delivery` if any of the 3 env vars is missing.
+- **Server Action:** `src/actions/contact.ts` — validates with Zod, honeypot (`hpCheck`) silently succeeds for bots, applies per-IP rate limit (`contact:${ip}` via `src/lib/chat/rateLimit.ts`, returning `{ success: false, error: "delivery" }` when blocked), sends through Resend, returns `{ success } | { success: false, error: "validation" | "delivery" }`. Returns `delivery` if any of the 3 env vars is missing.
 - **UI primitives:** `Button`, `Card` (+ `cardStyles.ts`), `Chip`, `CopyButton`, `Eyebrow`, `Field`, `IconNode`, `Input`, `Select`, `Textarea`.
 - **Shared:** `Section`, `SectionIntro`, `Reveal`.
 - **Layout:** `Header`, `DesktopNav`, `NavDropdown`, `MobileNav`, `navStyles.ts`, `Footer`.
@@ -49,7 +49,7 @@
 - **About:** `resumeCta` and journey CTA point to `/resume.pdf`, but the file is `public/resume.pdf.pdf`. Instagram and LinkedIn point to the generic `instagram.com` / `linkedin.com` roots (`// VERIFY` comments). Footer socials are hidden because `site.socials` is `[]`.
 - **Schedule:** a reworded contact form. The booking link (Calendly / Cal.com) is still undecided.
 - **Domain:** TBD. `NEXT_PUBLIC_SITE_URL` is unset, so `metadataBase` is not applied.
-- **SEO:** `sitemap.ts` returns `[]`. No Open Graph images, no JSON-LD, no Vercel Analytics or Speed Insights.
+- **SEO:** `sitemap.ts` includes static routes, `/services/[slug]` (×3), and `/portfolio/[slug]` (returns `[]` when `NEXT_PUBLIC_SITE_URL` is unset). `robots.ts` includes `sitemap.xml` when `NEXT_PUBLIC_SITE_URL` is set. No Open Graph images, no JSON-LD, no Vercel Analytics or Speed Insights.
 - **Contact form:** never tested against a real Resend account. Needs `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`. Without them, the user sees the generic error message.
 
 ---
@@ -164,8 +164,7 @@
 - [~] Confirm remaining project data (Suraket / Mayfair stacks, Mayfair link, three `"#"` links)
 - [x] Remove the Strengths section
 - [x] `testimonials.ts` filled with 8 supplied testimonials
-- [x] Unique title + description for `/about`, `/contact`, `/faqs`, `/services`, `/schedule`
-- [ ] Unique title + description for `/` and every future page
+- [x] Unique title + description + self-referencing canonical + Open Graph/Twitter for `/`, `/about`, `/contact`, `/faqs`, `/services`, `/services/[slug]`, `/portfolio`, `/portfolio/[slug]`, `/schedule`, `/privacy`
 - [ ] Resolve Ace Micro positioning copy
 
 ## PHASE 6: PAGES & CONTACT
@@ -181,10 +180,10 @@
 
 ## PHASE 7: SEO, ACCESSIBILITY, SECURITY, PERFORMANCE
 
-- [~] Metadata API: done on 5 pages; missing on `/` and future pages
-- [ ] Complete `sitemap.ts` (currently empty); review `robots.ts` (allows all, no sitemap reference)
-- [ ] Open Graph images
-- [ ] JSON-LD (`Person`, `Service`, `BreadcrumbList`, `FAQPage`)
+- [x] Metadata API: done on all routes (`/` through `/privacy`, `/services/[slug]`, `/portfolio/[slug]`) with canonicals, Open Graph, and Twitter metadata
+- [x] Complete `sitemap.ts` (static, `/services/[slug]`, `/portfolio/[slug]` when `siteUrl` is set); `robots.ts` includes `sitemap.xml` when `siteUrl` is set
+- [x] Open Graph image (`src/app/opengraph-image.tsx`, 1200×630 using brand tokens)
+- [x] JSON-LD (`Person` and `WebSite` on `/`, `Service` on `/services/[slug]`, `BreadcrumbList` on all inner pages)
 - [ ] Vercel Analytics and Speed Insights in root layout
 - [x] Security headers + CSP configured in `next.config.ts` (Google Maps embed origin allowed)
 - [ ] Re-verify CSP in production (map iframe, fonts, images)
@@ -195,7 +194,7 @@
 
 - [ ] Privacy page (`/privacy`) written
 - [ ] Fix resume filename and verify download button
-- [ ] Real social links in About and `site.ts`
+- [x] Real social links in About (`GitHub`, `LinkedIn`) and `site.socials` (`Instagram`, `Facebook`, `GitHub`, `LinkedIn`)
 - [ ] Final responsive check at 375 / 768 / 1280px
 - [ ] Connect custom domain on Vercel; set `NEXT_PUBLIC_SITE_URL` and env vars
 - [ ] Verify production contact form; submit sitemap in Google Search Console

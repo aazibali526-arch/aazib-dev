@@ -4,6 +4,7 @@ import type { HeroContent } from "@/data/hero";
 import type { ProjectGroupId } from "@/data/projects";
 import { site } from "@/data/site";
 import type { IntroContent } from "@/data/types";
+import { buildPageMetadata } from "@/lib/seo";
 
 export interface PortfolioGroup {
   id: ProjectGroupId;
@@ -20,11 +21,12 @@ interface PortfolioPage {
 }
 
 export const portfolioPage: PortfolioPage = {
-  metadata: {
-    title: { absolute: "Portfolio: Web, Mobile, AI & ML Projects | Aazib Ali" },
+  metadata: buildPageMetadata({
+    title: { absolute: "Web, Mobile & AI Projects Portfolio | Aazib Ali" },
     description:
-      "Projects by Aazib Ali across web, mobile, AI and machine learning: PakTrails, CrashSense, Synthesia and more, with source code and how each was built.",
-  },
+      "Explore web, mobile, AI, and machine learning projects by Aazib Ali, including PakTrails, CrashSense, and Synthesia, with code and architecture.",
+    path: "/portfolio",
+  }),
   hero: {
     eyebrow: "My Work",
     title: "Projects Across Web, Mobile, AI & Machine Learning",

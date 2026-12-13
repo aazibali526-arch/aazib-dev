@@ -7,12 +7,14 @@ import { PageHero } from "@/components/sections/PageHero";
 import { Process } from "@/components/sections/Process";
 import { ServiceCapabilities } from "@/components/sections/ServiceCapabilities";
 import { ServiceStack } from "@/components/sections/ServiceStack";
+import { JsonLd } from "@/components/shared/JsonLd";
 import { Section } from "@/components/shared/Section";
 import { SectionIntro } from "@/components/shared/SectionIntro";
 import {
   getServiceDetailPage,
   serviceDetailPages,
 } from "@/data/serviceDetails";
+import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/jsonLd";
 
 interface ServicePageProps {
   params: Promise<{ slug: string }>;
@@ -39,8 +41,24 @@ async function ServiceDetail({ params }: ServicePageProps) {
     notFound();
   }
 
+  const serviceName = page.hero.eyebrow ?? page.hero.title;
+
   return (
     <main>
+      <JsonLd
+        data={[
+          serviceJsonLd({
+            name: serviceName,
+            description: page.metadata.description ?? "",
+            slug: page.slug,
+          }),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+            { name: serviceName, path: `/services/${page.slug}` },
+          ]),
+        ]}
+      />
       <PageHero {...page.hero} />
       <ServiceCapabilities {...page.capabilities} />
       <ServiceStack {...page.stack} motif={page.motif} />

@@ -20,6 +20,7 @@ import {
   Workflow,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import type { Metadata } from "next";
 import type { PageCtaContent } from "@/components/sections/PageCta";
 import {
   site,
@@ -28,6 +29,7 @@ import {
   type IntroContent,
 } from "@/data/content";
 import { stackItem, type StackGroup } from "@/data/techStack";
+import { buildPageMetadata } from "@/lib/seo";
 
 export type ServiceMotif = "web" | "mobile" | "ai";
 
@@ -41,7 +43,7 @@ export interface ServiceCapability {
 export interface ServiceDetailPage {
   slug: string;
   motif: ServiceMotif;
-  metadata: { title: string; description: string };
+  metadata: Metadata;
   hero: HeroContent;
   capabilities: {
     intro: IntroContent;
@@ -63,11 +65,12 @@ const emailHref = `mailto:${site.email}`;
 const webDevelopment: ServiceDetailPage = {
   slug: "web-development",
   motif: "web",
-  metadata: {
-    title: "Web Development: Next.js, CMS & Shopify Sites",
+  metadata: buildPageMetadata({
+    title: { absolute: "Next.js Web Development Services | Aazib Ali" },
     description:
-      "Custom web apps, CMS-powered websites, and Shopify stores built with Next.js by Aazib Ali in Islamabad. Fast, search-friendly, and easy to manage.",
-  },
+      "Fast, SEO-ready Next.js websites and full-stack web apps built in Islamabad for founders and remote teams. Clean code you own and can scale.",
+    path: "/services/web-development",
+  }),
   hero: {
     eyebrow: "Web Development",
     title: "Fast Websites and Web Apps Built Around Your Business",
@@ -336,11 +339,12 @@ const webDevelopment: ServiceDetailPage = {
 const mobileAppDevelopment: ServiceDetailPage = {
   slug: "mobile-app-development",
   motif: "mobile",
-  metadata: {
-    title: "Mobile App Development for iOS & Android",
+  metadata: buildPageMetadata({
+    title: { absolute: "Mobile App Development with React Native | Aazib Ali" },
     description:
-      "Cross-platform iOS and Android apps built with Flutter or React Native by Aazib Ali, from first screen to store launch. Start your app project today.",
-  },
+      "Custom iOS and Android apps built with React Native, Expo, and Flutter in Islamabad. Reliable APIs, offline sync, and store-ready releases.",
+    path: "/services/mobile-app-development",
+  }),
   hero: {
     eyebrow: "Mobile App Development",
     title: "iOS and Android Apps People Keep Using",
@@ -588,11 +592,12 @@ const mobileAppDevelopment: ServiceDetailPage = {
 const aiLlmSolutions: ServiceDetailPage = {
   slug: "ai-llm-solutions",
   motif: "ai",
-  metadata: {
-    title: "AI & LLM Solutions: Chatbots and Automation",
+  metadata: buildPageMetadata({
+    title: { absolute: "Custom AI & LLM Development Services | Aazib Ali" },
     description:
-      "AI assistants, LLM integrations, and workflow automation added to your products and tools by Aazib Ali. Practical AI that saves your team time.",
-  },
+      "Practical AI assistants, RAG pipelines, and LangChain LLM workflows integrated into your web or mobile app. Built in Islamabad for remote teams.",
+    path: "/services/ai-llm-solutions",
+  }),
   hero: {
     eyebrow: "AI & LLM Solutions",
     title: "Practical AI That Fits How You Already Work",

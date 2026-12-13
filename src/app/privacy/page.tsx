@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/shared/JsonLd";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { privacyPage, type PrivacySection } from "@/data/content";
+import { breadcrumbJsonLd } from "@/lib/jsonLd";
 
 export const metadata: Metadata = privacyPage.metadata;
 
@@ -50,6 +52,12 @@ function PolicySection({ section }: { section: PrivacySection }) {
 export default function PrivacyPage() {
   return (
     <main>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Privacy Policy", path: "/privacy" },
+        ])}
+      />
       <section className="hero flex min-h-[420px] flex-col justify-end px-5 pb-12 pt-28 md:min-h-[480px] md:px-8 md:pb-16 md:pt-36 lg:px-10">
         <div className="mx-auto flex w-full max-w-300 flex-col items-start">
           {privacyPage.hero.eyebrow ? (

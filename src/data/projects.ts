@@ -33,6 +33,7 @@ export interface ApproachStep {
 
 /** Content for /portfolio/[slug]. A project gets a case-study page only when this exists. */
 export interface CaseStudy {
+  seoTitle?: string;
   summary: string;
   approach: ApproachStep[];
   outcomes: string[];
@@ -145,8 +146,9 @@ export const projects: Project[] = [
     },
     icon: Mountain,
     caseStudy: {
+      seoTitle: "PakTrails React Native & AI Case Study | Aazib Ali",
       summary:
-        "PakTrails case study: a React Native hiking app for Pakistani trails with live GPS tracking, trip planning and AI recommendations built on Groq and LLaMA.",
+        "Case study on PakTrails: a React Native and Expo hiking app for Pakistani trails with live GPS tracking, FastAPI, MongoDB, and Groq LLaMA.",
       approach: [
         {
           title: "Mobile app",
@@ -198,8 +200,9 @@ export const projects: Project[] = [
     },
     icon: Activity,
     caseStudy: {
+      seoTitle: "CrashSense XGBoost & FastAPI Case Study | Aazib Ali",
       summary:
-        "CrashSense case study: exploratory analysis and an XGBoost classifier that predicts road accident severity, served through a FastAPI API and a Streamlit app.",
+        "Case study on CrashSense: an XGBoost machine learning app predicting road accident severity via FastAPI and Streamlit with class balancing.",
       approach: [
         {
           title: "Data and modelling",
@@ -245,8 +248,9 @@ export const projects: Project[] = [
     },
     icon: BookOpen,
     caseStudy: {
+      seoTitle: "Synthesia LangChain & Groq Case Study | Aazib Ali",
       summary:
-        "Synthesia case study: an AI research paper summarizer built with LangChain and Groq that tailors structured summaries to the reader’s technical background.",
+        "Case study on Synthesia: an AI research paper summarizer built with LangChain LCEL, Groq, LLaMA, Mixtral, and Streamlit for tailored insights.",
       approach: [
         {
           title: "Summarization chains",
